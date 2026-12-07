@@ -26,11 +26,11 @@
   --ciano: #D37A31;
   --roxo: #FFFFFF;
   --rosa: #D37A31;
-  /* Sem degradê e sem brilho neon: cor chapada e sombra discreta em marinho escuro. */
+  /* Sem degradê de cor: caramelo chapado. Brilho ao passar o mouse continua, em caramelo (pedido do César em 07/12/2026). */
   --degrade: #D37A31;
-  --brilho-ciano: 0 8px 24px rgba(7, 10, 20, 0.55);
-  --brilho-rosa: 0 8px 24px rgba(7, 10, 20, 0.55);
-  --brilho-roxo: 0 8px 24px rgba(7, 10, 20, 0.55);
+  --brilho-ciano: 0 0 16px rgba(211, 122, 49, 0.3);
+  --brilho-rosa: 0 0 16px rgba(211, 122, 49, 0.3);
+  --brilho-roxo: 0 0 16px rgba(211, 122, 49, 0.35);
   --suave: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -40,7 +40,9 @@ html { background: var(--fundo); scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: var(--fundo);
+  background:
+    radial-gradient(ellipse 70% 40% at 50% 0%, rgba(211, 122, 49, 0.12), transparent 70%),
+    var(--fundo);
   color: var(--texto);
   font-family: "Montserrat", system-ui, sans-serif;
   font-style: normal;
@@ -121,6 +123,8 @@ h3 { font-size: 22px; margin: 0 0 8px; color: var(--ciano); }
 /* Loja oficial */
 .endereco {
   display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   margin: 8px 0 24px;
   padding: 14px 24px;
   border-radius: 16px;
