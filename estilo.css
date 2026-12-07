@@ -1,11 +1,13 @@
 /* Find It: páginas públicas.
    Cores e fonte do logo novo (07/12/2026): azul-marinho #0E1428, caramelo #D37A31 e branco,
-   fonte Montserrat reta. Só essas três cores; os outros tons são o marinho clareado com branco
-   (superfície) e o branco com transparência sobre o marinho (texto e texto suave).
+   fonte Montserrat reta. Os outros tons são o marinho clareado com branco (superfície), o branco
+   com transparência sobre o marinho (texto e texto suave) e o champanhe #E9C9A3, caramelo clareado
+   para a letra colorida (07/12/2026). [SUPERADO em 07/12/2026: "só essas três cores".]
    Contrastes medidos sobre --fundo: títulos 18,3:1 · texto 14,2:1 · texto suave 9,8:1 ·
-   caramelo 5,7:1 (5,1:1 sobre --superficie) · marinho sobre caramelo 5,7:1.
+   champanhe 11,6:1 (10,3:1 sobre --superficie) · marinho sobre caramelo 5,7:1 (o ponto mais
+   escuro do degradê). Caramelo cheio fica para borda, brilho e preenchimento.
    Os nomes --ciano, --roxo e --rosa ficaram só para não mexer na estrutura: hoje ciano e rosa
-   são o caramelo e roxo é o branco do "passar o mouse".
+   são o champanhe e roxo é o branco do "passar o mouse".
    [SUPERADO em 07/12/2026: Exo itálica, fundo #0C0D1D, texto gelo e neon ciano, roxo e rosa;
    links rosa que viravam roxo. Vale: links caramelo que viram branco.] */
 /* Montserrat, a fonte do logo, servida daqui (recorte latino da Google Fonts, licença OFL). */
@@ -23,11 +25,15 @@
   --texto: #E2E3E5;
   --titulo: #FFFFFF;
   --texto-suave: #BCBDC3;
-  --ciano: #D37A31;
+  /* Champanhe: o caramelo clareado para perto do bege, para letra colorida no tema escuro
+     (pedido do César em 07/12/2026: o caramelo cheio na letra ficava laranja demais). */
+  --champanhe: #E9C9A3;
+  --ciano: var(--champanhe);
   --roxo: #FFFFFF;
-  --rosa: #D37A31;
-  /* Sem degradê de cor: caramelo chapado. Brilho ao passar o mouse continua, em caramelo (pedido do César em 07/12/2026). */
-  --degrade: #D37A31;
+  --rosa: var(--champanhe);
+  /* Preenchimentos em degradê do caramelo ao champanhe (pedido do César em 07/12/2026).
+     [SUPERADO em 07/12/2026: era caramelo chapado, sem degradê.] Brilho continua caramelo. */
+  --degrade: linear-gradient(90deg, #D37A31, #E9C9A3);
   --brilho-ciano: 0 0 16px rgba(211, 122, 49, 0.3);
   --brilho-rosa: 0 0 16px rgba(211, 122, 49, 0.3);
   --brilho-roxo: 0 0 16px rgba(211, 122, 49, 0.35);
@@ -55,7 +61,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Links: sempre caramelo e sublinhados, para não depender só da cor (WCAG 1.4.1). */
+/* Links: sempre champanhe (no tema escuro) e sublinhados, para não depender só da cor (WCAG 1.4.1). */
 a {
   color: var(--rosa);
   text-decoration: underline;
@@ -231,3 +237,27 @@ h3 { font-size: 22px; margin: 0 0 8px; color: var(--ciano); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Site Find It | Store (index e privacidade do servidor): letra mais fina e menor, para um ar mais
+   sofisticado, com negrito só em poucos pontos (pedido do César em 07/12/2026).
+   Vale só para <body class="fino">; a vitrine usa este mesmo arquivo e não muda.
+   [SUPERADO em 07/12/2026 no site: títulos 900, texto 500, marca 900, botões 800-900.] */
+body.fino { font-weight: 400; font-size: 17px; line-height: 1.7; }
+.fino .topo .marca span { font-weight: 600; font-size: 18px; letter-spacing: 0.02em; }
+.fino .topo nav a { font-weight: 500; font-size: 15px; }
+.fino h1, .fino h2, .fino h3 { font-weight: 600; letter-spacing: -0.01em; }
+.fino .abertura h1 { font-size: clamp(28px, 6vw, 44px); font-weight: 500; line-height: 1.15; }
+.fino .abertura h1 .destaque { font-weight: 600; }
+.fino .abertura .apoio { font-size: clamp(17px, 3vw, 19px); }
+.fino .abertura .lema { font-weight: 600; font-size: 16px; }
+.fino h2 { font-size: clamp(22px, 4vw, 28px); line-height: 1.2; }
+.fino h3 { font-size: 18px; }
+.fino .endereco { font-weight: 500; font-size: clamp(14px, 3.4vw, 18px); }
+.fino .endereco small { font-weight: 500; }
+.fino .aviso strong { font-weight: 600; }
+.fino .redes a { font-weight: 500; }
+.fino .redes a span { font-weight: 400; }
+.fino .botao { font-weight: 600; }
+.fino .texto h1 { font-size: clamp(26px, 5vw, 36px); line-height: 1.2; }
+.fino .texto h2 { font-size: clamp(19px, 3.4vw, 22px); }
+.fino .texto .resumo strong { font-weight: 600; }

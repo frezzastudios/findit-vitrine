@@ -559,3 +559,24 @@ mark.achado.atual { background: #D37A31; color: #0E1428; }
 }
 .loja-topo:hover, .loja-topo:focus-visible { color: var(--roxo); border-color: var(--roxo); }
 .loja-topo:focus-visible { outline: 2px solid var(--rosa); outline-offset: 3px; }
+
+/* Tema escuro, 07/12/2026 (pedido do César): filtros, departamentos, tipo de produto, ordenar,
+   lojas e botões de contorno na mesma cor, branca, como no claro já eram todos marinho.
+   --titulo é branco no escuro e marinho no claro, então o tema claro não muda.
+   Ao passar o mouse a letra e a borda ficam champanhe (o claro tem regra própria em tema-claro.css).
+   [SUPERADO em 07/12/2026: esses botões tinham letra caramelo no escuro.] */
+.chip, .pilula, .departamento, .departamentos-seta, .botao-icone, .botao-contorno, .botao-tema,
+.loja-topo, .etiqueta { color: var(--titulo); }
+.pilula:hover, .pilula:focus-visible, .chip:hover, .chip:focus-visible,
+.departamento:hover, .departamento:focus-visible, .departamentos-seta:hover, .departamentos-seta:focus-visible,
+.botao-icone:hover, .botao-icone:focus-visible, .botao-contorno:hover, .botao-contorno:focus-visible,
+.botao-tema:hover, .botao-tema:focus-visible, .loja-topo:hover, .loja-topo:focus-visible {
+  color: var(--rosa); border-color: var(--rosa);
+}
+@supports (appearance: base-select) {
+  .busca select::picker-icon, .seletor select::picker-icon { color: var(--titulo); }
+}
+/* O degradê cobre a borda inteira nos selecionados, sem repetir nos cantos (igual ao tema claro). */
+.departamento[aria-pressed="true"], .pilula[aria-pressed="true"], .chip[aria-pressed="true"] {
+  background: var(--degrade) border-box; background-origin: border-box; background-repeat: no-repeat;
+}
