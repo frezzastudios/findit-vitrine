@@ -1,33 +1,36 @@
 /* Find It: páginas públicas.
-   As cores partem de Design System/tokens.json, suavizadas para leitura em tela escura:
-   fundo azul-noite em vez de preto puro, texto gelo um pouco abaixo do branco e neon com
-   menos saturação (Material Design: superfície #121212 e texto em 87%; Toptal e Atmos:
-   cor saturada "vibra" sobre fundo escuro). Contrastes medidos sobre --fundo:
-   texto 13,0:1 · títulos 14,5:1 · rosa 8,8:1 · ciano 11,6:1 · roxo 5,8:1 · nota 8,6:1.
-   Regras do César (12/11/2026): todo link é rosa e vira roxo ao passar o mouse (roxo 5,8:1);
-   ciano fica só em títulos e detalhes; tudo fica no mesmo eixo central. */
+   Cores e fonte do logo novo (07/12/2026): azul-marinho #0E1428, caramelo #D37A31 e branco,
+   fonte Montserrat reta. Só essas três cores; os outros tons são o marinho clareado com branco
+   (superfície) e o branco com transparência sobre o marinho (texto e texto suave).
+   Contrastes medidos sobre --fundo: títulos 18,3:1 · texto 14,2:1 · texto suave 9,8:1 ·
+   caramelo 5,7:1 (5,1:1 sobre --superficie) · marinho sobre caramelo 5,7:1.
+   Os nomes --ciano, --roxo e --rosa ficaram só para não mexer na estrutura: hoje ciano e rosa
+   são o caramelo e roxo é o branco do "passar o mouse".
+   [SUPERADO em 07/12/2026: Exo itálica, fundo #0C0D1D, texto gelo e neon ciano, roxo e rosa;
+   links rosa que viravam roxo. Vale: links caramelo que viram branco.] */
+/* Montserrat, a fonte do logo, servida daqui (recorte latino da Google Fonts, licença OFL). */
 @font-face {
-  font-family: "Exo";
-  src: url("Exo-Italic-Variable.ttf") format("truetype");
+  font-family: "Montserrat";
+  src: url("Montserrat-Latin-Variable.woff2") format("woff2");
   font-weight: 100 900;
-  font-style: italic;
+  font-style: normal;
   font-display: swap;
 }
 
 :root {
-  --fundo: #0C0D1D;
-  --superficie: #15162E;
-  --texto: #C6D7E2;
-  --titulo: #D1E2ED;
-  --texto-suave: #A2AFBB;
-  --ciano: #86D4EA;
-  --roxo: #C067E9;
-  --rosa: #F288F2;
-  --azul-profundo: #020182;
-  --degrade: linear-gradient(135deg, var(--ciano), var(--roxo) 55%, var(--rosa));
-  --brilho-ciano: 0 0 16px rgba(134, 212, 234, 0.3);
-  --brilho-rosa: 0 0 16px rgba(242, 136, 242, 0.3);
-  --brilho-roxo: 0 0 16px rgba(192, 103, 233, 0.35);
+  --fundo: #0E1428;
+  --superficie: #1A2033;
+  --texto: #E2E3E5;
+  --titulo: #FFFFFF;
+  --texto-suave: #BCBDC3;
+  --ciano: #D37A31;
+  --roxo: #FFFFFF;
+  --rosa: #D37A31;
+  /* Sem degradê e sem brilho neon: cor chapada e sombra discreta em marinho escuro. */
+  --degrade: #D37A31;
+  --brilho-ciano: 0 8px 24px rgba(7, 10, 20, 0.55);
+  --brilho-rosa: 0 8px 24px rgba(7, 10, 20, 0.55);
+  --brilho-roxo: 0 8px 24px rgba(7, 10, 20, 0.55);
   --suave: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -37,12 +40,10 @@ html { background: var(--fundo); scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background:
-    radial-gradient(ellipse 70% 40% at 50% 0%, rgba(2, 1, 130, 0.3), transparent 70%),
-    var(--fundo);
+  background: var(--fundo);
   color: var(--texto);
-  font-family: "Exo", system-ui, sans-serif;
-  font-style: italic;
+  font-family: "Montserrat", system-ui, sans-serif;
+  font-style: normal;
   font-weight: 500;
   font-size: 18px;
   line-height: 1.65;
@@ -52,13 +53,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Links: sempre rosa e sublinhados, para não depender só da cor (WCAG 1.4.1). */
+/* Links: sempre caramelo e sublinhados, para não depender só da cor (WCAG 1.4.1). */
 a {
   color: var(--rosa);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
-  text-decoration-color: rgba(242, 136, 242, 0.55);
+  text-decoration-color: rgba(211, 122, 49, 0.55);
   transition: color var(--suave), text-decoration-color var(--suave);
 }
 a:hover, a:focus-visible { color: var(--roxo); text-decoration-color: var(--roxo); }
@@ -90,14 +91,14 @@ a:focus-visible { outline: 2px solid var(--rosa); outline-offset: 4px; border-ra
   margin: 0 auto 32px;
   border-radius: 50%;
 }
-h1, h2, h3 { color: var(--titulo); font-weight: 900; font-style: italic; transform: skewX(-8deg); }
+h1, h2, h3 { color: var(--titulo); font-weight: 900; font-style: normal; }
 .abertura h1 { font-size: clamp(36px, 8vw, 64px); line-height: 1.05; margin: 0 0 24px; }
-.abertura h1 .destaque { color: var(--roxo); }
+.abertura h1 .destaque { color: var(--rosa); }
 .abertura .apoio { font-size: clamp(18px, 3.5vw, 22px); max-width: 560px; margin: 0 auto 16px; }
 .junto { white-space: nowrap; }
 .abertura .lema { color: var(--ciano); font-weight: 800; font-size: 18px; margin: 0; }
 
-/* Linha entre blocos: degradê da marca, fina e sem brilho. */
+/* Linha entre blocos: caramelo da marca, fina e sem brilho. */
 .linha { height: 1px; border: 0; margin: 48px 0; background: var(--degrade); opacity: 0.6; }
 
 h2 { font-size: clamp(26px, 5vw, 36px); line-height: 1.15; margin: 0 0 24px; }
@@ -109,12 +110,12 @@ h3 { font-size: 22px; margin: 0 0 8px; color: var(--ciano); }
 .cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
 .cartao {
   background: var(--superficie);
-  border: 1px solid rgba(134, 212, 234, 0.18);
+  border: 1px solid rgba(211, 122, 49, 0.18);
   border-radius: 16px;
   padding: 24px;
   transition: border-color var(--suave), box-shadow var(--suave), transform var(--suave);
 }
-.cartao:hover { border-color: rgba(134, 212, 234, 0.5); box-shadow: var(--brilho-ciano); transform: translateY(-3px); }
+.cartao:hover { border-color: rgba(211, 122, 49, 0.5); box-shadow: var(--brilho-ciano); transform: translateY(-3px); }
 .cartao p { margin: 0; }
 
 /* Loja oficial */
@@ -124,7 +125,7 @@ h3 { font-size: 22px; margin: 0 0 8px; color: var(--ciano); }
   padding: 14px 24px;
   border-radius: 16px;
   background: var(--superficie);
-  border: 1px solid rgba(242, 136, 242, 0.5);
+  border: 1px solid rgba(211, 122, 49, 0.5);
   font-weight: 800;
   font-size: clamp(15px, 3.6vw, 20px);
   text-decoration: none;
@@ -144,7 +145,7 @@ h3 { font-size: 22px; margin: 0 0 8px; color: var(--ciano); }
   display: block;
   padding: 10px 22px;
   border-radius: 999px;
-  border: 1px solid rgba(242, 136, 242, 0.5);
+  border: 1px solid rgba(211, 122, 49, 0.5);
   color: var(--titulo);
   font-weight: 800;
   text-decoration: none;
@@ -154,7 +155,7 @@ h3 { font-size: 22px; margin: 0 0 8px; color: var(--ciano); }
 .redes a:hover, .redes a:focus-visible {
   color: var(--titulo);
   border-color: var(--roxo);
-  background-color: rgba(192, 103, 233, 0.1);
+  background-color: rgba(211, 122, 49, 0.1);
   box-shadow: var(--brilho-roxo);
   transform: translateY(-2px);
 }
@@ -165,10 +166,8 @@ h3 { font-size: 22px; margin: 0 0 8px; color: var(--ciano); }
 .publicador {
   border-radius: 16px;
   padding: 32px 24px;
-  border: 1px solid transparent;
-  background-image: linear-gradient(var(--superficie), var(--superficie)), var(--degrade);
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+  border: 1px solid rgba(211, 122, 49, 0.6);
+  background: var(--superficie);
 }
 .publicador p { max-width: 640px; margin-left: auto; margin-right: auto; }
 
@@ -201,7 +200,7 @@ h3 { font-size: 22px; margin: 0 0 8px; color: var(--ciano); }
 .texto li { margin-bottom: 8px; }
 .texto .resumo {
   background: var(--superficie);
-  border: 1px solid rgba(242, 136, 242, 0.4);
+  border: 1px solid rgba(211, 122, 49, 0.4);
   border-radius: 16px;
   padding: 20px 24px;
   margin-bottom: 40px;
@@ -214,7 +213,7 @@ h3 { font-size: 22px; margin: 0 0 8px; color: var(--ciano); }
 .rodape {
   margin-top: 64px;
   padding: 32px 0 48px;
-  border-top: 1px solid rgba(134, 212, 234, 0.15);
+  border-top: 1px solid rgba(211, 122, 49, 0.15);
   font-size: 15px;
   color: var(--texto-suave);
   display: flex;

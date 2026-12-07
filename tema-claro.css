@@ -1,43 +1,45 @@
 /* Tema claro da vitrine (separado em 14/11/2026). O tema escuro fica em vitrine.css;
    este arquivo carrega por cima dele e pode ser desligado pelo botão de tema no canto da tela. */
 
+/* Cores do logo novo (07/12/2026): fundo branco levemente marinho, texto marinho, caramelo só em
+   preenchimento, borda, estrela e sublinhado. Caramelo sobre esse fundo dá 2,9:1 e não serve para
+   letra; marinho sobre caramelo dá 5,7:1. Por isso ciano, roxo e rosa viram marinho aqui.
+   [SUPERADO em 07/12/2026: degradê azul, roxo e rosa do ícone antigo.] */
+
 /* TESTE DE TEMA CLARO (pedido do César em 13/11/2026). Fundo branco no modelo das lojas
    grandes; o degradê do ícone (azul, roxo e rosa) continua nos botões e nos filtros marcados.
    O tema escuro volta pelo botão de tema no canto da tela (desde 14/11/2026). */
 :root {
-  --fundo: #F4F5FA;
+  --fundo: #F5F6F6;
   --superficie: #FFFFFF;
-  --titulo: #15162E;
-  --texto: #2B2E47;
-  --texto-suave: #5C6278;
-  --ciano: #0A7896;
-  --roxo: #8A36C2;
-  --rosa: #3B0F5C; /* era #BF2E9C; roxo bem escuro nos botões e ícones (pedido do César em 14/11/2026) */
-  --degrade: linear-gradient(135deg, #86D4EA, #C067E9 55%, #F288F2);
-  --sombra: 0 1px 3px rgba(21, 22, 46, 0.08), 0 4px 14px rgba(21, 22, 46, 0.06);
+  --titulo: #0E1428;
+  --texto: #262B3D;
+  --texto-suave: #515664;
+  --ciano: #0E1428;
+  --roxo: #0E1428;
+  --rosa: #0E1428; /* [SUPERADO em 07/12/2026: era #3B0F5C, roxo bem escuro; vale o marinho do logo] */
+  --degrade: #D37A31;
+  --sombra: 0 1px 3px rgba(14, 20, 40, 0.08), 0 4px 14px rgba(14, 20, 40, 0.06);
 }
-body {
-  background:
-    radial-gradient(ellipse 70% 40% at 50% 0%, rgba(134, 212, 234, 0.25), transparent 70%),
-    var(--fundo);
-}
-.faixa-aviso { background: #15162E; color: #E2ECF3; }
+body { background: var(--fundo); }
+.faixa-aviso { background: #0E1428; color: #FFFFFF; }
 .cartao-produto, .painel-filtros, .topo-vitrine .busca { box-shadow: var(--sombra); }
-.cartao-produto, .cartao { border-color: rgba(21, 22, 46, 0.08); }
-.preco-livre input, .variacao li { border-color: rgba(21, 22, 46, 0.2); }
-.faceta, .aplicados { border-bottom-color: rgba(21, 22, 46, 0.1); }
+.cartao-produto, .cartao { border-color: rgba(14, 20, 40, 0.08); }
+.preco-livre input, .variacao li { border-color: rgba(14, 20, 40, 0.2); }
+.faceta, .aplicados { border-bottom-color: rgba(14, 20, 40, 0.1); }
 .pilula[aria-pressed="true"], .chip[aria-pressed="true"], .departamento[aria-pressed="true"],
-.pesquisar-pagina button, .botao-loja { color: #15162E; }
-.estrelas { color: rgba(21, 22, 46, 0.18); }
-.estrelas > span { color: #F2A500; }
-.lupa-painel { box-shadow: 0 12px 40px rgba(21, 22, 46, 0.25); }
-.botao-loja:hover, .botao-loja:focus-visible { color: #15162E; }
+.pesquisar-pagina button, .botao-loja { color: #0E1428; }
+.estrelas { color: rgba(14, 20, 40, 0.18); }
+.estrelas > span { color: #D37A31; }
+.lupa-painel { box-shadow: 0 12px 40px rgba(14, 20, 40, 0.25); }
+.botao-loja:hover, .botao-loja:focus-visible { color: #0E1428; }
 
 /* Bordas, brilhos e o "subir" ao passar o mouse são os mesmos do tema escuro (pedido do César em
    14/11/2026); este arquivo só troca as cores do fundo e dos textos. */
 /* Seleção dos cartões em roxo escuro no tema claro (pedido do César em 14/11/2026): o ciano some no branco. */
-:root { --brilho-ciano: 0 0 16px rgba(138, 54, 194, 0.35); }
-.cartao-produto:hover, .cartao:hover { border-color: rgba(138, 54, 194, 0.6); }
+/* [SUPERADO em 07/12/2026: era roxo escuro; vale borda caramelo e sombra marinho.] */
+:root { --brilho-ciano: 0 8px 24px rgba(14, 20, 40, 0.16); }
+.cartao-produto:hover, .cartao:hover { border-color: rgba(211, 122, 49, 0.7); }
 
 /* Bordas limpas nos selecionados (pedido do César em 13/11/2026): o degradê cobre a borda inteira,
    sem repetir nos cantos (quadradinhos azul e rosa). */
@@ -55,9 +57,17 @@ body {
 .chip:hover, .chip:focus-visible, .botao-icone:hover, .botao-icone:focus-visible,
 .departamento:hover, .departamento:focus-visible, .botao-tema:hover, .botao-tema:focus-visible,
 .loja-topo:hover, .loja-topo:focus-visible {
-  color: var(--roxo); border-color: var(--roxo);
+  color: var(--titulo); border-color: #D37A31;
+}
+/* Desde 07/12/2026 o texto fica marinho ao passar o mouse; o que muda é o sublinhado caramelo. */
+a:hover, a:focus-visible { text-decoration-color: #D37A31; }
+.cartao-produto h2 a:hover, .cartao-produto h2 a:focus-visible,
+.preco-cartao strong a:hover, .preco-cartao strong a:focus-visible,
+.preco-valor a:hover, .preco-valor a:focus-visible {
+  text-decoration: underline; text-decoration-color: #D37A31; text-underline-offset: 3px;
 }
 
 /* Botão Comprar (pedido do César em 14/11/2026): escrita azul-marinho; o resto como antes. */
 /* [SUPERADO em 14/11/2026: era #1E2F78; vale a mesma cor do tema escuro, #0C0D1D] */
-.botao-loja, .botao-loja:hover, .botao-loja:focus-visible { color: #0C0D1D; }
+/* [SUPERADO em 07/12/2026: era #0C0D1D; vale o marinho do logo, #0E1428] */
+.botao-loja, .botao-loja:hover, .botao-loja:focus-visible { color: #0E1428; }

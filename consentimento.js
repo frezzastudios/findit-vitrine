@@ -45,12 +45,12 @@
     s.id = "findit-cookies-estilo";
     s.textContent =
       ".fi-cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:640px;margin:0 auto;" +
-      "background:#0C0D1D;color:#fff;border:1px solid #A715F7;border-radius:12px;padding:16px 18px;" +
-      "font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35)}" +
-      ".fi-cookies p{margin:0 0 12px}.fi-cookies a{color:#d9a6ff}" +
+      "background:#0E1428;color:#fff;border:1px solid #D37A31;border-radius:12px;padding:16px 18px;" +
+      "font:15px/1.45 Montserrat,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 8px 24px rgba(7,10,20,.35)}" +
+      ".fi-cookies p{margin:0 0 12px}.fi-cookies a{color:#D37A31}" +
       ".fi-cookies .fi-botoes{display:flex;gap:10px;flex-wrap:wrap}" +
-      ".fi-cookies button{cursor:pointer;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;border:1px solid #A715F7}" +
-      ".fi-cookies .fi-aceitar{background:#A715F7;color:#fff}.fi-cookies .fi-recusar{background:transparent;color:#fff}";
+      ".fi-cookies button{cursor:pointer;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;border:1px solid #D37A31}" +
+      ".fi-cookies .fi-aceitar{background:#D37A31;color:#0E1428}.fi-cookies .fi-recusar{background:transparent;color:#fff}";
     document.head.appendChild(s);
   }
 

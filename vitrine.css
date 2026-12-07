@@ -17,7 +17,7 @@
   line-height: 1.4;
   color: var(--texto-suave);
   background: var(--superficie);
-  border-bottom: 1px solid rgba(134, 212, 234, 0.15);
+  border-bottom: 1px solid rgba(211, 122, 49, 0.15);
 }
 
 /* Topo: marca e busca, a busca sempre à vista. */
@@ -36,7 +36,7 @@
   align-items: stretch;
   min-height: 48px;
   border-radius: 12px;
-  border: 1px solid rgba(134, 212, 234, 0.35);
+  border: 1px solid rgba(211, 122, 49, 0.35);
   background: var(--superficie);
   overflow: hidden;
 }
@@ -46,8 +46,8 @@
   max-width: 40%;
   padding: 0 10px;
   border: 0;
-  border-right: 1px solid rgba(134, 212, 234, 0.35);
-  background: rgba(134, 212, 234, 0.08);
+  border-right: 1px solid rgba(211, 122, 49, 0.35);
+  background: rgba(211, 122, 49, 0.08);
   color: var(--titulo);
   font: inherit;
   font-size: 14px;
@@ -73,15 +73,15 @@
   .busca select, .seletor select { display: flex; align-items: center; gap: 6px; cursor: pointer; }
   .busca select::picker-icon, .seletor select::picker-icon { color: var(--rosa); }
   .busca select::picker(select), .seletor select::picker(select) {
-    border: 1px solid rgba(242, 136, 242, 0.5); border-radius: 12px; padding: 6px;
+    border: 1px solid rgba(211, 122, 49, 0.5); border-radius: 12px; padding: 6px;
     background: var(--superficie); color: var(--titulo);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); max-height: 70vh;
+    box-shadow: 0 8px 24px rgba(7, 10, 20, 0.45); max-height: 70vh;
   }
   .busca option, .seletor option { padding: 7px 12px; border-radius: 8px; cursor: pointer; }
   .busca option::checkmark, .seletor option::checkmark { display: none; }
   .busca option:hover, .busca option:focus-visible, .busca option:checked,
   .seletor option:hover, .seletor option:focus-visible, .seletor option:checked {
-    background: var(--degrade); color: #15162E; outline: none; /* azul quase preto, igual aos botões de comprar */
+    background: var(--degrade); color: #0E1428; outline: none; /* azul-marinho do logo, igual aos botões de comprar */
   }
   .busca option:checked, .seletor option:checked { font-weight: 700; }
 }
@@ -90,7 +90,7 @@
    ganha o mesmo degradê do selecionado, com letra azul quase preta, nos dois temas
    (pedido do César em 21/11/2026). */
 .painel-filtros .chip:hover, .painel-filtros .chip:focus-visible {
-  background: var(--degrade) border-box; border-color: transparent; color: #15162E;
+  background: var(--degrade) border-box; border-color: transparent; color: #0E1428;
 }
 .busca input::placeholder { color: var(--texto-suave); }
 .busca button {
@@ -103,7 +103,7 @@
 }
 
 .titulo-vitrine { font-size: clamp(30px, 6vw, 48px); line-height: 1.1; margin: 16px 0; }
-.titulo-vitrine .destaque { color: var(--roxo); }
+.titulo-vitrine .destaque { color: var(--rosa); }
 
 /* Filtros */
 .filtros { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 8px; }
@@ -113,7 +113,7 @@
   min-height: 44px;
   padding: 8px 14px;
   border-radius: 12px;
-  border: 1px solid rgba(134, 212, 234, 0.35);
+  border: 1px solid rgba(211, 122, 49, 0.35);
   background: var(--superficie);
   color: var(--titulo);
   font: inherit;
@@ -127,7 +127,7 @@
   min-height: 44px;
   padding: 8px 18px;
   border-radius: 999px;
-  border: 1px solid rgba(242, 136, 242, 0.5);
+  border: 1px solid rgba(211, 122, 49, 0.5);
   background: transparent;
   color: var(--rosa);
   font: inherit;
@@ -136,7 +136,7 @@
   cursor: pointer;
   transition: color var(--suave), border-color var(--suave), background-color var(--suave);
 }
-.pilula:hover, .pilula:focus-visible { color: var(--ciano); border-color: var(--ciano); }
+.pilula:hover, .pilula:focus-visible { color: var(--roxo); border-color: var(--roxo); }
 .pilula:focus-visible { outline: 2px solid var(--rosa); outline-offset: 2px; }
 .pilula[aria-pressed="true"] { background: var(--degrade); color: var(--fundo); border-color: transparent; }
 .pilulas.sub .pilula { font-size: 14px; min-height: 44px; }
@@ -160,12 +160,12 @@
   display: flex;
   flex-direction: column;
   background: var(--superficie);
-  border: 1px solid rgba(134, 212, 234, 0.18);
+  border: 1px solid rgba(211, 122, 49, 0.18);
   border-radius: 16px;
   overflow: hidden;
   transition: border-color var(--suave), box-shadow var(--suave), transform var(--suave);
 }
-.cartao-produto:hover { border-color: rgba(134, 212, 234, 0.5); box-shadow: var(--brilho-ciano); transform: translateY(-3px); }
+.cartao-produto:hover { border-color: rgba(211, 122, 49, 0.5); box-shadow: var(--brilho-ciano); transform: translateY(-3px); }
 
 /* Foto do fabricante em fundo branco: o quadro branco evita a borda escura em volta. */
 .cartao-produto .foto { display: block; aspect-ratio: 1 / 1; background: #fff; }
@@ -182,16 +182,16 @@
   padding: 1px 4px;
   border-radius: 999px;
   color: var(--ciano);
-  border: 1px solid rgba(134, 212, 234, 0.4);
+  border: 1px solid rgba(211, 122, 49, 0.4);
 }
-.etiqueta.rascunho { color: var(--texto-suave); border-color: rgba(162, 175, 187, 0.4); }
+.etiqueta.rascunho { color: var(--texto-suave); border-color: rgba(188, 189, 195, 0.4); }
 
 .cartao-produto h2 { font-size: 16px; line-height: 1.3; margin: 0; transform: none; }
 .cartao-produto h2 a {
   color: var(--titulo);
   text-decoration: none;
 }
-.cartao-produto h2 a:hover, .cartao-produto h2 a:focus-visible { color: var(--roxo); }
+.cartao-produto h2 a:hover, .cartao-produto h2 a:focus-visible { color: var(--rosa); }
 
 .cartao-produto .resumo {
   margin: 0;
@@ -226,7 +226,7 @@
   min-height: 48px;
   padding: 10px 28px;
   border-radius: 999px;
-  border: 1px solid rgba(242, 136, 242, 0.5);
+  border: 1px solid rgba(211, 122, 49, 0.5);
   background: transparent;
   color: var(--rosa);
   font: inherit;
@@ -234,7 +234,7 @@
   cursor: pointer;
   transition: color var(--suave), border-color var(--suave), box-shadow var(--suave);
 }
-.botao-contorno:hover, .botao-contorno:focus-visible { color: var(--ciano); border-color: var(--ciano); }
+.botao-contorno:hover, .botao-contorno:focus-visible { color: var(--roxo); border-color: var(--roxo); }
 .botao-contorno[hidden] { display: none; }
 
 /* Página de cada descoberta */
@@ -254,13 +254,13 @@ html { scroll-padding-bottom: 88px; }
 .marca-link { margin: 4px 0; font-size: 15px; }
 .d-cabeca h1 { margin: 4px 0 8px; }
 .d-compra {
-  padding: 16px; border: 1px solid rgba(134, 212, 234, 0.25); border-radius: 12px;
+  padding: 16px; border: 1px solid rgba(211, 122, 49, 0.25); border-radius: 12px;
   background: var(--superficie); align-self: start;
 }
 .d-compra .atencao { margin-top: 0; }
 .sobre-item { margin: 0; padding-left: 20px; }
 .sobre-item li { margin-bottom: 8px; }
-.d-detalhes { margin-top: 32px; border-top: 1px solid rgba(134, 212, 234, 0.2); }
+.d-detalhes { margin-top: 32px; border-top: 1px solid rgba(211, 122, 49, 0.2); }
 .d-detalhes h2 { color: var(--ciano); font-size: clamp(20px, 3.5vw, 26px); margin: 32px 0 12px; }
 .d-detalhes .especificacoes { max-width: 900px; }
 .especificacoes.resumo { margin: 8px 0; }
@@ -336,8 +336,8 @@ html { scroll-padding-bottom: 88px; }
   margin: 16px 0;
   padding: 12px 16px;
   border-radius: 12px;
-  border: 1px solid rgba(242, 136, 242, 0.5);
-  background: rgba(242, 136, 242, 0.06);
+  border: 1px solid rgba(211, 122, 49, 0.5);
+  background: rgba(211, 122, 49, 0.06);
 }
 .descoberta .atencao p { margin: 0; }
 .descoberta .atencao strong { color: var(--titulo); }
@@ -347,7 +347,7 @@ html { scroll-padding-bottom: 88px; }
 
 .especificacoes { width: 100%; border-collapse: collapse; font-size: 15px; }
 /* Ficha em tabela de duas colunas, alinhada à esquerda (modelo Amazon). */
-.especificacoes th, .especificacoes td { padding: 8px 10px; border-bottom: 1px solid rgba(134, 212, 234, 0.12); vertical-align: top; }
+.especificacoes th, .especificacoes td { padding: 8px 10px; border-bottom: 1px solid rgba(211, 122, 49, 0.12); vertical-align: top; }
 .especificacoes th { color: var(--titulo); font-weight: 600; width: 40%; text-align: left; }
 .especificacoes td { text-align: left; }
 
@@ -359,32 +359,26 @@ h1, h2, h3 { font-weight: 600; }
 .topo .marca span { font-weight: 600; }
 .topo nav a { font-weight: 600; }
 
-/* Letra reta (sem inclinação) em todo o site da vitrine (pedido do César em 13/11/2026). */
-@font-face {
-  font-family: "Exo";
-  src: url("Exo-Variable.ttf") format("truetype");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
+/* Letra reta (sem inclinação) em todo o site da vitrine (pedido do César em 13/11/2026).
+   [SUPERADO em 07/12/2026: era a Exo reta daqui; vale a Montserrat reta, que vem de estilo.css.] */
 body, h1, h2, h3 { font-style: normal; }
 h1, h2, h3 { transform: none; }
 
 /* Letras um pouco mais claras, mudança leve (pedido do César em 13/11/2026). */
 :root {
-  --titulo: #E2ECF3;
-  --texto: #D8E4EC;
-  --texto-suave: #B6C2CC;
+  --titulo: #FFFFFF;
+  --texto: #ECECEE;
+  --texto-suave: #CACBD0;
 }
 
 /* Lupa no modelo da Amazon (pedido do César em 13/11/2026). */
 .galeria { position: relative; }
 .lupa-lente, .lupa-painel { display: none; position: absolute; pointer-events: none; }
-.lupa-lente { border: 1px solid var(--ciano); background: rgba(134, 212, 234, 0.18); }
+.lupa-lente { border: 1px solid var(--ciano); background: rgba(211, 122, 49, 0.18); }
 .lupa-painel {
   z-index: 20; background-color: #fff; background-repeat: no-repeat;
-  border: 1px solid rgba(134, 212, 234, 0.4); border-radius: 12px;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(211, 122, 49, 0.4); border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(7, 10, 20, 0.5);
 }
 .galeria-fotos { cursor: crosshair; }
 
@@ -393,23 +387,23 @@ h1, h2, h3 { transform: none; }
 .barra-resultados {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: 8px 16px; margin: 8px 0 12px; padding: 8px 0;
-  border-bottom: 1px solid rgba(134, 212, 234, 0.15);
+  border-bottom: 1px solid rgba(211, 122, 49, 0.15);
 }
 .barra-resultados .contagem { margin: 0; }
 .resultados { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .painel-filtros { background: var(--superficie); border-radius: 12px; padding: 4px 16px; text-align: left; }
 .painel-filtros summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; color: var(--titulo); }
 /* Coluna de filtros no modelo da Magalu: cada grupo com as opções em botões. */
-.faceta { border: 0; margin: 0 0 14px; padding: 0 0 14px; border-bottom: 1px solid rgba(134, 212, 234, 0.15); min-width: 0; }
+.faceta { border: 0; margin: 0 0 14px; padding: 0 0 14px; border-bottom: 1px solid rgba(211, 122, 49, 0.15); min-width: 0; }
 .faceta legend { font-weight: 600; color: var(--titulo); margin-bottom: 8px; font-size: 15px; padding: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip {
   min-height: 36px; padding: 6px 12px; border-radius: 999px;
-  border: 1px solid rgba(242, 136, 242, 0.5); background: transparent;
+  border: 1px solid rgba(211, 122, 49, 0.5); background: transparent;
   color: var(--rosa); font: inherit; font-size: 14px; line-height: 1.25; text-align: left; cursor: pointer;
   transition: color var(--suave), border-color var(--suave), background-color var(--suave);
 }
-.chip:hover, .chip:focus-visible { border-color: var(--ciano); color: var(--ciano); }
+.chip:hover, .chip:focus-visible { border-color: var(--roxo); color: var(--roxo); }
 .chip:focus-visible { outline: 2px solid var(--rosa); outline-offset: 2px; }
 .chip[aria-pressed="true"] { background: var(--degrade); color: var(--fundo); border-color: transparent; font-weight: 600; }
 .chip[hidden] { display: none; }
@@ -421,11 +415,11 @@ h1, h2, h3 { transform: none; }
 .preco-livre .chip { flex: 1 0 100%; width: 100%; text-align: center; }
 .preco-livre input {
   flex: 1 1 0; min-width: 0; width: 0; min-height: 40px; padding: 6px 10px; border-radius: 8px;
-  border: 1px solid rgba(134, 212, 234, 0.35); background: transparent;
+  border: 1px solid rgba(211, 122, 49, 0.35); background: transparent;
   color: var(--titulo); font: inherit; font-size: 14px;
 }
 .preco-livre input:focus-visible { outline: 2px solid var(--rosa); outline-offset: 1px; }
-.aplicados { margin: 0 0 14px; padding-bottom: 14px; border-bottom: 1px solid rgba(134, 212, 234, 0.15); }
+.aplicados { margin: 0 0 14px; padding-bottom: 14px; border-bottom: 1px solid rgba(211, 122, 49, 0.15); }
 .aplicados[hidden] { display: none; }
 .aplicados-titulo { margin: 0 0 8px; font-weight: 600; color: var(--titulo); font-size: 15px; }
 .aplicados .ver-mais { padding: 6px 4px; }
@@ -442,7 +436,7 @@ h1, h2, h3 { transform: none; }
 /* Estrelas: 5 cinzas e, por cima, 5 amarelas cortadas na largura da nota. */
 .estrelas { position: relative; display: inline-block; font-size: 16px; line-height: 1; letter-spacing: 1px; color: rgba(255,255,255,0.25); vertical-align: -1px; }
 .estrelas::before { content: "★★★★★"; }
-.estrelas > span { position: absolute; inset: 0 auto 0 0; overflow: hidden; white-space: nowrap; color: #FFB938; }
+.estrelas > span { position: absolute; inset: 0 auto 0 0; overflow: hidden; white-space: nowrap; color: #D37A31; }
 .estrelas > span::before { content: "★★★★★"; }
 .nota-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin: 4px 0; font-size: 15px; color: var(--texto-suave); }
 .nota-linha strong { color: var(--titulo); }
@@ -461,11 +455,11 @@ h1, h2, h3 { transform: none; }
 .acoes { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
 .botao-icone {
   min-height: 40px; padding: 6px 14px; border-radius: 999px;
-  border: 1px solid rgba(242, 136, 242, 0.5); background: transparent;
+  border: 1px solid rgba(211, 122, 49, 0.5); background: transparent;
   color: var(--rosa); font: inherit; font-size: 14px; cursor: pointer;
   transition: color var(--suave), border-color var(--suave), background-color var(--suave);
 }
-.botao-icone:hover, .botao-icone:focus-visible { border-color: var(--ciano); color: var(--ciano); }
+.botao-icone:hover, .botao-icone:focus-visible { border-color: var(--roxo); color: var(--roxo); }
 .botao-icone[aria-pressed="true"] span { color: var(--rosa); }
 
 /* Variações (cor, voltagem, tamanho). */
@@ -473,7 +467,7 @@ h1, h2, h3 { transform: none; }
 .variacao p { margin: 0 0 6px; font-size: 15px; }
 .variacao p span { color: var(--texto-suave); }
 .variacao ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.variacao li { padding: 6px 14px; border-radius: 8px; border: 1px solid rgba(134, 212, 234, 0.35); font-size: 14px; }
+.variacao li { padding: 6px 14px; border-radius: 8px; border: 1px solid rgba(211, 122, 49, 0.35); font-size: 14px; }
 
 /* "Ver mais / Ver menos". */
 .ver-mais { background: none; border: 0; padding: 6px 0; color: var(--ciano); font: inherit; font-size: 14px; cursor: pointer; min-height: 36px; }
@@ -483,12 +477,12 @@ h1, h2, h3 { transform: none; }
 .pesquisar-pagina { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; }
 .pesquisar-pagina input {
   flex: 1 1 160px; min-height: 40px; padding: 6px 12px; border-radius: 8px;
-  border: 1px solid rgba(134, 212, 234, 0.35); background: var(--superficie); color: var(--titulo); font: inherit; font-size: 15px;
+  border: 1px solid rgba(211, 122, 49, 0.35); background: var(--superficie); color: var(--titulo); font: inherit; font-size: 15px;
 }
 .pesquisar-pagina button { min-height: 40px; padding: 6px 14px; border-radius: 8px; border: 0; background: var(--degrade); color: var(--fundo); font: inherit; font-size: 14px; cursor: pointer; }
 .pesquisar-resultado { font-size: 13px; color: var(--texto-suave); flex-basis: 100%; }
-mark.achado { background: rgba(255, 185, 56, 0.35); color: inherit; border-radius: 3px; }
-mark.achado.atual { background: #FFB938; color: #0C0D1D; }
+mark.achado { background: rgba(211, 122, 49, 0.35); color: inherit; border-radius: 3px; }
+mark.achado.atual { background: #D37A31; color: #0E1428; }
 
 /* Faixa de departamentos com ícones, no modelo da Amazon (13/11/2026). */
 .departamentos {
@@ -500,13 +494,13 @@ mark.achado.atual { background: #FFB938; color: #0C0D1D; }
   flex: 0 0 92px; scroll-snap-align: start;
   display: flex; flex-direction: column; align-items: center; gap: 6px;
   padding: 10px 6px; border-radius: 14px; cursor: pointer;
-  border: 1px solid rgba(242, 136, 242, 0.5); background: transparent;
+  border: 1px solid rgba(211, 122, 49, 0.5); background: transparent;
   color: var(--rosa); font: inherit; font-size: 13px; font-weight: 700; line-height: 1.2;
   transition: color var(--suave), border-color var(--suave), background-color var(--suave);
 }
 .departamento-icone { font-size: 30px; line-height: 1; }
 .departamento-nome { text-align: center; }
-.departamento:hover, .departamento:focus-visible { color: var(--ciano); border-color: var(--ciano); }
+.departamento:hover, .departamento:focus-visible { color: var(--roxo); border-color: var(--roxo); }
 .departamento:focus-visible { outline: 2px solid var(--rosa); outline-offset: 2px; }
 .departamento[aria-pressed="true"] { background: var(--degrade); color: var(--fundo); border-color: transparent; }
 .departamento.vazio { opacity: 0.55; }
@@ -519,14 +513,14 @@ mark.achado.atual { background: #FFB938; color: #0C0D1D; }
   display: flex; align-items: center; justify-content: center;
   font: inherit; font-size: 26px; font-weight: 700; line-height: 1; padding: 0 0 3px;
   color: var(--rosa); background: var(--superficie);
-  border: 1px solid rgba(242, 136, 242, 0.6);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(211, 122, 49, 0.6);
+  box-shadow: 0 2px 10px rgba(7, 10, 20, 0.45);
   transition: color var(--suave), border-color var(--suave);
 }
 .departamentos-seta.esquerda { left: -6px; }
 .departamentos-seta.direita { right: -6px; }
 .departamentos-seta[hidden] { display: none; }
-.departamentos-seta:hover, .departamentos-seta:focus-visible { color: var(--ciano); border-color: var(--ciano); }
+.departamentos-seta:hover, .departamentos-seta:focus-visible { color: var(--roxo); border-color: var(--roxo); }
 .departamentos-seta:focus-visible { outline: 2px solid var(--rosa); outline-offset: 2px; }
 
 /* Cartão com várias voltagens: "Comprar:" e um botão por voltagem, cada um com o seu link. */
@@ -534,9 +528,9 @@ mark.achado.atual { background: #FFB938; color: #0C0D1D; }
 .comprar-opcoes span { font-size: 14px; font-weight: 700; color: var(--titulo); }
 .comprar-opcoes .botao-loja { margin-top: 0; flex: 1; }
 .preco-cartao strong a { color: inherit; text-decoration: none; }
-.preco-cartao strong a:hover, .preco-cartao strong a:focus-visible { color: var(--roxo); }
+.preco-cartao strong a:hover, .preco-cartao strong a:focus-visible { color: var(--rosa); }
 .preco-valor a { color: var(--titulo); text-decoration: none; }
-.preco-valor a:hover, .preco-valor a:focus-visible { color: var(--roxo); }
+.preco-valor a:hover, .preco-valor a:focus-visible { color: var(--rosa); }
 
 
 /* Botão de tema (pedido do César em 14/11/2026): fica no alto, num cantinho à direita, logo abaixo
@@ -546,12 +540,12 @@ mark.achado.atual { background: #FFB938; color: #0C0D1D; }
   margin: 4px 0 4px auto;
   width: 38px; height: 38px; border-radius: 50%;
   display: grid; place-items: center;
-  border: 1px solid rgba(242, 136, 242, 0.5); background: transparent; color: var(--rosa);
+  border: 1px solid rgba(211, 122, 49, 0.5); background: transparent; color: var(--rosa);
   font-size: 18px; line-height: 1; cursor: pointer; padding: 0;
   transition: color var(--suave), border-color var(--suave), background-color var(--suave);
 }
 /* Igual ao "Toda a categoria" no tema escuro (pedido do César em 14/11/2026): sem brilho e sem subir. */
-.botao-tema:hover, .botao-tema:focus-visible { color: var(--ciano); border-color: var(--ciano); }
+.botao-tema:hover, .botao-tema:focus-visible { color: var(--roxo); border-color: var(--roxo); }
 .botao-tema:focus-visible { outline: 2px solid var(--rosa); outline-offset: 3px; }
 /* Links das lojas na mesma faixa do botão de tema, à esquerda dele (pedido do César em 20/11/2026). */
 .faixa-tema { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin: 4px 0; }
@@ -559,9 +553,9 @@ mark.achado.atual { background: #FFB938; color: #0C0D1D; }
 .lojas-topo { display: flex; flex-wrap: wrap; gap: 8px; }
 .loja-topo {
   min-height: 44px; display: inline-flex; align-items: center; padding: 6px 16px; border-radius: 999px;
-  border: 1px solid rgba(242, 136, 242, 0.5); color: var(--rosa); font-size: 14px; font-weight: 600;
+  border: 1px solid rgba(211, 122, 49, 0.5); color: var(--rosa); font-size: 14px; font-weight: 600;
   text-decoration: none; white-space: nowrap;
   transition: color var(--suave), border-color var(--suave);
 }
-.loja-topo:hover, .loja-topo:focus-visible { color: var(--ciano); border-color: var(--ciano); }
+.loja-topo:hover, .loja-topo:focus-visible { color: var(--roxo); border-color: var(--roxo); }
 .loja-topo:focus-visible { outline: 2px solid var(--rosa); outline-offset: 3px; }
