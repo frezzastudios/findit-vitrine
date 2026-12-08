@@ -191,7 +191,7 @@
   color: var(--titulo);
   text-decoration: none;
 }
-.cartao-produto h2 a:hover, .cartao-produto h2 a:focus-visible { color: var(--rosa); }
+.cartao-produto h2 a:hover, .cartao-produto h2 a:focus-visible { color: var(--mouse); }
 
 .cartao-produto .resumo {
   margin: 0;
@@ -369,6 +369,10 @@ h1, h2, h3 { transform: none; }
   --titulo: #FFFFFF;
   --texto: #ECECEE;
   --texto-suave: #CACBD0;
+  /* Mouse por cima (07/12/2026, pedido do César): caramelo do logo, 5,7:1 sobre o fundo e
+     5,1:1 sobre os cartões. No selecionado, o fundo inteiro fica caramelo com letra marinho. */
+  --mouse: #D37A31;
+  --selecionado-mouse: #D37A31;
 }
 
 /* Lupa no modelo da Amazon (pedido do César em 13/11/2026). */
@@ -528,9 +532,9 @@ mark.achado.atual { background: #D37A31; color: #0E1428; }
 .comprar-opcoes span { font-size: 14px; font-weight: 700; color: var(--titulo); }
 .comprar-opcoes .botao-loja { margin-top: 0; flex: 1; }
 .preco-cartao strong a { color: inherit; text-decoration: none; }
-.preco-cartao strong a:hover, .preco-cartao strong a:focus-visible { color: var(--rosa); }
+.preco-cartao strong a:hover, .preco-cartao strong a:focus-visible { color: var(--mouse); }
 .preco-valor a { color: var(--titulo); text-decoration: none; }
-.preco-valor a:hover, .preco-valor a:focus-visible { color: var(--rosa); }
+.preco-valor a:hover, .preco-valor a:focus-visible { color: var(--mouse); }
 
 
 /* Botão de tema (pedido do César em 14/11/2026): fica no alto, num cantinho à direita, logo abaixo
@@ -563,15 +567,16 @@ mark.achado.atual { background: #D37A31; color: #0E1428; }
 /* Tema escuro, 07/12/2026 (pedido do César): filtros, departamentos, tipo de produto, ordenar,
    lojas e botões de contorno na mesma cor, branca, como no claro já eram todos marinho.
    --titulo é branco no escuro e marinho no claro, então o tema claro não muda.
-   Ao passar o mouse a letra e a borda ficam champanhe (o claro tem regra própria em tema-claro.css).
-   [SUPERADO em 07/12/2026: esses botões tinham letra caramelo no escuro.] */
+   Ao passar o mouse a letra e a borda ficam caramelo, que aparece mais (o claro tem regra própria
+   em tema-claro.css). [SUPERADO em 07/12/2026: esses botões tinham letra caramelo no escuro.]
+   [SUPERADO em 07/12/2026: o mouse por cima deixava champanhe; vale caramelo, --mouse.] */
 .chip, .pilula, .departamento, .departamentos-seta, .botao-icone, .botao-contorno, .botao-tema,
 .loja-topo, .etiqueta { color: var(--titulo); }
 .pilula:hover, .pilula:focus-visible, .chip:hover, .chip:focus-visible,
 .departamento:hover, .departamento:focus-visible, .departamentos-seta:hover, .departamentos-seta:focus-visible,
 .botao-icone:hover, .botao-icone:focus-visible, .botao-contorno:hover, .botao-contorno:focus-visible,
 .botao-tema:hover, .botao-tema:focus-visible, .loja-topo:hover, .loja-topo:focus-visible {
-  color: var(--rosa); border-color: var(--rosa);
+  color: var(--mouse); border-color: var(--mouse);
 }
 @supports (appearance: base-select) {
   .busca select::picker-icon, .seletor select::picker-icon { color: var(--titulo); }
@@ -579,4 +584,23 @@ mark.achado.atual { background: #D37A31; color: #0E1428; }
 /* O degradê cobre a borda inteira nos selecionados, sem repetir nos cantos (igual ao tema claro). */
 .departamento[aria-pressed="true"], .pilula[aria-pressed="true"], .chip[aria-pressed="true"] {
   background: var(--degrade) border-box; background-origin: border-box; background-repeat: no-repeat;
+}
+/* Selecionado com o mouse por cima (07/12/2026, pedido do César): a letra champanhe sumia no
+   degradê; agora o botão fica caramelo chapado com letra marinho (5,7:1). */
+.departamento[aria-pressed="true"]:hover, .departamento[aria-pressed="true"]:focus-visible,
+.pilula[aria-pressed="true"]:hover, .pilula[aria-pressed="true"]:focus-visible,
+.chip[aria-pressed="true"]:hover, .chip[aria-pressed="true"]:focus-visible {
+  background: var(--selecionado-mouse) border-box; background-origin: border-box; background-repeat: no-repeat;
+  color: #0E1428;
+}
+
+/* Tela inteira na página inicial (07/12/2026, pedido do César): de 900 px para cima a página deixa
+   de ficar presa em 1200 px no centro. Filtros encostam na esquerda, "Classificar por", lojas e
+   tema encostam na direita, os produtos ocupam o meio com mais cartões por fileira (cada cartão
+   com no mínimo 250 px, perto do tamanho de antes) e os departamentos crescem até as bordas.
+   Se não couberem todos, voltam a 92 px e as setinhas aparecem, como antes. Celular não muda. */
+@media (min-width: 900px) {
+  .pagina.larga.tela-cheia { max-width: none; padding: 0 24px; }
+  .tela-cheia .resultados .grade { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+  .tela-cheia .departamento { flex: 1 0 92px; }
 }

@@ -18,7 +18,13 @@
   --ciano: #0E1428;
   --roxo: #0E1428;
   --rosa: #0E1428; /* [SUPERADO em 07/12/2026: era #3B0F5C, roxo bem escuro; vale o marinho do logo] */
-  --degrade: #D37A31;
+  /* Mesmo degradê do escuro, do caramelo ao champanhe (07/12/2026, pedido do César). Letra marinho
+     em cima dá no mínimo 5,7:1 (no caramelo).
+     [SUPERADO em 07/12/2026: era caramelo chapado, #D37A31; depois azul ao caramelo, reprovado.] */
+  --degrade: linear-gradient(90deg, #D37A31, #E9C9A3);
+  /* No claro o mouse continua como antes: letra marinho e o selecionado mantém o degradê. */
+  --mouse: #0E1428;
+  --selecionado-mouse: var(--degrade);
   --sombra: 0 1px 3px rgba(14, 20, 40, 0.08), 0 4px 14px rgba(14, 20, 40, 0.06);
 }
 body {
