@@ -436,6 +436,12 @@ h1, h2, h3 { transform: none; }
   .painel-filtros summary { display: none; }
   .resultados .grade { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+/* 4 produtos por fileira na página no centro (07/12/2026, pedido do César). Abaixo de 1100 px
+   continua 3, para o cartão não ficar apertado ao lado dos filtros.
+   [SUPERADO em 07/12/2026: eram 3 por fileira em toda tela de 900 px para cima.] */
+@media (min-width: 1100px) {
+  .resultados .grade { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 
 /* Estrelas: 5 cinzas e, por cima, 5 amarelas cortadas na largura da nota. */
 .estrelas { position: relative; display: inline-block; font-size: 16px; line-height: 1; letter-spacing: 1px; color: rgba(255,255,255,0.25); vertical-align: -1px; }
@@ -594,16 +600,8 @@ mark.achado.atual { background: #D37A31; color: #0E1428; }
   color: #0E1428;
 }
 
-/* Tela inteira na página inicial (07/12/2026, pedido do César): de 900 px para cima a página deixa
-   de ficar presa em 1200 px no centro. Filtros encostam na esquerda, "Classificar por", lojas e
-   tema encostam na direita, os produtos ocupam o meio com mais cartões por fileira (cada cartão
-   com no mínimo 250 px, perto do tamanho de antes) e os departamentos crescem até as bordas.
-   Se não couberem todos, voltam a 92 px e as setinhas aparecem, como antes. Celular não muda. */
-@media (min-width: 900px) {
-  .pagina.larga.tela-cheia { max-width: none; padding: 0 24px; }
-  .tela-cheia .resultados .grade { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
-  .tela-cheia .departamento { flex: 1 0 92px; }
-}
+/* [SUPERADO em 07/12/2026: a página inicial em tela inteira, pedida no mesmo dia, saiu; pedido do
+   César: volta ao centro, presa em 1200 px, como antes.] */
 
 /* Linha de texto com no máximo uns 70 caracteres na página do produto (07/12/2026, pedido do César
    para seguir a fonte): o Baymard indica 50 a 75 caracteres por linha e cansaço acima de 100
@@ -625,12 +623,4 @@ mark.achado.atual { background: #D37A31; color: #0E1428; }
 .painel-filtros summary:hover::after, .painel-filtros summary:focus-visible::after { color: var(--mouse); }
 @media (min-width: 900px) { .painel-filtros, .painel-filtros:has(summary:hover) { border-color: transparent; } }
 
-/* No máximo 8 colunas de produtos na página inicial (07/12/2026, pedido do César para seguir a fonte):
-   o Baymard indica grade de no máximo 5 a 8 colunas em tela grande
-   (https://baymard.com/research-articles/responsive-upscaling). Em 3840 px davam 13; agora o cartão
-   cresce para a fileira nunca passar de 8. Cada cartão continua com no mínimo 250 px. */
-@media (min-width: 900px) {
-  .tela-cheia .resultados .grade {
-    grid-template-columns: repeat(auto-fill, minmax(max(250px, calc((100% - 7 * 16px) / 8)), 1fr));
-  }
-}
+/* [SUPERADO em 07/12/2026: limite de 8 colunas da tela inteira; saiu junto com ela.] */
