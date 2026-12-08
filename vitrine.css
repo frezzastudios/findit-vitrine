@@ -604,3 +604,33 @@ mark.achado.atual { background: #D37A31; color: #0E1428; }
   .tela-cheia .resultados .grade { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
   .tela-cheia .departamento { flex: 1 0 92px; }
 }
+
+/* Linha de texto com no máximo uns 70 caracteres na página do produto (07/12/2026, pedido do César
+   para seguir a fonte): o Baymard indica 50 a 75 caracteres por linha e cansaço acima de 100
+   (https://baymard.com/blog/line-length-readability). "Do fabricante" dava 112 por linha em 1920 px. */
+.d-detalhes p, .d-detalhes .lista { max-width: 44em; }
+
+/* Botão "Filtros" da tela apertada (07/12/2026, pedido do César): ganha a setinha para baixo, igual
+   ao "Mais recentes", que vira para cima quando abre; com o mouse por cima a borda fica caramelo
+   e, no escuro, a letra também (no claro a letra continua marinho, que já contrasta). */
+.painel-filtros { border: 1px solid transparent; }
+.painel-filtros summary { gap: 8px; list-style: none; }
+.painel-filtros summary::-webkit-details-marker { display: none; }
+.painel-filtros summary::after {
+  content: "\25BC"; font-size: 0.75em; color: var(--rosa); transition: transform 0.2s;
+}
+.painel-filtros[open] summary::after { transform: rotate(180deg); }
+.painel-filtros:has(summary:hover), .painel-filtros:has(summary:focus-visible) { border-color: #D37A31; }
+.painel-filtros summary:hover, .painel-filtros summary:focus-visible { color: var(--mouse); outline: none; }
+.painel-filtros summary:hover::after, .painel-filtros summary:focus-visible::after { color: var(--mouse); }
+@media (min-width: 900px) { .painel-filtros, .painel-filtros:has(summary:hover) { border-color: transparent; } }
+
+/* No máximo 8 colunas de produtos na página inicial (07/12/2026, pedido do César para seguir a fonte):
+   o Baymard indica grade de no máximo 5 a 8 colunas em tela grande
+   (https://baymard.com/research-articles/responsive-upscaling). Em 3840 px davam 13; agora o cartão
+   cresce para a fileira nunca passar de 8. Cada cartão continua com no mínimo 250 px. */
+@media (min-width: 900px) {
+  .tela-cheia .resultados .grade {
+    grid-template-columns: repeat(auto-fill, minmax(max(250px, calc((100% - 7 * 16px) / 8)), 1fr));
+  }
+}
