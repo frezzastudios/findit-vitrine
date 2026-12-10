@@ -21,7 +21,8 @@
   /* Mesmo degradê do escuro, do caramelo ao champanhe (07/12/2026, pedido do César). Letra marinho
      em cima dá no mínimo 5,7:1 (no caramelo).
      [SUPERADO em 07/12/2026: era caramelo chapado, #D37A31; depois azul ao caramelo, reprovado.] */
-  --degrade: linear-gradient(90deg, #D37A31, #E9C9A3);
+  /* [SUPERADO em 09/12/2026: era o degradê do caramelo ao champanhe, linear-gradient(90deg, #D37A31, #E9C9A3); vale o caramelo cheio do logo, pedido do César] */
+  --degrade: #D37A31;
   /* No claro o mouse continua como antes: letra marinho e o selecionado mantém o degradê. */
   --mouse: #0E1428;
   --selecionado-mouse: var(--degrade);

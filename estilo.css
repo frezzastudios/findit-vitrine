@@ -33,7 +33,8 @@
   --rosa: var(--champanhe);
   /* Preenchimentos em degradê do caramelo ao champanhe (pedido do César em 07/12/2026).
      [SUPERADO em 07/12/2026: era caramelo chapado, sem degradê.] Brilho continua caramelo. */
-  --degrade: linear-gradient(90deg, #D37A31, #E9C9A3);
+  /* [SUPERADO em 09/12/2026: era o degradê do caramelo ao champanhe, linear-gradient(90deg, #D37A31, #E9C9A3); vale o caramelo cheio do logo, pedido do César] */
+  --degrade: #D37A31;
   --brilho-ciano: 0 0 16px rgba(211, 122, 49, 0.3);
   --brilho-rosa: 0 0 16px rgba(211, 122, 49, 0.3);
   --brilho-roxo: 0 0 16px rgba(211, 122, 49, 0.35);
