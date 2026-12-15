@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-07T22:49:54",
+  "gerado_em": "2026-12-15T18:13:38",
   "lojas": {
     "loja-1": {
       "rotulo": "Loja parceira",
@@ -10979,6 +10979,12 @@
           "40 cm"
         ]
       }
+    }
+  ],
+  "looks": [
+    {
+      "numero": 8,
+      "categoria": "moda"
     }
   ]
 }
