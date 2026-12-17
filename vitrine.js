@@ -346,14 +346,6 @@
     var subs = dados.categorias[estado.cat].sub;
     var nSub = contarPor(porCategoria, function (p) { return subsDe(p, estado.cat); });
     el.subs.appendChild(pilula("Toda a categoria", !estado.sub, function () { mudar({ sub: "" }); }));
-    // Looks (pedido do César em 09/12/2026): ficam dentro da categoria, com página própria em looks/.
-    if (looksDe(estado.cat)) {
-      var linkLooks = document.createElement("a");
-      linkLooks.className = "pilula pilula-link";
-      linkLooks.href = "looks/";
-      linkLooks.textContent = "Looks (" + looksDe(estado.cat) + ")";
-      el.subs.appendChild(linkLooks);
-    }
     Object.keys(subs).forEach(function (id) {
       if (!nSub[id]) return;
       el.subs.appendChild(pilula(subs[id] + " (" + nSub[id] + ")", estado.sub === id,
@@ -721,6 +713,55 @@
     return li;
   }
 
+  // Cartão "Looks" dentro da categoria (César, 16/12/2026; substitui a pílula "Looks (N)" de 09/12):
+  // aparece como o primeiro cartão da grade em "Toda a categoria", sem busca digitada; abre a lista em looks/.
+  function cartaoPastaDeLooks(cat) {
+    var looks = (dados.looks || []).filter(function (l) { return l.categoria === cat; });
+    var li = document.createElement("li");
+    li.className = "cartao-produto cartao-look cartao-pasta";
+    var foto = looks[0] && looks[0].foto;
+    if (foto) {
+      var linkFoto = document.createElement("a");
+      linkFoto.href = "looks/";
+      linkFoto.className = "foto";
+      linkFoto.tabIndex = -1;
+      linkFoto.setAttribute("aria-hidden", "true");
+      var img = document.createElement("img");
+      img.src = foto;
+      img.alt = "";
+      img.loading = "lazy";
+      img.width = 400;
+      img.height = 533;
+      linkFoto.appendChild(img);
+      li.appendChild(linkFoto);
+    }
+    var corpo = document.createElement("div");
+    corpo.className = "corpo";
+    // Sem etiqueta "Pasta" e sem desenho de pasta (César, 16/12/2026): só o ícone de roupa de Moda e "Looks".
+    var h2 = document.createElement("h2");
+    var linkNome = document.createElement("a");
+    linkNome.href = "looks/";
+    linkNome.className = "titulo-com-icone";
+    var icone = document.createElement("span");
+    icone.setAttribute("aria-hidden", "true");
+    icone.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:block">' + ICONES.moda + "</svg>";
+    linkNome.appendChild(icone);
+    linkNome.appendChild(document.createTextNode("Looks"));
+    h2.appendChild(linkNome);
+    corpo.appendChild(h2);
+    var info = document.createElement("p");
+    info.className = "info";
+    info.textContent = (looks.length === 1 ? "1 look montado" : looks.length + " looks montados") + " com peças da C&A";
+    corpo.appendChild(info);
+    var botao = document.createElement("a");
+    botao.className = "botao-loja";
+    botao.href = "looks/";
+    botao.textContent = "Ver os looks";
+    corpo.appendChild(botao);
+    li.appendChild(corpo);
+    return li;
+  }
+
   function desenhar(manterQuantos) {
     montarPilulas(dados.produtos.filter(function (p) { return estaEm(p, estado.cat, ""); }));
     montarOrdens();
@@ -730,11 +771,14 @@
     var total = r.lista.length;
     estado.mostrados = Math.min(total, Math.max(porPagina, manterQuantos || 0));
     el.grade.replaceChildren.apply(el.grade, r.lista.slice(0, estado.mostrados).map(cartao));
+    var comPasta = !!(estado.cat && !estado.sub && !estado.q.trim() && !estado.desejos && looksDe(estado.cat));
+    if (comPasta) el.grade.insertBefore(cartaoPastaDeLooks(estado.cat), el.grade.firstChild);
     var texto = total === 1 ? "1 resultado" : total + " resultados";
     if (total > estado.mostrados) texto = "1-" + estado.mostrados + " de " + texto;
     if (estado.q.trim()) texto += " para “" + estado.q.trim() + "”";
+    if (comPasta && !total) texto = looksDe(estado.cat) === 1 ? "1 look" : looksDe(estado.cat) + " looks";
     el.contagem.textContent = texto;
-    el.vazio.hidden = total > 0;
+    el.vazio.hidden = total > 0 || comPasta;
     if (!total) el.vazio.textContent = (estado.cat && !estado.q.trim() && !contarPor(dados.produtos, catsDe)[estado.cat])
       ? "Ainda não temos descobertas em " + dados.categorias[estado.cat].nome + ". Em breve."
       : "Nenhuma descoberta com essa busca. Tente outra palavra ou digite o nº da descoberta que aparece no vídeo.";
