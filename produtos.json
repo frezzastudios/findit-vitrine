@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-16T21:43:11",
+  "gerado_em": "2026-12-18T14:51:20",
   "lojas": {
     "loja-1": {
       "rotulo": "Loja parceira",
@@ -10985,12 +10985,12 @@
     {
       "numero": 11,
       "categoria": "moda",
-      "foto": "fotos/look-011-ugc-look11-beatriz-parada-quadro-1536x2304_publi.jpg"
+      "foto": "fotos/look-011-ugc-look11-beatriz-parada-quadro-1536x2304_marca.jpg"
     },
     {
       "numero": 8,
       "categoria": "moda",
-      "foto": "fotos/look-008-look08_flutuante_feed_app_1080x1440_publi.jpg"
+      "foto": "fotos/look-008-look08_flutuante_feed_app_1080x1440_marca.jpg"
     }
   ]
 }
