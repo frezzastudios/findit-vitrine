@@ -157,7 +157,13 @@ h2.sec{text-align:center;font-size:22px;color:var(--pag-ink);margin:40px 0 16px}
 .atalho.cheia img.prod,html.claro .atalho.cheia img.prod{object-fit:contain;background:#fff;mix-blend-mode:normal;padding:6px 0}
 .atalho.cheia::after{content:"";position:absolute;inset:0;background:rgba(14,20,40,.45)}
 .atalho.cheia span,html.claro .atalho.cheia span{width:100%;justify-content:center;text-align:center;background:none;color:#fff;text-transform:uppercase;font-size:20px;font-weight:800;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.5);z-index:2}
+@media(max-width:640px){.busca input::placeholder{font-size:11px}.bola p{font-size:11px;letter-spacing:-.3px;margin:8px 0 0}}
+@media(max-width:360px){.busca input::placeholder{font-size:9.5px}.bola p{font-size:10px;letter-spacing:-.4px}}
+/* Celular: texto dos atalhos encolhe para caber inteiro no quadrado (César, 19/12/2026). */
+@media(max-width:900px){.atalho.cheia span,html.claro .atalho.cheia span{font-size:clamp(9px,2.9vw,20px);letter-spacing:.01em;padding:0 3px;overflow-wrap:normal;word-break:keep-all}}
 @media(max-width:900px){.palco{grid-template-columns:1fr}.lado{grid-template-columns:repeat(3,1fr);grid-template-rows:none}.lado .atalho{min-height:70px}.atalho span{position:relative;z-index:1;align-self:stretch;display:flex;align-items:center;width:80%;padding:0 16px;background:var(--rot);color:var(--rot-ink);font-weight:700;font-size:15px}.blocos{grid-template-columns:1fr}}
+/* Tela estreita: cabeçalho em duas linhas (logo + ícones, busca embaixo), nada some (César, 19/12/2026). */
+@media(max-width:900px){.cab{display:flex;flex-wrap:wrap;gap:10px}.cab .icones{margin-left:auto}.busca{order:3;flex-basis:100%;max-width:none}}
 @media(max-width:640px){.cab{display:flex;flex-wrap:wrap;gap:10px}.cab .icones{margin-left:auto}.busca{order:3;flex-basis:100%;max-width:none}.busca select{display:none}.slide{grid-template-columns:1fr;}.slide .foto{height:220px;order:-1}.slide .foto img{max-height:200px}.bola .c{width:76px;height:76px}.bolas{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}}
 /* Banner: foto na tela toda, tarja marinho translúcida colada na borda de baixo; setas e bolinhas sempre na frente (pedido do César, 19/12/2026) */
 .banner .slide{position:relative;display:block;min-height:340px;overflow:hidden}
@@ -177,6 +183,8 @@ html.claro .banner .slide .preco{color:var(--caramelo)}
 .banner .nav{z-index:3}
 .pontos{z-index:3}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* Computador (acima de 900 px): o layout é sempre o de 1240 px; janela menor só encolhe a página inteira, nada pula (César, 19/12/2026). */
+@media(min-width:901px){body{min-width:1240px}}
 </style>
 </head>
 <body>
@@ -290,5 +298,10 @@ $("tema").onclick=()=>{document.documentElement.classList.toggle("claro");pinta(
 addEventListener("message",e=>{if(e.data&&e.data.lista){document.getElementById("quadroLista").style.height=e.data.lista+"px"}});
 </script>
 <script src="consentimento.js?v=bb13c4e5"></script>
+<script>
+/* Janela entre 901 e 1240 px: encolhe a página inteira em vez de reorganizar. */
+(function(){function f(){document.body.style.zoom="";var z=document.documentElement.clientWidth;document.body.style.zoom=(z>900&&z<1240)?z/1240:"";}
+addEventListener("resize",f);addEventListener("load",f);f();})();
+</script>
 </body>
 </html>
