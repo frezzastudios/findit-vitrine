@@ -160,9 +160,9 @@ h2.sec{text-align:center;font-size:22px;color:var(--pag-ink);margin:40px 0 16px}
 <header>
   <div class="cab">
     <a class="marca" href="./"><img src="icone.png" alt="">Find It | Store</a>
-    <form class="busca" role="search" action="./" method="get">
+    <form id="busca" class="busca" role="search" action="./" method="get">
       <select aria-label="Onde buscar" name="cat" id="buscaCat"><option value="">Todos</option><option value="ar-e-ventilacao">Ar e ventilação</option><option value="eletronicos">Eletrônicos</option><option value="celulares">Celulares</option><option value="informatica">Informática</option><option value="games">Games</option><option value="eletrodomesticos">Eletrodomésticos</option><option value="casa-e-cozinha">Casa e cozinha</option><option value="casa">Casa e decoração</option><option value="cama-mesa-banho">Cama, mesa e banho</option><option value="moveis">Móveis</option><option value="ferramentas">Ferramentas e construção</option><option value="beleza">Beleza e cuidados</option><option value="saude">Saúde</option><option value="esportes">Esportes</option><option value="moda">Moda</option><option value="relogios-joias">Relógios e joias</option><option value="livros">Livros e eBooks</option><option value="bebes">Bebês</option><option value="brinquedos">Brinquedos</option><option value="pet">Pet</option><option value="automotivo">Automotivo</option><option value="papelaria">Papelaria e escritório</option><option value="mercado">Mercado</option><option value="instrumentos">Instrumentos musicais</option></select>
-      <input id="q" name="q" type="search" placeholder="Busque por nome, marca ou medida" aria-label="Buscar">
+      <input id="campo-busca" name="q" type="search" placeholder="Busque por nome, marca ou medida" aria-label="Buscar">
       <button aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
     </form>
     <div class="icones">
@@ -257,12 +257,13 @@ const mandaTema=()=>{const q=$("quadroLista"),s=(document.documentElement.classL
 const pinta=()=>{$("tema").innerHTML=document.documentElement.classList.contains("claro")?sol:lua};
 try{if(localStorage.getItem("findit-tema")==="escuro")document.documentElement.classList.add("claro")}catch(e){}
 pinta();mandaTema();
-{const u=new URLSearchParams(location.search);if(u.get("q"))$("q").value=u.get("q");if(u.get("cat"))$("buscaCat").value=u.get("cat");if(location.search)addEventListener("load",()=>$("quadroLista").scrollIntoView())}
+{const u=new URLSearchParams(location.search);if(u.get("q"))$("campo-busca").value=u.get("q");if(u.get("cat"))$("buscaCat").value=u.get("cat");if(location.search)addEventListener("load",()=>$("quadroLista").scrollIntoView())}
 $("todasCat").onclick=()=>$("quadroLista").scrollIntoView({behavior:"smooth"});
 $("tema").onclick=()=>{document.documentElement.classList.toggle("claro");pinta();mandaTema();try{localStorage.setItem("findit-tema",document.documentElement.classList.contains("claro")?"escuro":"claro")}catch(e){}};
 }
 
 addEventListener("message",e=>{if(e.data&&e.data.lista){document.getElementById("quadroLista").style.height=e.data.lista+"px"}});
 </script>
+<script src="consentimento.js?v=641a6620"></script>
 </body>
 </html>
