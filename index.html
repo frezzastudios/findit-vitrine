@@ -1,10 +1,8 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="p:domain_verify" content="0fc75100d134b38085437f554b835678"/>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Descobertas | Find It | Store</title>
 <meta name="description" content="As descobertas da Find It, separadas por categoria e por loja. Menos tempo pesquisando. Mais tempo aproveitando.">
 <meta name="theme-color" content="#0E1428">
 <link rel="canonical" href="https://find.it.cesarfrezza.com.br/">
@@ -45,99 +43,226 @@
 </script>
 <link rel="icon" type="image/png" href="icone.png">
 <link rel="apple-touch-icon" href="icone.png">
-<link rel="stylesheet" href="estilo.css?v=5a650967">
-<link rel="stylesheet" href="vitrine.css?v=ed720bc3">
-<link rel="stylesheet" href="tema-claro.css?v=30138007" id="tema-claro">
-<script>try{if(localStorage.getItem("findit-tema")==="escuro")document.getElementById("tema-claro").disabled=true}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descobertas | Find It | Store</title>
+<style>
+@font-face{font-family:"Montserrat";src:url("Montserrat-Latin-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--marinho:#0E1428;--caramelo:#D37A31;--champ:#E9C9A3;
+  --ink:#262B3D;--tit:#0E1428;--suave:#515664;--preco:#B5601F;
+  --faixa:#FBF3E6;--faixa-ink:#0E1428;--topo:#0E1428;--topo-ink:#fff;--linha:rgba(14,20,40,.12);
+  --pag:#F7ECE0;--pag-ink:#0E1428;--card:#fff;--card-tit:#0E1428;
+  --atalho:linear-gradient(90deg,#E6E7EA,#F2F2F4);--rot:linear-gradient(90deg,#0E1428 0%,#0E1428 35%,rgba(14,20,40,.75) 55%,rgba(14,20,40,.35) 78%,rgba(14,20,40,0) 100%);--rot-ink:#fff;--bola:#ECECEE}
+html.claro{--ink:#E2E3E5;--tit:#fff;--suave:#BCBDC3;--preco:#D37A31;
+  --faixa:#D37A31;--faixa-ink:#0E1428;--topo:#D37A31;--topo-ink:#0E1428;--linha:rgba(255,255,255,.12);
+  --pag:#0E1428;--pag-ink:#fff;--card:#1A2033;--card-tit:#fff;
+  --atalho:linear-gradient(90deg,#1A2033,#252C44);--rot:linear-gradient(90deg,#D37A31 0%,#D37A31 35%,rgba(211,122,49,.75) 55%,rgba(211,122,49,.35) 78%,rgba(211,122,49,0) 100%);--rot-ink:#0E1428;--bola:#1A2033}
+*{box-sizing:border-box;min-width:0}
+html{background:#F5F6F6}html.claro{background:#0E1428}
+body{margin:0;min-height:100vh;background:var(--pag);color:var(--ink);font:500 15px/1.45 "Montserrat",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.nota-rasc{background:#fff3c4;color:#3b2a00;font-size:13px;text-align:center;padding:6px 12px}
+.faixa{background:var(--faixa);color:var(--faixa-ink);font-size:13px;font-weight:600;text-align:center;padding:8px 16px}
+header{background:var(--topo);color:var(--topo-ink)}
+.cab{max-width:1240px;margin:auto;display:flex;align-items:center;gap:20px;padding:12px 16px}
+.marca{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:600;white-space:nowrap}
+.marca img{width:40px;height:40px;border-radius:50%}
+.busca{flex:1;display:flex;background:#fff;border-radius:6px;overflow:hidden;border:2px solid #fff;max-width:620px}
+.busca select{border:0;background:#fff;color:#0E1428;font-weight:600;padding:0 10px;font:inherit;font-size:14px}
+.busca input{flex:1;border:0;padding:10px 12px;font:inherit;font-size:16px;color:#0E1428;outline:0;background:#fff}
+.busca input::placeholder{color:#0E1428;opacity:.85}
+.busca button{border:0;background:var(--marinho);color:#fff;padding:0 18px;border-radius:4px;margin:2px}
+html.claro .busca button{background:var(--marinho)}
+.icones{display:flex;gap:6px;margin-left:auto}
+.icones button{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:inherit;display:grid;place-items:center}
+.icones button:hover{background:rgba(255,255,255,.12)}
+.icones svg{width:24px;height:24px}
+nav.cats{max-width:1240px;margin:auto;display:flex;align-items:center;padding:0 16px}
+.cats .lista{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.cats .lista::-webkit-scrollbar{display:none}
+.cats a,.cats .todas{flex:none;padding:10px 12px;font-size:14px;font-weight:500;white-space:nowrap;border-bottom:3px solid transparent;color:inherit;background:none;border-top:0;border-left:0;border-right:0}
+.cats a:hover,.cats a.on{border-bottom-color:var(--caramelo)}
+html.claro .cats a:hover,html.claro .cats a.on{border-bottom-color:var(--marinho)}
+.cats a.forte{color:var(--champ);font-weight:700}
+html.claro .cats a.forte{color:var(--marinho)}
+.cats .seta{flex:none;width:36px;height:36px;border:0;background:none;color:inherit;font-size:20px}
+main{max-width:1240px;margin:auto;padding:20px 16px 48px}
+.palco{display:grid;grid-template-columns:1fr 2.4fr 1fr;gap:14px}
+.lado{display:grid;gap:14px;grid-template-rows:repeat(3,1fr)}
+.atalho{position:relative;border-radius:6px;overflow:hidden;background:var(--atalho);display:flex;align-items:center;min-height:86px}
+.atalho img{position:absolute;right:0;top:0;height:100%;width:55%;object-fit:cover;object-position:center top}
+.atalho img.prod{object-fit:contain;padding:8px;mix-blend-mode:multiply}
+html.claro .atalho img.prod{mix-blend-mode:normal;background:#fff}
+.atalho span{position:relative;z-index:1;align-self:stretch;display:flex;align-items:center;width:80%;padding:0 16px;background:var(--rot);color:var(--rot-ink);font-weight:700;font-size:15px}
+.banner{position:relative;border-radius:8px;overflow:hidden;background:var(--sup)}
+.trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:100%}
+.trilho::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;min-height:300px;background:linear-gradient(120deg,var(--marinho) 0 55%,#1d2744);color:#fff}
+html.claro .slide{background:linear-gradient(120deg,#fff 0 55%,#F7E6D6);color:var(--marinho)}
+.slide .txt{padding:24px 28px}
+.slide small{display:inline-block;background:var(--caramelo);color:var(--marinho);font-weight:700;font-size:13px;padding:3px 10px;border-radius:3px}
+.slide h2{font-size:clamp(20px,2.6vw,32px);line-height:1.1;margin:10px 0 8px;font-weight:700}
+.slide .preco{font-size:28px;font-weight:800;color:var(--caramelo)}
+html.claro .slide .preco{color:#B5601F}
+.slide .preco sup{font-size:14px}
+.slide .det{font-size:13px;opacity:.85;margin-top:2px}
+.slide .bt{display:inline-block;margin-top:14px;background:var(--caramelo);color:var(--marinho);font-weight:700;padding:10px 20px;border-radius:4px}
+.slide .foto{height:100%;display:grid;place-items:center;padding:16px;background:#fff}
+.slide .foto img{max-height:268px;max-width:100%;object-fit:contain}
+.slide.look .foto{padding:0;background:none}
+.slide.look .foto img{max-height:none;height:100%;width:100%;object-fit:cover;object-position:center top}
+.banner .nav{position:absolute;top:50%;translate:0 -50%;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:var(--marinho);font-size:18px}
+.banner .ant{left:10px}.banner .prox{right:10px}
+.pontos{position:absolute;bottom:10px;left:28px;display:flex;gap:6px}
+.pontos i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4)}
+html.claro .pontos i{background:rgba(14,20,40,.25)}
+.pontos i.on{background:var(--caramelo);width:22px;border-radius:4px}
+.bolas{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:18px 10px;margin:34px 0 10px;text-align:center}
+.bola .c{width:96px;height:96px;margin:auto;border-radius:50%;background:#fff;overflow:hidden;display:grid;place-items:center;border:2px solid transparent;transition:border-color .2s}
+.bola:hover .c{border-color:var(--caramelo)}
+.bola .c img{width:86%;height:86%;object-fit:contain}
+.bola .c img.cheia{width:100%;height:100%;object-fit:cover;object-position:center top}
+.bola p{color:var(--pag-ink);margin:8px 2px 0;font-size:12.5px;font-weight:600;line-height:1.25;letter-spacing:-.2px}
+.blocos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.bloco{background:var(--card);border-radius:8px;padding:16px}
+.bloco h3{margin:0 0 12px;font-size:20px;color:var(--card-tit);display:flex;justify-content:space-between}
+.bloco h3 a{font-size:14px;font-weight:700;align-self:center;background:var(--caramelo);color:var(--marinho);padding:6px 14px;border-radius:20px;text-decoration:none}
+html.claro .bloco h3 a{background:var(--caramelo);color:var(--marinho)}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini .f{aspect-ratio:3/4;background:#fff;border-radius:6px;display:grid;place-items:center;overflow:hidden}
+.mini .f img{max-width:86%;max-height:86%;object-fit:contain}
+.mini .f img.cheia{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center top}
+.mini b{display:block;margin-top:6px;font-size:17px;color:var(--preco)}
+
+.mini span{font-size:13px;color:var(--suave)}
+h2.sec{text-align:center;font-size:22px;color:var(--pag-ink);margin:40px 0 16px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.card{background:var(--card);border-radius:8px;overflow:hidden}
+.card .f{aspect-ratio:1;background:#fff;display:grid;place-items:center}
+.card .f img{max-width:84%;max-height:84%;object-fit:contain}
+.card .t{padding:10px 12px 14px}
+.card p{margin:0;font-size:14px;line-height:1.35;height:2.7em;overflow:hidden}
+.card b{display:block;margin-top:6px;font-size:18px;color:var(--preco)}
+
+.card small{color:var(--suave);font-size:13px}
+.leg{font-size:13px;color:var(--pag-ink);opacity:.75;text-align:center;margin-top:10px}
+.atalho.cheia img{width:100%;object-position:center 20%}
+.atalho.cheia img.prod,html.claro .atalho.cheia img.prod{object-fit:contain;background:#fff;mix-blend-mode:normal;padding:6px 0}
+.atalho.cheia::after{content:"";position:absolute;inset:0;background:rgba(14,20,40,.45)}
+.atalho.cheia span,html.claro .atalho.cheia span{width:100%;justify-content:center;text-align:center;background:none;color:#fff;text-transform:uppercase;font-size:20px;font-weight:800;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.5);z-index:2}
+@media(max-width:900px){.palco{grid-template-columns:1fr}.lado{grid-template-columns:repeat(3,1fr);grid-template-rows:none}.lado .atalho{min-height:70px}.atalho span{position:relative;z-index:1;align-self:stretch;display:flex;align-items:center;width:80%;padding:0 16px;background:var(--rot);color:var(--rot-ink);font-weight:700;font-size:15px}.blocos{grid-template-columns:1fr}}
+@media(max-width:640px){.cab{flex-wrap:wrap;gap:10px}.busca{order:3;flex-basis:100%;max-width:none}.busca select{display:none}.slide{grid-template-columns:1fr;}.slide .foto{height:220px;order:-1}.slide .foto img{max-height:200px}.bola .c{width:76px;height:76px}.bolas{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
 </head>
-<body class="vitrine">
-
-<p class="faixa-aviso">A Find It pesquisa e compara produtos para você. Somos novos por aqui. Comprando pelos nossos links, você ajuda a Find It a crescer e a trazer mais comparações de produtos que valem o preço.</p>
-
-<div class="pagina larga">
-
-  <header class="topo topo-vitrine">
-    <a class="marca" href="./">
-      <img src="icone.png" alt="" width="48" height="48">
-      <span>Find It | Store</span>
-    </a>
-    <form class="busca" role="search" id="busca">
-      <label for="busca-cat" class="so-leitor">Onde buscar</label>
-      <select id="busca-cat" name="cat"><option value="">Todos</option></select>
-      <label for="campo-busca" class="so-leitor">Buscar</label>
-      <input id="campo-busca" type="search" name="q" autocomplete="off"
-             placeholder="Busque por nome, marca, medida ou nº da descoberta">
-      <button type="submit" aria-label="Buscar">⌕</button>
+<body>
+<p class="faixa" style="margin:0">A Find It pesquisa e compara produtos para você. Somos novos por aqui. Comprando pelos nossos links, você ajuda a Find It a crescer e a trazer mais comparações de produtos que valem o preço.</p>
+<header>
+  <div class="cab">
+    <a class="marca" href="./"><img src="icone.png" alt="">Find It | Store</a>
+    <form class="busca" role="search" action="./" method="get">
+      <select aria-label="Onde buscar" name="cat" id="buscaCat"><option value="">Todos</option><option value="ar-e-ventilacao">Ar e ventilação</option><option value="eletronicos">Eletrônicos</option><option value="celulares">Celulares</option><option value="informatica">Informática</option><option value="games">Games</option><option value="eletrodomesticos">Eletrodomésticos</option><option value="casa-e-cozinha">Casa e cozinha</option><option value="casa">Casa e decoração</option><option value="cama-mesa-banho">Cama, mesa e banho</option><option value="moveis">Móveis</option><option value="ferramentas">Ferramentas e construção</option><option value="beleza">Beleza e cuidados</option><option value="saude">Saúde</option><option value="esportes">Esportes</option><option value="moda">Moda</option><option value="relogios-joias">Relógios e joias</option><option value="livros">Livros e eBooks</option><option value="bebes">Bebês</option><option value="brinquedos">Brinquedos</option><option value="pet">Pet</option><option value="automotivo">Automotivo</option><option value="papelaria">Papelaria e escritório</option><option value="mercado">Mercado</option><option value="instrumentos">Instrumentos musicais</option></select>
+      <input id="q" name="q" type="search" placeholder="Busque por nome, marca ou medida" aria-label="Buscar">
+      <button aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
     </form>
-  </header>
-
-  <main>
-    <h1 class="titulo-vitrine">Nossas <span class="destaque">descobertas</span></h1>
-
-    <section class="filtros" aria-label="Categorias">
-      <div class="departamentos" id="pilulas-categoria" aria-label="Departamentos"></div>
-      <div class="pilulas sub" id="pilulas-sub" aria-label="Subcategorias"></div>
-    </section>
-    <div class="faixa-tema"><nav class="lojas-topo" aria-label="Lojas da Find It"><a class="loja-topo" href="https://www.magazinevoce.com.br/magazinefindit/" target="_blank" rel="sponsored noopener">Loja parceira 1 ↗</a><a class="loja-topo" href="https://www.cea.com.br/minhacea/findit?utm_source=mais&amp;utm_medium=minhacea&amp;utm_campaign=findit" target="_blank" rel="sponsored noopener" title="A Find It é consultora Minha C&amp;A">C&amp;A ↗</a><a class="loja-topo" href="https://temu.to/k/g1qbwd0rnj3" target="_blank" rel="sponsored noopener" title="Link de afiliado da Find It no Temu">Temu ↗</a><a class="loja-topo" href="https://s.shopee.com.br/7puzXJ7jSW" target="_blank" rel="sponsored noopener" title="Link de afiliado da Find It">Loja parceira 2 ↗</a></nav><button type="button" class="botao-tema" id="botao-tema"></button></div>
-
-    <div class="barra-resultados">
-      <p class="contagem" id="contagem" aria-live="polite"></p>
-      <label class="seletor">
-        <span>Classificar por</span>
-        <select id="filtro-ordem"></select>
-      </label>
+    <div class="icones">
+      <button id="tema" aria-label="Mudar a cor do site" title="Mudar a cor do site"></button>
     </div>
+  </div>
+  <nav class="cats" aria-label="Categorias">
+    <button class="todas" id="todasCat" type="button">Categorias ▾</button>
+    <div class="lista" id="lista"></div>
+    <button class="seta" id="setaCat" aria-label="Mais categorias">›</button>
+  </nav>
+</header>
 
-    <div class="resultados">
-      <details class="painel-filtros" id="painel-filtros">
-        <summary>Filtros</summary>
-        <div id="facetas"></div>
-      </details>
-      <div>
-        <div class="aplicados aplicados-topo" id="aplicados" hidden></div>
-        <ul class="grade" id="grade"></ul>
-        <p class="vazio" id="vazio" hidden>
-          Nenhuma descoberta com essa busca. Tente outra palavra ou digite o nº da descoberta que aparece no vídeo.
-        </p>
-      </div>
+<main>
+  <section class="palco">
+    <div class="lado" id="ladoE"></div>
+    <div class="banner">
+      <div class="trilho" id="trilho"></div>
+      <button class="nav ant" id="ant" aria-label="Anterior">‹</button>
+      <button class="nav prox" id="prox" aria-label="Próximo">›</button>
+      <div class="pontos" id="pontos"></div>
     </div>
+    <div class="lado" id="ladoD"></div>
+  </section>
 
-    <div class="mais">
-      <button type="button" class="botao-contorno" id="carregar-mais" hidden>Carregar mais descobertas</button>
-    </div>
-  </main>
+  <section class="bolas" id="bolas" aria-label="Categorias com foto"></section>
 
-  <footer class="rodape">
-    <p>A Find It não vende nem entrega os produtos. A compra de cada produto é feita no site oficial da loja.</p>
-    <p>Lojas: <a href="https://www.magazinevoce.com.br/magazinefindit/">Loja parceira 1</a> · <a href="https://www.cea.com.br/minhacea/findit?utm_source=mais&amp;utm_medium=minhacea&amp;utm_campaign=findit">C&amp;A</a> (a Find It é consultora Minha C&amp;A) · <a href="https://temu.to/k/g1qbwd0rnj3">Temu</a> (link de afiliado da Find It) · <a href="https://s.shopee.com.br/7puzXJ7jSW">Loja parceira 2</a> (link de afiliado da Find It)</p>
-    <p>Redes: <a href="https://www.instagram.com/find.it.brasil/">Instagram</a> · <a href="https://www.youtube.com/@find-it-br">YouTube</a> · <a href="https://www.tiktok.com/@find.it.br">TikTok</a> · <a href="https://www.facebook.com/profile.php?id=61596130004679">Facebook</a> · <a href="https://www.threads.com/@find.it.br">Threads</a> · <a href="https://www.pinterest.com/find_it_br">Pinterest</a> · <a href="https://x.com/Find_it_br">X</a></p>
-    <p>Contato: mensagem direta no Instagram <a href="https://www.instagram.com/find.it.brasil/">@find.it.brasil</a></p>
-    <p><a href="privacidade.html">Privacidade e cookies</a></p>
-    <p>© 2026 Find It | Store</p>
-  </footer>
 
-</div>
-<script src="vitrine.js?v=8f840948"></script>
-<script src="consentimento.js?v=641a6620"></script>
+  <iframe id="quadroLista" src="about:blank" title="Lista de descobertas" scrolling="no" style="width:100%;border:0;display:block;min-height:600px"></iframe>
+</main>
+
 <script>
-/* Botão de tema: liga e desliga o tema-claro.css e guarda a escolha no aparelho de quem visita. */
-(function () {
-  var l = document.getElementById("tema-claro"), b = document.getElementById("botao-tema");
-  var m = document.querySelector('meta[name="theme-color"]');
-  function mostra() {
-    var escuro = l.disabled;
-    b.textContent = escuro ? "☀" : "☾";
-    b.setAttribute("aria-label", escuro ? "Mudar para o tema claro" : "Mudar para o tema escuro");
-    b.title = b.getAttribute("aria-label");
-    if (m) m.content = escuro ? "#0E1428" : "#F5F6F6";
-  }
-  b.addEventListener("click", function () {
-    l.disabled = !l.disabled;
-    try { localStorage.setItem("findit-tema", l.disabled ? "escuro" : "claro"); } catch (e) {}
-    mostra();
-  });
-  mostra();
-})();
+{
+const P=[
+ {n:5,nome:"Liquidificador Mondial Turbo Power 550 W com filtro",preco:116.99,nota:4.73,total:56131,foto:"f/p5.jpg"},
+ {n:1,nome:"Ventilador de mesa Mondial Super Power 40 cm",preco:142.00,nota:4.74,total:50806,foto:"f/p1.jpg"},
+ {n:6,nome:"Aspirador de pó vertical Mondial Turbo Cycle 2 em 1",preco:149.90,nota:4.84,total:32458,foto:"f/p6.png"},
+ {n:7,nome:"Aspirador de pó vertical Electrolux Plus 2 em 1 com filtro HEPA",preco:169.90,nota:4.76,total:28651,foto:"f/p7.jpg"},
+ {n:8,nome:"Aspirador de pó e água Electrolux Acqua Power 1400 W",preco:229.90,nota:4.72,total:26336,foto:"f/p8.jpg"},
+ {n:28,nome:"Liquidificador Mondial Turbo Inox 1100 W com filtro",preco:119.90,nota:4.63,total:25246,foto:"f/p28.jpg"},
+ {n:9,nome:"Bebedouro de mesa Esmaltec Stilo Black com compressor",preco:612.28,nota:4.74,total:22060,foto:"f/p9.png"},
+ {n:10,nome:"Ventilador de mesa Mondial Super Power 30 cm",preco:118.54,nota:4.70,total:19196,foto:"f/p10.jpg"},
+ {n:51,nome:"Jogo de 10 potes herméticos Electrolux",preco:88.10,nota:4.86,total:15968,foto:"f/p51.jpg"},
+ {n:15,nome:"Liquidificador Oster 1400 Full com copo de 3,2 litros",preco:159.90,nota:4.66,total:15881,foto:"f/p15.jpg"},
+ {n:4,nome:"iPhone 15 128 GB",preco:3999.00,nota:4.87,total:9459,foto:"f/p4.jpg"},
+ {n:11,nome:"Quadriciclo infantil Maral Spider com empurrador",preco:541.49,nota:4.88,total:13409,foto:"f/p11.jpg"}
+];
+const L=[
+ {n:11,nome:"Vestido de cetim vinho, sandália dourada, bolsa e óculos",preco:179.99,foto:"f/look11.jpg"},
+ {n:8,nome:"Look 8",foto:"f/look8.jpg"}
+];
+const CATS=["Ar e ventilação","Eletrônicos","Celulares","Informática","Games","Eletrodomésticos","Casa e cozinha","Casa e decoração","Cama, mesa e banho","Móveis","Ferramentas e construção","Beleza e cuidados","Saúde","Esportes","Relógios e joias","Livros e eBooks","Bebês","Brinquedos","Pet","Automotivo","Papelaria e escritório","Mercado","Instrumentos musicais"];
+const BOLAS=[["Moda","f/look11.jpg",1],["Looks","f/look8.jpg",1],["Casa e cozinha","f/p72.jpg"],["Eletrodomésticos","f/p66.png"],["Ar e ventilação","f/p37.png"],["Celulares","f/p4.jpg"],["Ferramentas","f/p59.jpg"],["Casa e decoração","f/p45.png"],["Bebês","f/p13.webp",1],["Brinquedos","f/p11.jpg"]];
+const R=v=>{const [i,c]=v.toFixed(2).split(".");return `R$ ${i.replace(/\B(?=(\d{3})+$)/g,".")}<sup>,${c}</sup>`};
+const R2=v=>"R$ "+v.toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+,)/g,".");
+const $=i=>document.getElementById(i);
+const LINK={"Ar e ventilação": "?cat=ar-e-ventilacao", "Eletrônicos": "?cat=eletronicos", "Celulares": "?cat=celulares", "Informática": "?cat=informatica", "Games": "?cat=games", "Eletrodomésticos": "?cat=eletrodomesticos", "Casa e cozinha": "?cat=casa-e-cozinha", "Casa e decoração": "?cat=casa", "Cama, mesa e banho": "?cat=cama-mesa-banho", "Móveis": "?cat=moveis", "Ferramentas e construção": "?cat=ferramentas", "Beleza e cuidados": "?cat=beleza", "Saúde": "?cat=saude", "Esportes": "?cat=esportes", "Moda": "?cat=moda", "Relógios e joias": "?cat=relogios-joias", "Livros e eBooks": "?cat=livros", "Bebês": "?cat=bebes", "Brinquedos": "?cat=brinquedos", "Pet": "?cat=pet", "Automotivo": "?cat=automotivo", "Papelaria e escritório": "?cat=papelaria", "Mercado": "?cat=mercado", "Instrumentos musicais": "?cat=instrumentos", "Ferramentas": "?cat=ferramentas", "Looks": "looks/", "Mais avaliados": "?ordem=avaliacoes", "Novidades": "?ordem=recentes"};
+const PROD={"72": "p/072-mixer-oster-omix570/", "71": "p/071-passadeira-mondial-vp-09/", "70": "p/070-air-fryer-oster-black-perform/", "69": "p/069-espremedor-britania-bellagio-350/", "68": "p/068-panela-de-arroz-mondial-pe-43-6x/", "67": "p/067-mixer-philco-pmx40a/", "66": "p/066-aspirador-wap-gtw-10/", "65": "p/065-batedeira-britania-perola-550/", "64": "p/064-espremedor-mondial-e-01/", "63": "p/063-panela-de-arroz-mondial-npe-05-5x/", "62": "p/062-grill-sanduicheira-britania-bgr28a/", "61": "p/061-panificadora-mondial-npf-53/", "60": "p/060-purificador-electrolux-pe12g/", "59": "p/059-serra-tico-tico-mondial-fst-03/", "58": "p/058-parafusadeira-mondial-pi-11ma/", "57": "p/057-martelete-wap-empr-900k/", "56": "p/056-panela-de-pressao-brinox-5-4l-preta/", "55": "p/055-chaleira-brinox-roma-vanilla/", "54": "p/054-bowls-inox-electrolux-3-pecas/", "53": "p/053-furadeira-mondial-fi-09/", "52": "p/052-furadeira-mondial-nffi-07m-com-maleta/", "51": "p/051-potes-hermeticos-electrolux-10-pecas/", "50": "p/050-parafusadeira-wap-k21-id01/", "49": "p/049-furadeira-wap-wf-700k10-com-maleta/", "48": "p/048-serra-marmore-wap-esm1300/", "47": "p/047-panela-de-pressao-brinox-4-2l-vanilla/", "46": "p/046-parafusadeira-wap-bpf-12k3/", "45": "p/045-lixeira-brinox-spin-5l/", "44": "p/044-furadeira-wap-wf-700fe/", "43": "p/043-parafusadeira-mondial-fpf-06m/", "42": "p/042-mixer-electrolux-3-em-1-eib10/", "41": "p/041-batedeira-planetaria-britania-bbp760p/", "40": "p/040-multiprocessador-philco-pmp1600p/", "39": "p/039-panela-pressao-eletrica-electrolux-pcc15/", "38": "p/038-air-fryer-mondial-grand-family-afn-50-bi/", "37": "p/037-ventilador-arno-air-force-va46/", "36": "p/036-ventilador-coluna-mondial-turbo-nvt-40c-8p-b/", "35": "p/035-ventilador-coluna-mondial-super-power-vsp-40c-nb/", "34": "p/034-ventilador-britania-maxx-force-bvt400/", "33": "p/033-torradeira-electrolux-efficient-ets10/", "32": "p/032-panela-pressao-eletrica-mondial-pe-60-6l-i/", "31": "p/031-liquidificador-portatil-oster-obld700/", "30": "p/030-chaleira-eletrica-cadence-cel821/", "29": "p/029-chaleira-eletrica-mondial-pratic-hot-ce-07/", "28": "p/028-liquidificador-mondial-turbo-inox-l-1100-bi/", "27": "p/027-chaleira-eletrica-oster-ocel840/", "26": "p/026-batedeira-planetaria-philco-pbp90a/", "25": "p/025-panela-pressao-eletrica-mondial-pe-39/", "24": "p/024-aspirador-electrolux-stk12/", "23": "p/023-sanduicheira-cadence-sandugrill-san230/", "22": "p/022-extrator-mondial-turbo-premium-e-10/", "21": "p/021-aspirador-philco-pas1600p/", "20": "p/020-batedeira-planetaria-oster-obat641/", "19": "p/019-espremedor-mondial-premium-e-02/", "18": "p/018-aspirador-electrolux-cyclonic-power-stk16/", "17": "p/017-aspirador-mondial-turbo-cycle-ap-40-r/", "16": "p/016-bebedouro-esmaltec-coluna-egc35b/", "15": "p/015-liquidificador-oster-1400-full-oliq610/", "13": "p/013-cadeirinha-cosco-kids-pluris/", "12": "p/012-ventilador-mondial-turbo-40cm-8-pas/", "11": "p/011-quadriciclo-maral-spider/", "10": "p/010-ventilador-mondial-super-power-30cm/", "9": "p/009-bebedouro-esmaltec-egm30-stilo-black/", "8": "p/008-aspirador-electrolux-acqua-power-aqp20/", "7": "p/007-aspirador-electrolux-stk14/", "6": "p/006-aspirador-mondial-turbo-cycle-ap-36/", "5": "p/005-liquidificador-mondial-turbo-power-l-99-fb/", "4": "p/004-iphone-15-128gb/", "3": "p/003-iphone-17-512gb/", "2": "p/002-iphone-16-128gb/", "1": "p/001-ventilador-mondial-super-power-40cm/"};
+
+$("lista").innerHTML=`<a class="forte" href="?cat=moda">Moda</a><a class="forte" href="looks/">Looks</a><a href="?ordem=avaliacoes">Mais avaliados</a><a href="?ordem=recentes">Novidades</a>`+CATS.map(c=>`<a href="${LINK[c]}">${c}</a>`).join("");
+{const a=location.search||"?cat=moda";[...$("lista").children].forEach(e=>e.classList.toggle("on",e.getAttribute("href")===a))}
+$("setaCat").onclick=()=>$("lista").scrollBy({left:300,behavior:"smooth"});
+
+const at=(t,f)=>`<a class="atalho cheia" href="${LINK[t]}"><img ${f.includes("look")?"":'class="prod"'} src="${f}" alt=""><span>${t}</span></a>`;
+$("ladoE").innerHTML=at("Mais avaliados","f/p5.jpg")+at("Looks","f/look11.jpg")+at("Novidades","f/p72.jpg");
+$("ladoD").innerHTML=at("Moda","f/look8.jpg")+at("Casa e cozinha","f/p51.jpg")+at("Ar e ventilação","f/p1.jpg");
+
+const S=[
+ {look:1,url:"look/011/",tag:"Look novo",tit:"Vestido de cetim vinho com sandália dourada",preco:"A partir de "+R2(99.99),bt:"Ver o look",foto:"f/look11.jpg"},
+ ...[P[0],P[1],P[2],P[8]].map(p=>({url:PROD[p.n],tag:"★ "+p.nota.toFixed(2).replace(".",",")+" · "+p.total.toLocaleString("pt-BR")+" avaliações",tit:p.nome,preco:R(p.preco),bt:"Ver oferta",foto:p.foto})),
+ {look:1,url:"look/008/",tag:"Look",tit:"Camiseta listrada com saia midi marrom",preco:"A partir de "+R2(59.99),bt:"Ver o look",foto:"f/look8.jpg"}
+];
+$("trilho").innerHTML=S.map(s=>`<div class="slide${s.look?" look":""}"><div class="txt"><small>${s.tag}</small><h2>${s.tit}</h2><div class="preco">${s.preco}</div>${s.det?`<div class="det">${s.det}</div>`:""}<a class="bt" href="${s.url}">${s.bt}</a></div><div class="foto"><img src="${s.foto}" alt=""></div></div>`).join("");
+$("pontos").innerHTML=S.map(()=>"<i></i>").join("");
+const tr=$("trilho");let k=0;
+const vai=i=>{k=(i+S.length)%S.length;tr.scrollTo({left:k*tr.clientWidth,behavior:"smooth"})};
+tr.addEventListener("scroll",()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);k=i;[...$("pontos").children].forEach((e,j)=>e.classList.toggle("on",j===i))});
+$("pontos").children[0].classList.add("on");
+$("ant").onclick=()=>vai(k-1);$("prox").onclick=()=>vai(k+1);
+addEventListener("keydown",e=>{if(e.key==="ArrowRight")vai(k+1);if(e.key==="ArrowLeft")vai(k-1)});
+let auto=setInterval(()=>vai(k+1),4000);
+tr.parentElement.addEventListener("pointerenter",()=>clearInterval(auto));
+tr.parentElement.addEventListener("pointerleave",()=>{clearInterval(auto);auto=setInterval(()=>vai(k+1),4000)});
+
+$("bolas").innerHTML=BOLAS.map(([t,f,c])=>`<a class="bola" href="${LINK[t]}"><div class="c"><img ${c?'class="cheia"':""} src="${f}" alt=""></div><p>${t}</p></a>`).join("");
+
+const mini=(f,b,s,c)=>`<a class="mini" href="#"><div class="f"><img ${c?'class="cheia"':""} src="${f}" alt=""></div>${b?`<b>${b}</b>`:""}<span>${s}</span></a>`;
+
+const sol='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const lua='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
+const mandaTema=()=>{const q=$("quadroLista"),s=(document.documentElement.classList.contains("claro")?"lista-escuro.html":"lista.html")+location.search;if(q.getAttribute("src")!==s)q.setAttribute("src",s)};
+const pinta=()=>{$("tema").innerHTML=document.documentElement.classList.contains("claro")?sol:lua};
+try{if(localStorage.getItem("findit-tema")==="escuro")document.documentElement.classList.add("claro")}catch(e){}
+pinta();mandaTema();
+{const u=new URLSearchParams(location.search);if(u.get("q"))$("q").value=u.get("q");if(u.get("cat"))$("buscaCat").value=u.get("cat");if(location.search)addEventListener("load",()=>$("quadroLista").scrollIntoView())}
+$("todasCat").onclick=()=>$("quadroLista").scrollIntoView({behavior:"smooth"});
+$("tema").onclick=()=>{document.documentElement.classList.toggle("claro");pinta();mandaTema();try{localStorage.setItem("findit-tema",document.documentElement.classList.contains("claro")?"escuro":"claro")}catch(e){}};
+}
+
+addEventListener("message",e=>{if(e.data&&e.data.lista){document.getElementById("quadroLista").style.height=e.data.lista+"px"}});
 </script>
 </body>
 </html>
