@@ -18,6 +18,8 @@
 html,body{background:transparent!important}
 #findit-cookies{display:none!important}
 .cartao-produto .foto img{transform:none;padding:12px;box-sizing:border-box}
+/* Filtros Ordenar/Categoria: fundo branco quando não selecionado (pedido do César, 19/12/2026) */
+.chip:not([aria-pressed="true"]){background:#fff !important;color:#0E1428}
 </style>
 <script>
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&!a.target&&a.getAttribute("href").charAt(0)!=="#")a.target="_top"},true);

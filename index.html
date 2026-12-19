@@ -64,20 +64,22 @@ button{font:inherit;cursor:pointer}
 .nota-rasc{background:#fff3c4;color:#3b2a00;font-size:13px;text-align:center;padding:6px 12px}
 .faixa{background:var(--faixa);color:var(--faixa-ink);font-size:13px;font-weight:600;text-align:center;padding:8px 16px}
 header{background:var(--topo);color:var(--topo-ink)}
-.cab{max-width:1240px;margin:auto;display:flex;align-items:center;gap:20px;padding:12px 16px}
-.marca{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:600;white-space:nowrap}
-.marca img{width:40px;height:40px;border-radius:50%}
-.busca{flex:1;display:flex;background:#fff;border-radius:6px;overflow:hidden;border:2px solid #fff;max-width:620px}
+.cab{max-width:none;margin:0;display:grid;grid-template-columns:minmax(272px,1fr) minmax(0,620px) minmax(272px,1fr);align-items:center;gap:24px;padding:12px 16px}
+.cab .marca{justify-self:start}.cab .icones{justify-self:end;margin-left:0}
+.marca{display:flex;align-items:center;gap:12px;font-size:30px;font-weight:500;line-height:1;white-space:nowrap;font-family:"Montserrat",system-ui,sans-serif}
+.marca img{width:56px;height:56px;border-radius:50%}
+.busca{width:100%;display:flex;background:#fff;border-radius:6px;overflow:hidden;border:2px solid #fff;max-width:620px}
 .busca select{border:0;background:#fff;color:#0E1428;font-weight:600;padding:0 10px;font:inherit;font-size:14px}
-.busca input{flex:1;border:0;padding:10px 12px;font:inherit;font-size:16px;color:#0E1428;outline:0;background:#fff}
-.busca input::placeholder{color:#0E1428;opacity:.85}
+.busca select{width:84px;flex:none;padding:0 2px 0 12px;text-overflow:ellipsis}
+.busca input{min-width:0;flex:1;text-overflow:clip;border:0;padding:10px 12px;font:inherit;font-size:16px;color:#0E1428;outline:0;background:#fff}
+.busca input::placeholder{color:#0E1428;opacity:.85;font-size:13px}
 .busca button{border:0;background:var(--marinho);color:#fff;padding:0 18px;border-radius:4px;margin:2px}
 html.claro .busca button{background:var(--marinho)}
 .icones{display:flex;gap:6px;margin-left:auto}
 .icones button{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:inherit;display:grid;place-items:center}
 .icones button:hover{background:rgba(255,255,255,.12)}
 .icones svg{width:24px;height:24px}
-nav.cats{max-width:1240px;margin:auto;display:flex;align-items:center;padding:0 16px}
+nav.cats{max-width:none;width:100%;margin:0;box-sizing:border-box;display:flex;align-items:center;padding:0 16px}
 .cats .lista{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
 .cats .lista::-webkit-scrollbar{display:none}
 .cats a,.cats .todas{flex:none;padding:10px 12px;font-size:14px;font-weight:500;white-space:nowrap;border-bottom:3px solid transparent;color:inherit;background:none;border-top:0;border-left:0;border-right:0}
@@ -149,11 +151,28 @@ h2.sec{text-align:center;font-size:22px;color:var(--pag-ink);margin:40px 0 16px}
 .card small{color:var(--suave);font-size:13px}
 .leg{font-size:13px;color:var(--pag-ink);opacity:.75;text-align:center;margin-top:10px}
 .atalho.cheia img{width:100%;object-position:center 20%}
+/* Moda: enquadra do ombro para baixo, pegando peito e cintura (César, 19/12/2026). */
+.atalho.cheia img[src*="look"]{object-position:center 38%}
+.bola .c img.cheia[src*="look"]{object-position:center 72%}
 .atalho.cheia img.prod,html.claro .atalho.cheia img.prod{object-fit:contain;background:#fff;mix-blend-mode:normal;padding:6px 0}
 .atalho.cheia::after{content:"";position:absolute;inset:0;background:rgba(14,20,40,.45)}
 .atalho.cheia span,html.claro .atalho.cheia span{width:100%;justify-content:center;text-align:center;background:none;color:#fff;text-transform:uppercase;font-size:20px;font-weight:800;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.5);z-index:2}
 @media(max-width:900px){.palco{grid-template-columns:1fr}.lado{grid-template-columns:repeat(3,1fr);grid-template-rows:none}.lado .atalho{min-height:70px}.atalho span{position:relative;z-index:1;align-self:stretch;display:flex;align-items:center;width:80%;padding:0 16px;background:var(--rot);color:var(--rot-ink);font-weight:700;font-size:15px}.blocos{grid-template-columns:1fr}}
-@media(max-width:640px){.cab{flex-wrap:wrap;gap:10px}.busca{order:3;flex-basis:100%;max-width:none}.busca select{display:none}.slide{grid-template-columns:1fr;}.slide .foto{height:220px;order:-1}.slide .foto img{max-height:200px}.bola .c{width:76px;height:76px}.bolas{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}}
+@media(max-width:640px){.cab{display:flex;flex-wrap:wrap;gap:10px}.cab .icones{margin-left:auto}.busca{order:3;flex-basis:100%;max-width:none}.busca select{display:none}.slide{grid-template-columns:1fr;}.slide .foto{height:220px;order:-1}.slide .foto img{max-height:200px}.bola .c{width:76px;height:76px}.bolas{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}}
+/* Banner: foto na tela toda, tarja marinho translúcida colada na borda de baixo; setas e bolinhas sempre na frente (pedido do César, 19/12/2026) */
+.banner .slide{position:relative;display:block;min-height:340px;overflow:hidden}
+.banner .slide .foto{position:absolute;inset:0;height:auto;order:0;z-index:0;padding:0}
+.banner .slide .foto img{width:100%;height:100%;max-height:none;max-width:none;object-fit:contain}
+.banner .slide.look .foto img{object-fit:cover;object-position:center top}
+.banner .slide:not(.look) .foto img{position:absolute;left:8px;top:8px;width:calc(100% - 16px);height:calc(100% - 64px)}
+.banner .slide .txt{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:78px 28px 34px;color:#fff;font-family:"Montserrat",system-ui,sans-serif;background:linear-gradient(0deg,rgba(14,20,40,.98) 0%,rgba(14,20,40,.95) 18%,rgba(14,20,40,.89) 34%,rgba(14,20,40,.77) 50%,rgba(14,20,40,.58) 65%,rgba(14,20,40,.36) 80%,rgba(14,20,40,.14) 92%,rgba(14,20,40,0) 100%);display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:end}
+.banner .slide .txt>small,.banner .slide .txt>h2,.banner .slide .txt>.preco,.banner .slide .txt>.det{grid-column:1;justify-self:start}
+.banner .slide .txt>h2{margin:8px 0 4px;color:#fff}
+.banner .slide .txt>.bt{grid-column:2;grid-row:1/span 4;align-self:end;margin:0}
+html.claro .banner .slide .txt,html.claro .banner .slide .txt>h2{color:#fff}
+html.claro .banner .slide .preco{color:var(--caramelo)}
+.banner .nav{z-index:3}
+.pontos{z-index:3}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -227,6 +246,7 @@ const PROD={"72": "p/072-mixer-oster-omix570/", "71": "p/071-passadeira-mondial-
 $("lista").innerHTML=`<a class="forte" href="?cat=moda">Moda</a><a class="forte" href="looks/">Looks</a><a href="?ordem=avaliacoes">Mais avaliados</a><a href="?ordem=recentes">Novidades</a>`+CATS.map(c=>`<a href="${LINK[c]}">${c}</a>`).join("");
 {const a=location.search||"?cat=moda";[...$("lista").children].forEach(e=>e.classList.toggle("on",e.getAttribute("href")===a))}
 $("setaCat").onclick=()=>$("lista").scrollBy({left:300,behavior:"smooth"});
+{const L=$("lista"),S=$("setaCat"),aj=()=>{S.style.visibility=L.scrollWidth>L.clientWidth+2?"visible":"hidden"};aj();addEventListener("resize",aj);addEventListener("load",aj)}
 
 const at=(t,f)=>`<a class="atalho cheia" href="${LINK[t]}"><img ${f.includes("look")?"":'class="prod"'} src="${f}" alt=""><span>${t}</span></a>`;
 $("ladoE").innerHTML=at("Mais avaliados","f/p5.jpg")+at("Looks","f/look11.jpg")+at("Novidades","f/p72.jpg");
