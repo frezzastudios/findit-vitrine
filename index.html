@@ -163,7 +163,10 @@ h2.sec{text-align:center;font-size:22px;color:var(--pag-ink);margin:40px 0 16px}
 .banner .slide{position:relative;display:block;min-height:340px;overflow:hidden}
 .banner .slide .foto{position:absolute;inset:0;height:auto;order:0;z-index:0;padding:0}
 .banner .slide .foto img{width:100%;height:100%;max-height:none;max-width:none;object-fit:contain}
-.banner .slide.look .foto img{object-fit:cover;object-position:center top}
+/* Looks no banner: foto presa pela altura dela mesma, começa 20% abaixo do topo (do pescoço para baixo),
+   igual em qualquer largura de tela (César, 19/12/2026). */
+.banner .slide.look .foto{overflow:hidden}
+.banner .slide.look .foto img{position:absolute;left:0;top:0;width:100%;height:auto;min-height:125%;object-fit:cover;object-position:center top;transform:translateY(-20%)}
 .banner .slide:not(.look) .foto img{position:absolute;left:8px;top:8px;width:calc(100% - 16px);height:calc(100% - 64px)}
 .banner .slide .txt{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:78px 28px 34px;color:#fff;font-family:"Montserrat",system-ui,sans-serif;background:linear-gradient(0deg,rgba(14,20,40,.98) 0%,rgba(14,20,40,.95) 18%,rgba(14,20,40,.89) 34%,rgba(14,20,40,.77) 50%,rgba(14,20,40,.58) 65%,rgba(14,20,40,.36) 80%,rgba(14,20,40,.14) 92%,rgba(14,20,40,0) 100%);display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:end}
 .banner .slide .txt>small,.banner .slide .txt>h2,.banner .slide .txt>.preco,.banner .slide .txt>.det{grid-column:1;justify-self:start}
