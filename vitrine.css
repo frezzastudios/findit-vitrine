@@ -198,7 +198,7 @@
   font-size: 14px;
   line-height: 1.4;
 }
-.cartao-produto .info { margin: 0; font-size: 13px; color: var(--texto-suave); }
+.cartao-produto .info { margin: auto 0 0; font-size: 13px; color: var(--texto-suave); }
 
 /* Botão da loja: pílula de 44 px, encostado no pé do cartão. */
 .botao-loja {
@@ -220,6 +220,8 @@
 }
 .botao-loja:hover, .botao-loja:focus-visible { color: var(--fundo); box-shadow: var(--brilho-rosa); filter: brightness(1.06); }
 .botao-loja:active { transform: scale(0.97); transition-duration: 0.1s; }
+/* No cartão, quem desce é o preço; o botão vem logo embaixo dele, sem dividir a folga. */
+.cartao-produto .preco-cartao ~ .botao-loja, .cartao-produto .info ~ .botao-loja { margin-top: 0; }
 
 .mais { margin: 24px 0 0; }
 .botao-contorno {
@@ -454,9 +456,12 @@ h1, h2, h3 { transform: none; }
 .destaque-curto { margin: 0 0 8px; color: var(--ciano); font-size: 15px; }
 
 /* Preço com data, no cartão e na caixa de compra. */
-.preco-cartao { margin: 6px 0; display: flex; flex-direction: column; gap: 2px; }
+/* Preço sempre na mesma altura em todos os cartões da linha (César, 19/12/2026):
+   o texto de cima muda de tamanho, mas preço, data e botão ficam presos embaixo. */
+.preco-cartao { margin: auto 0 6px; display: flex; flex-direction: column; gap: 2px; }
 .preco-cartao strong { font-size: 20px; color: var(--titulo); }
-.preco-cartao span { font-size: 13px; color: var(--texto-suave); }
+/* A data ocupa sempre 3 linhas, para o preço não subir nem descer entre cartões. */
+.preco-cartao span { font-size: 13px; line-height: 1.4; min-height: 4.2em; color: var(--texto-suave); }
 .preco { margin-bottom: 12px; }
 .preco-valor { font-size: 28px; font-weight: 600; color: var(--titulo); margin: 0; }
 .preco .dado { margin: 4px 0 0; font-size: 14px; }
