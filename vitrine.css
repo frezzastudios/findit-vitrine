@@ -676,3 +676,6 @@ mark.achado.atual { background: #D37A31; color: #0E1428; }
 .look-resumo a:hover, .look-resumo a:focus-visible { color: var(--mouse); }
 /* Cartão "Looks" em Moda: ícone de roupa ao lado do nome (César, 16/12/2026). */
 .titulo-com-icone { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Rodape: fonte 20% menor (15px -> 12px), pedido do Cesar 20/12/2026 */
+.rodape { font-size: 12px; }
