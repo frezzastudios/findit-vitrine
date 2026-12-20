@@ -19,7 +19,9 @@ html,body{background:transparent!important}
 #findit-cookies{display:none!important}
 .cartao-produto .foto img{transform:none;padding:12px;box-sizing:border-box}
 /* Filtros Ordenar/Categoria: fundo branco quando não selecionado (pedido do César, 19/12/2026) */
-.chip:not([aria-pressed="true"]){background:#fff !important;color:#0E1428}
+/* Filtros: marinho com letra branca; selecionado ou mouse por cima inverte (pedido do César, 20/12/2026) */
+.chip{background:#fff !important;color:#0E1428 !important;border:1px solid rgba(211,122,49,.5) !important}
+.chip:hover,.chip:focus-visible,.chip[aria-pressed="true"]{background:#0E1428 !important;color:#fff !important}
 </style>
 <script>
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&!a.target&&a.getAttribute("href").charAt(0)!=="#")a.target="_top"},true);

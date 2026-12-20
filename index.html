@@ -64,6 +64,7 @@ button{font:inherit;cursor:pointer}
 .nota-rasc{background:#fff3c4;color:#3b2a00;font-size:13px;text-align:center;padding:6px 12px}
 .faixa{background:var(--faixa);color:var(--faixa-ink);font-size:13px;font-weight:600;text-align:center;padding:8px 16px}
 header{background:var(--topo);color:var(--topo-ink)}
+html.claro .faixa,html.claro header{background:#0E1428;color:#fff}
 .cab{max-width:none;margin:0;display:grid;grid-template-columns:minmax(272px,1fr) minmax(0,620px) minmax(272px,1fr);align-items:center;gap:24px;padding:12px 16px}
 .cab .marca{justify-self:start}.cab .icones{justify-self:end;margin-left:0}
 .marca{display:flex;align-items:center;gap:12px;font-size:30px;font-weight:500;line-height:1;white-space:nowrap;font-family:"Montserrat",system-ui,sans-serif}
@@ -83,12 +84,50 @@ nav.cats{max-width:none;width:100%;margin:0;box-sizing:border-box;display:flex;a
 .cats .lista{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
 .cats .lista::-webkit-scrollbar{display:none}
 .cats a,.cats .todas{flex:none;padding:10px 12px;font-size:14px;font-weight:500;white-space:nowrap;border-bottom:3px solid transparent;color:inherit;background:none;border-top:0;border-left:0;border-right:0}
-.cats a:hover,.cats a.on{border-bottom-color:var(--caramelo)}
-html.claro .cats a:hover,html.claro .cats a.on{border-bottom-color:var(--marinho)}
+/* Aba escolhida: caixa azul-marinho atrás e letra branca, no lugar da faixinha (César, 20/12/2026). No tema escuro a barra já é marinho, então a caixa usa um marinho mais claro. */
+.cats a{border-radius:6px;border-bottom:0;margin:6px 0}
+.cats a.on,.cats a.on:hover{background:#2A3A6B;color:#fff}
+html.claro .cats a.on,html.claro .cats a.on:hover{background:var(--marinho);color:#fff}
+/* Hover dos itens: fundo branco e letra marinho; aba escolhida não muda (César, 20/12/2026). */
+.cats a:not(.on):hover{background:#fff;color:var(--marinho)}
+.cats .todas{border-radius:6px;margin:6px 0}
+.cats .todas:hover{background:#fff;color:var(--marinho)}
+/* Painel que abre ao passar o mouse, inspirado em loja grande (César, 20/12/2026). */
+header{position:relative;z-index:30}
+.mega{position:absolute;left:0;right:0;top:100%;background:#fff;color:#0E1428;box-shadow:0 14px 30px rgba(0,0,0,.28);border-top:1px solid rgba(14,20,40,.12);font-family:"Montserrat",system-ui,sans-serif}
+.mega[hidden]{display:none}
+.mega .dentro{max-width:1240px;margin:auto;display:flex;min-height:180px;max-height:70vh;overflow:auto}
+.mega .esq{flex:none;width:250px;padding:12px 8px 12px 16px;border-right:1px solid rgba(14,20,40,.12)}
+.mega .esq a{display:flex;justify-content:space-between;padding:9px 10px;font-size:14px;border-radius:4px;color:#0E1428;text-decoration:none}
+.mega .esq a.ativo{background:#EDEFF4}
+.mega .dir{flex:1;padding:16px 24px 22px}
+.mega h3{margin:0 0 14px;font-size:15px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:#B8651F}
+.mega .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:16px 10px}
+.mega .grade a{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;font-size:13px;line-height:1.25;color:#0E1428;text-decoration:none}
+.mega .grade a:hover span{text-decoration:underline}
+.mega .bola{width:78px;height:78px;border-radius:50%;background:#EDEFF4;display:flex;align-items:center;justify-content:center;font-size:34px;overflow:hidden;border:1px solid rgba(14,20,40,.1)}
+.mega .bola img{width:100%;height:100%;object-fit:contain;padding:6px;box-sizing:border-box;background:#fff}
+.mega .bola img.cobre{object-fit:cover;object-position:center top;padding:0}
+/* Tema escuro: hover da barra é marinho claro com letra branca; painel todo marinho, letra branca, hover invertido (César, 20/12/2026). */
+.mega .grade a{padding:8px 4px;border-radius:8px}
+.mega .esq a:hover,.mega .grade a:hover{background:#fff;color:#0E1428}
+html.claro .mega{background:#0E1428;color:#fff;border-top-color:rgba(255,255,255,.18)}
+html.claro .mega .esq{border-right-color:rgba(255,255,255,.18)}
+html.claro .mega .esq a,html.claro .mega .grade a{color:#fff}
+html.claro .mega .esq a.ativo{background:#fff;color:#0E1428}
+html.claro .mega .esq a:hover,html.claro .mega .grade a:hover{background:#fff;color:#0E1428}
+html.claro .mega h3{color:#E9A15E}
+html.claro .mega .bola{border-color:rgba(255,255,255,.25)}
+/* Tema claro: painel caramelo (inverso do escuro) */
+html:not(.claro) .mega{background:var(--caramelo);color:#0E1428;border-top-color:rgba(14,20,40,.25)}
+html:not(.claro) .mega .esq{border-right-color:rgba(14,20,40,.25)}
+html:not(.claro) .mega .esq a.ativo{background:#fff;color:#0E1428}
+html:not(.claro) .mega h3{color:#0E1428}
+html:not(.claro) .mega .bola{border-color:rgba(14,20,40,.2)}
+@media (hover:none),(max-width:900px){.mega{display:none!important}}
 /* Moda e Looks só em negrito; a cor de destaque é só da aba escolhida (César, 19/12/2026). */
-.cats a.forte{font-weight:700}
-.cats a.on{color:var(--caramelo)}
-html.claro .cats a.on{color:var(--marinho)}
+.cats a.forte{font-weight:500}
+
 .cats .seta{flex:none;width:36px;height:36px;border:0;background:none;color:inherit;font-size:20px}
 main{max-width:1240px;margin:auto;padding:20px 16px 48px}
 .palco{display:grid;grid-template-columns:1fr 2.4fr 1fr;gap:14px}
@@ -209,6 +248,7 @@ html.claro .banner .slide .preco{color:var(--caramelo)}
     <div class="lista" id="lista"></div>
     <button class="seta" id="setaCat" aria-label="Mais categorias">›</button>
   </nav>
+  <div class="mega" id="mega" hidden><div class="dentro"><div class="esq" id="megaEsq" hidden></div><div class="dir" id="megaDir"></div></div></div>
 </header>
 
 <main>
@@ -258,8 +298,27 @@ const LINK={"Ar e ventilação": "?cat=ar-e-ventilacao", "Eletrônicos": "?cat=e
 const PROD={"72": "p/072-mixer-oster-omix570/", "71": "p/071-passadeira-mondial-vp-09/", "70": "p/070-air-fryer-oster-black-perform/", "69": "p/069-espremedor-britania-bellagio-350/", "68": "p/068-panela-de-arroz-mondial-pe-43-6x/", "67": "p/067-mixer-philco-pmx40a/", "66": "p/066-aspirador-wap-gtw-10/", "65": "p/065-batedeira-britania-perola-550/", "64": "p/064-espremedor-mondial-e-01/", "63": "p/063-panela-de-arroz-mondial-npe-05-5x/", "62": "p/062-grill-sanduicheira-britania-bgr28a/", "61": "p/061-panificadora-mondial-npf-53/", "60": "p/060-purificador-electrolux-pe12g/", "59": "p/059-serra-tico-tico-mondial-fst-03/", "58": "p/058-parafusadeira-mondial-pi-11ma/", "57": "p/057-martelete-wap-empr-900k/", "56": "p/056-panela-de-pressao-brinox-5-4l-preta/", "55": "p/055-chaleira-brinox-roma-vanilla/", "54": "p/054-bowls-inox-electrolux-3-pecas/", "53": "p/053-furadeira-mondial-fi-09/", "52": "p/052-furadeira-mondial-nffi-07m-com-maleta/", "51": "p/051-potes-hermeticos-electrolux-10-pecas/", "50": "p/050-parafusadeira-wap-k21-id01/", "49": "p/049-furadeira-wap-wf-700k10-com-maleta/", "48": "p/048-serra-marmore-wap-esm1300/", "47": "p/047-panela-de-pressao-brinox-4-2l-vanilla/", "46": "p/046-parafusadeira-wap-bpf-12k3/", "45": "p/045-lixeira-brinox-spin-5l/", "44": "p/044-furadeira-wap-wf-700fe/", "43": "p/043-parafusadeira-mondial-fpf-06m/", "42": "p/042-mixer-electrolux-3-em-1-eib10/", "41": "p/041-batedeira-planetaria-britania-bbp760p/", "40": "p/040-multiprocessador-philco-pmp1600p/", "39": "p/039-panela-pressao-eletrica-electrolux-pcc15/", "38": "p/038-air-fryer-mondial-grand-family-afn-50-bi/", "37": "p/037-ventilador-arno-air-force-va46/", "36": "p/036-ventilador-coluna-mondial-turbo-nvt-40c-8p-b/", "35": "p/035-ventilador-coluna-mondial-super-power-vsp-40c-nb/", "34": "p/034-ventilador-britania-maxx-force-bvt400/", "33": "p/033-torradeira-electrolux-efficient-ets10/", "32": "p/032-panela-pressao-eletrica-mondial-pe-60-6l-i/", "31": "p/031-liquidificador-portatil-oster-obld700/", "30": "p/030-chaleira-eletrica-cadence-cel821/", "29": "p/029-chaleira-eletrica-mondial-pratic-hot-ce-07/", "28": "p/028-liquidificador-mondial-turbo-inox-l-1100-bi/", "27": "p/027-chaleira-eletrica-oster-ocel840/", "26": "p/026-batedeira-planetaria-philco-pbp90a/", "25": "p/025-panela-pressao-eletrica-mondial-pe-39/", "24": "p/024-aspirador-electrolux-stk12/", "23": "p/023-sanduicheira-cadence-sandugrill-san230/", "22": "p/022-extrator-mondial-turbo-premium-e-10/", "21": "p/021-aspirador-philco-pas1600p/", "20": "p/020-batedeira-planetaria-oster-obat641/", "19": "p/019-espremedor-mondial-premium-e-02/", "18": "p/018-aspirador-electrolux-cyclonic-power-stk16/", "17": "p/017-aspirador-mondial-turbo-cycle-ap-40-r/", "16": "p/016-bebedouro-esmaltec-coluna-egc35b/", "15": "p/015-liquidificador-oster-1400-full-oliq610/", "13": "p/013-cadeirinha-cosco-kids-pluris/", "12": "p/012-ventilador-mondial-turbo-40cm-8-pas/", "11": "p/011-quadriciclo-maral-spider/", "10": "p/010-ventilador-mondial-super-power-30cm/", "9": "p/009-bebedouro-esmaltec-egm30-stilo-black/", "8": "p/008-aspirador-electrolux-acqua-power-aqp20/", "7": "p/007-aspirador-electrolux-stk14/", "6": "p/006-aspirador-mondial-turbo-cycle-ap-36/", "5": "p/005-liquidificador-mondial-turbo-power-l-99-fb/", "4": "p/004-iphone-15-128gb/", "3": "p/003-iphone-17-512gb/", "2": "p/002-iphone-16-128gb/", "1": "p/001-ventilador-mondial-super-power-40cm/"};
 
 $("lista").innerHTML=`<a class="forte" href="?cat=moda">Moda</a><a class="forte" href="looks/">Looks</a><a href="?ordem=avaliacoes">Mais avaliados</a><a href="?ordem=recentes">Novidades</a>`+CATS.map(c=>`<a href="${LINK[c]}">${c}</a>`).join("");
-{const a=location.search||"?cat=moda";[...$("lista").children].forEach(e=>e.classList.toggle("on",e.getAttribute("href")===a))}
+{const a=location.search;[...$("lista").children].forEach(e=>e.classList.toggle("on",e.getAttribute("href")===a))}
 $("setaCat").onclick=()=>$("lista").scrollBy({left:300,behavior:"smooth"});
+const SUBS={"Ar e ventilação":["ar-e-ventilacao","🌀",[["Ventiladores","ventiladores"],["Ar-condicionado","ar-condicionado"],["Climatizadores","climatizadores"],["Aquecedores","aquecedores"]]],"Eletrônicos":["eletronicos","📺",[["TVs","tv"],["Áudio e fones","audio"],["Câmeras","cameras"],["Casa inteligente","casa-inteligente"]]],"Celulares":["celulares","📱",[["Smartphones","smartphones"],["Acessórios de celular","acessorios-celular"],["Relógios inteligentes","smartwatches"]]],"Informática":["informatica","💻",[["Notebooks","notebooks"],["Computadores","computadores"],["Teclado, mouse e periféricos","perifericos"],["Monitores","monitores"],["Impressoras","impressoras"]]],"Games":["games","🎮",[["Consoles","consoles"],["Jogos","jogos"],["Acessórios de games","acessorios-games"]]],"Eletrodomésticos":["eletrodomesticos","🧺",[["Geladeiras","geladeiras"],["Máquinas de lavar","lavadoras"],["Fogões","fogoes"],["Micro-ondas","micro-ondas"],["Aspiradores","aspiradores"],["Bebedouros","bebedouros"]]],"Casa e cozinha":["casa-e-cozinha","🍳",[["Panelas","panelas"],["Eletroportáteis","eletroportateis"],["Utensílios","utensilios"],["Mesa posta","mesa-posta"]]],"Casa e decoração":["casa","🏠",[["Decoração","decoracao"],["Organização","organizacao"],["Iluminação","iluminacao"],["Limpeza","limpeza"]]],"Cama, mesa e banho":["cama-mesa-banho","🛁",[["Cama","cama"],["Mesa","mesa"],["Banho","banho"]]],"Móveis":["moveis","🛋️",[["Sala","sala"],["Quarto","quarto"],["Escritório","escritorio"]]],"Ferramentas e construção":["ferramentas","🔧",[["Ferramentas elétricas","ferramentas-eletricas"],["Ferramentas manuais","ferramentas-manuais"],["Construção","construcao"],["Jardim","jardim"]]],"Beleza e cuidados":["beleza","💄",[["Maquiagem","maquiagem"],["Cabelo","cabelo"],["Pele","pele"],["Perfumes","perfumes"],["Barbear","barbear"]]],"Saúde":["saude","💊",[["Saúde e bem-estar","saude-bem-estar"],["Higiene pessoal","higiene"]]],"Esportes":["esportes","⚽",[["Futebol","futebol"],["Academia e fitness","fitness"],["Ciclismo","ciclismo"],["Camping e aventura","camping"],["Natação","natacao"]]],"Moda":["moda","👕",[["Roupas","roupas"],["Calçados","calcados"],["Bolsas e acessórios","bolsas"]]],"Relógios e joias":["relogios-joias","⌚",[["Relógios","relogios"],["Joias","joias"]]],"Livros e eBooks":["livros","📚",[["Livros","livros-impressos"],["eBooks","ebooks"],["Leitores digitais","leitores"]]],"Bebês":["bebes","🍼",[["Carrinhos e cadeirinhas","carrinhos"],["Alimentação","alimentacao-bebe"],["Higiene","higiene-bebe"]]],"Brinquedos":["brinquedos","🧸",[["Educativos","brinquedos-educativos"],["Bonecos e bonecas","bonecos"],["Jogos de tabuleiro","jogos-tabuleiro"],["Veículos infantis","veiculos-infantis"],["Piscinas infantis","piscinas-infantis"]]],"Pet":["pet","🐾",[["Cães","caes"],["Gatos","gatos"]]],"Automotivo":["automotivo","🚗",[["Acessórios","acessorios-carro"],["Som e GPS","som-automotivo"],["Moto","moto"]]],"Papelaria e escritório":["papelaria","✏️",[["Material escolar","material-escolar"],["Escritório","escritorio-papelaria"]]],"Mercado":["mercado","🛒",[["Alimentos","alimentos"],["Bebidas","bebidas"]]],"Instrumentos musicais":["instrumentos","🎸",[["Cordas","cordas"],["Teclados","teclados"],["Áudio profissional","audio-profissional"]]]};
+{const M=$("mega"),E=$("megaEsq"),D=$("megaDir"),H=document.querySelector("header");let t;
+const bola=(f,ic,cobre)=>f?`<span class="bola"><img ${cobre?'class="cobre" ':''}src="${f}" alt=""></span>`:`<span class="bola">${ic||"✨"}</span>`;
+const foto=n=>{const b=BOLAS.find(x=>x[0]===n);return b?[b[1],b[2]]:[null,0]};
+const gr=(tit,it)=>`<h3>${tit}</h3><div class="grade">${it.join("")}</div>`;
+const subsDe=n=>{const s=SUBS[n];if(!s)return"";const [f,c]=foto(n);return gr(n,[`<a href="${LINK[n]}">${bola(f,s[1],c)}<span>Ver tudo</span></a>`].concat(s[2].map(x=>`<a href="${LINK[n]}&sub=${x[1]}">${bola(null,s[1])}<span>${x[0]}</span></a>`)))};
+const prods=(tit,l)=>gr(tit,l.slice(0,14).map(p=>`<a href="${PROD[p.n]}">${bola(p.foto)}<span>${p.nome.length>38?p.nome.slice(0,36)+"…":p.nome}</span></a>`));
+const looks=()=>gr("Looks",L.map(l=>`<a href="look/${String(l.n).padStart(3,"0")}/">${bola(l.foto,"",1)}<span>${l.nome.length>38?l.nome.slice(0,36)+"…":l.nome}</span></a>`));
+const todas=()=>{E.hidden=false;E.innerHTML=Object.keys(SUBS).map((n,i)=>`<a href="${LINK[n]}" data-n="${n}" class="${i?"":"ativo"}">${n}<span>›</span></a>`).join("");const p=k=>{[...E.children].forEach(e=>e.classList.toggle("ativo",e.dataset.n===k));D.innerHTML=subsDe(k)};p(Object.keys(SUBS)[0]);[...E.children].forEach(e=>e.onmouseenter=()=>p(e.dataset.n))};
+const abre=a=>{clearTimeout(t);const n=a.textContent.replace(/ ▾$/,"");E.hidden=true;let h="";
+ if(a.id==="todasCat"){todas();M.hidden=false;return}
+ if(n==="Looks")h=looks();else if(n==="Mais avaliados")h=prods("Mais avaliados",[...P].sort((x,y)=>y.total-x.total));else if(n==="Novidades")h=prods("Novidades",[...P].sort((x,y)=>y.n-x.n));else h=subsDe(n);
+ if(!h){M.hidden=true;return}D.innerHTML=h;M.hidden=false};
+const fecha=()=>{t=setTimeout(()=>{M.hidden=true},160)};
+document.querySelector("nav.cats").addEventListener("mouseover",e=>{const a=e.target.closest("#lista a,#todasCat");if(a)abre(a)});
+H.addEventListener("mouseleave",fecha);M.addEventListener("mouseenter",()=>clearTimeout(t));
+document.querySelector("nav.cats .seta").addEventListener("mouseover",fecha);
+addEventListener("scroll",()=>{M.hidden=true},{passive:true})}
+
 {const L=$("lista"),S=$("setaCat"),aj=()=>{S.style.visibility=L.scrollWidth>L.clientWidth+2?"visible":"hidden"};aj();addEventListener("resize",aj);addEventListener("load",aj)}
 
 const at=(t,f)=>`<a class="atalho cheia" href="${LINK[t]}"><img ${f.includes("look")?"":'class="prod"'} src="${f}" alt=""><span>${t}</span></a>`;
@@ -294,7 +353,7 @@ const pinta=()=>{$("tema").innerHTML=document.documentElement.classList.contains
 try{if(localStorage.getItem("findit-tema")==="escuro")document.documentElement.classList.add("claro")}catch(e){}
 pinta();mandaTema();
 {const u=new URLSearchParams(location.search);if(u.get("q"))$("campo-busca").value=u.get("q");if(u.get("cat"))$("buscaCat").value=u.get("cat");if(location.search)addEventListener("load",()=>$("quadroLista").scrollIntoView())}
-$("todasCat").onclick=()=>$("quadroLista").scrollIntoView({behavior:"smooth"});
+$("todasCat").onclick=e=>e.preventDefault();
 $("tema").onclick=()=>{document.documentElement.classList.toggle("claro");pinta();mandaTema();try{localStorage.setItem("findit-tema",document.documentElement.classList.contains("claro")?"escuro":"claro")}catch(e){}};
 }
 
