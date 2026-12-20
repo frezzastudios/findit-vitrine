@@ -75,7 +75,7 @@ a:hover, a:focus-visible { text-decoration-color: #D37A31; }
 .cartao-produto h2 a:hover, .cartao-produto h2 a:focus-visible,
 .preco-cartao strong a:hover, .preco-cartao strong a:focus-visible,
 .preco-valor a:hover, .preco-valor a:focus-visible {
-  text-decoration: underline; text-decoration-color: #D37A31; text-underline-offset: 3px;
+  text-decoration: none; color: #D37A31;
 }
 
 /* Botão Comprar (pedido do César em 14/11/2026): escrita azul-marinho; o resto como antes. */
