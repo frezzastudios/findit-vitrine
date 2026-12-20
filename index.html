@@ -155,6 +155,9 @@ h2.sec{text-align:center;font-size:22px;color:var(--pag-ink);margin:40px 0 16px}
 .atalho.cheia img[src*="look"]{object-position:center 38%}
 .bola .c img.cheia[src*="look"]{object-position:center 72%}
 .atalho.cheia img.prod,html.claro .atalho.cheia img.prod{object-fit:contain;background:#fff;mix-blend-mode:normal;padding:6px 0}
+/* Atalhos: sombra suave escura atrás da letra branca para ler melhor (César, 19/12/2026). */
+.atalho.cheia span::before{content:"";position:absolute;left:8%;right:8%;top:50%;height:150%;transform:translateY(-50%);background:radial-gradient(ellipse at center,rgba(14,20,40,.62) 0%,rgba(14,20,40,.38) 45%,rgba(14,20,40,0) 72%);z-index:-1;pointer-events:none}
+.atalho.cheia span,html.claro .atalho.cheia span{text-shadow:0 1px 3px rgba(0,0,0,.7),0 2px 12px rgba(0,0,0,.6)}
 .atalho.cheia::after{content:"";position:absolute;inset:0;background:rgba(14,20,40,.45)}
 .atalho.cheia span,html.claro .atalho.cheia span{width:100%;justify-content:center;text-align:center;background:none;color:#fff;text-transform:uppercase;font-size:20px;font-weight:800;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.5);z-index:2}
 @media(max-width:640px){.busca input::placeholder{font-size:11px}.bola p{font-size:11px;letter-spacing:-.3px;margin:8px 0 0}}
