@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="p:domain_verify" content="0fc75100d134b38085437f554b835678"/>
 <meta name="description" content="As descobertas da Find It, separadas por categoria e por loja. Menos tempo pesquisando. Mais tempo aproveitando.">
-<meta name="theme-color" content="#0E1428">
+<meta name="theme-color" content="#FAF6EF">
 <link rel="canonical" href="https://find.it.cesarfrezza.com.br/">
 <!-- Ficha da marca para o Google (pedido do César em 21/11/2026): nome, logo e redes da Find It. -->
 <script type="application/ld+json">
@@ -45,6 +45,7 @@
 <link rel="apple-touch-icon" href="icone.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Descobertas | Find It | Store</title>
+
 <style>
 @font-face{font-family:"Montserrat";src:url("Montserrat-Latin-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
 :root{--marinho:#0E1428;--caramelo:#D37A31;--champ:#E9C9A3;
@@ -54,8 +55,8 @@
   --atalho:linear-gradient(90deg,#E6E7EA,#F2F2F4);--rot:linear-gradient(90deg,#0E1428 0%,#0E1428 35%,rgba(14,20,40,.75) 55%,rgba(14,20,40,.35) 78%,rgba(14,20,40,0) 100%);--rot-ink:#fff;--bola:#ECECEE}
 html.claro{--ink:#E2E3E5;--tit:#fff;--suave:#BCBDC3;--preco:#D37A31;
   --faixa:#D37A31;--faixa-ink:#0E1428;--topo:#D37A31;--topo-ink:#0E1428;--linha:rgba(255,255,255,.12);
-  --pag:#0E1428;--pag-ink:#fff;--card:#1A2033;--card-tit:#fff;
-  --atalho:linear-gradient(90deg,#1A2033,#252C44);--rot:linear-gradient(90deg,#D37A31 0%,#D37A31 35%,rgba(211,122,49,.75) 55%,rgba(211,122,49,.35) 78%,rgba(211,122,49,0) 100%);--rot-ink:#0E1428;--bola:#1A2033}
+  --pag:#0E1428;--pag-ink:#fff;--card:#0E1428;--card-tit:#fff;
+  --atalho:linear-gradient(90deg,#0E1428,#0E1428);--rot:linear-gradient(90deg,#D37A31 0%,#D37A31 35%,rgba(211,122,49,.75) 55%,rgba(211,122,49,.35) 78%,rgba(211,122,49,0) 100%);--rot-ink:#0E1428;--bola:#0E1428}
 *{box-sizing:border-box;min-width:0}
 html{background:#F5F6F6}html.claro{background:#0E1428}
 body{margin:0;min-height:100vh;background:var(--pag);color:var(--ink);font:500 15px/1.45 "Montserrat",system-ui,sans-serif;overflow-x:clip}
@@ -149,7 +150,7 @@ html.claro .atalho img.prod{mix-blend-mode:normal;background:#fff}
 .banner{position:relative;border-radius:8px;overflow:hidden;background:var(--sup)}
 .trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:100%}
 .trilho::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;min-height:300px;background:linear-gradient(120deg,var(--marinho) 0 55%,#1d2744);color:#fff}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;min-height:300px;background:linear-gradient(120deg,var(--marinho) 0 55%,#0E1428);color:#fff}
 html.claro .slide{background:linear-gradient(120deg,#fff 0 55%,#F7E6D6);color:var(--marinho)}
 .slide .txt{padding:24px 28px}
 .slide small{display:inline-block;background:var(--caramelo);color:var(--marinho);font-weight:700;font-size:13px;padding:3px 10px;border-radius:3px}
@@ -281,46 +282,116 @@ html:not(.claro) .mega .grade a:hover span:not(.bola){text-decoration-color:var(
 /* Faixa de aviso do topo no tema noite igual à do dia: tarja clara sutil (César, 20/12/2026). */
 html.claro .faixa{background:#FBF3E6;color:#0E1428}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="prototipo.css?v=ed43ac23">
+<style>#quadroCaixa{position:relative;isolation:isolate}#quadroLinks{position:absolute;inset:0;overflow:hidden;pointer-events:none}#quadroLinks a{position:absolute;display:block;pointer-events:auto;cursor:pointer;background:rgba(255,255,255,0);-webkit-tap-highlight-color:rgba(211,122,49,.25)}</style>
 </head>
-<body>
-<p class="faixa" style="margin:0">A Find It pesquisa e compara produtos para você. Somos novos por aqui. Comprando pelos nossos links, você ajuda a Find It a crescer e a trazer mais comparações de produtos que valem o preço.</p>
+<body class="proto-home">
+<script>/* layout travado no computador: o site e sempre montado com 1240 px de largura; janela menor so reduz tudo junto (zoom). Nenhuma regra de largura reorganiza a pagina. Celular (toque) segue responsivo. */(function(){if(!matchMedia("(pointer:fine)").matches)return;var L=1240,H=document.documentElement,desc=Object.getOwnPropertyDescriptor(window,"innerWidth"),real=function(){return desc&&desc.get?desc.get.call(window):H.clientWidth};function tr(q){return String(q).replace(/\(\s*(max|min)-width\s*:\s*([\d.]+)px\s*\)/g,function(m,t,n){n=parseFloat(n);var ok=t==="max"?L<=n:L>=n;return ok?"(min-width:0px)":"(max-width:0px)"})}var mm=window.matchMedia.bind(window);window.matchMedia=function(q){return mm(tr(q))};try{Object.defineProperty(window,"innerWidth",{configurable:true,get:function(){return Math.max(real(),L)}})}catch(e){}function regras(lista){for(var k=0;k<lista.length;k++){var r=lista[k];if(r.media&&r.cssRules){var a=r.media.mediaText,b=tr(a);if(a!==b)r.media.mediaText=b}if(r.style&&r.cssText.indexOf("vw")>-1){for(var p=r.style.length-1;p>=0;p--){var n=r.style[p],v=r.style.getPropertyValue(n);if(/[\d.]vw/.test(v)&&v.indexOf("--vw")<0)r.style.setProperty(n,v.replace(/(\d*\.?\d+)vw/g,"calc($1 * var(--vw,1vw))"),r.style.getPropertyPriority(n))}}if(r.cssRules)try{regras(r.cssRules)}catch(e){}}}function css(){for(var k=0;k<document.styleSheets.length;k++){try{regras(document.styleSheets[k].cssRules)}catch(e){}}}function z(){var w=real();H.style.zoom="";var sb=Math.max(0,Math.min(40,w-H.clientWidth));H.style.zoom=w>=L?"":Math.max((w-sb)/(L-sb),0.3);H.style.setProperty("--vw",((Math.max(w,L)-sb)/100)+"px");H.style.setProperty("--meia",((Math.max(w,L)-sb)/2)+"px");if(window.ajDeg)try{ajDeg()}catch(e){}}var st=document.createElement("style");st.textContent=".rodape.proto-rodape{margin-left:calc(50% - var(--meia,50vw));margin-right:calc(50% - var(--meia,50vw))}";document.addEventListener("DOMContentLoaded",function(){document.head.appendChild(st)});css();z();document.addEventListener("DOMContentLoaded",function(){css();z()});addEventListener("load",function(){css();z()});addEventListener("resize",z)})()</script>
+
+<p class="faixa" style="margin:0">Curadoria conferida à mão · preço verificado na loja parceira · <span class="proto-faixa-fim">você compra no site oficial da loja</span></p>
 <header>
   <div class="cab">
-    <a class="marca" href="./"><img src="icone.png" alt="">Find It | Store</a>
-    <form id="busca" class="busca" role="search" action="./" method="get">
-      <select aria-label="Onde buscar" name="cat" id="buscaCat"><option value="">Todos</option><option value="ar-e-ventilacao">Ar e ventilação</option><option value="eletronicos">Eletrônicos</option><option value="celulares">Celulares</option><option value="informatica">Informática</option><option value="games">Games</option><option value="eletrodomesticos">Eletrodomésticos</option><option value="casa-e-cozinha">Casa e cozinha</option><option value="casa">Casa e decoração</option><option value="cama-mesa-banho">Cama, mesa e banho</option><option value="moveis">Móveis</option><option value="ferramentas">Ferramentas e construção</option><option value="beleza">Beleza e cuidados</option><option value="saude">Saúde</option><option value="esportes">Esportes</option><option value="moda">Moda</option><option value="relogios-joias">Relógios e joias</option><option value="livros">Livros e eBooks</option><option value="bebes">Bebês</option><option value="brinquedos">Brinquedos</option><option value="pet">Pet</option><option value="automotivo">Automotivo</option><option value="papelaria">Papelaria e escritório</option><option value="mercado">Mercado</option><option value="instrumentos">Instrumentos musicais</option></select>
-      <input id="campo-busca" name="q" type="search" placeholder="Busque por nome, marca ou medida" aria-label="Buscar">
-      <button aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
-    </form>
+    <a class="marca" href="./" aria-label="Find It, página inicial"><span class="proto-logo"><img class="proto-logo-ico" src="icone.png" alt=""><span class="proto-logo-nome">Find<em>It</em></span></span></a>
     <div class="icones">
+      <a class="proto-coracao-topo" href="?desejos=1" aria-label="Sua lista de desejos" title="Sua lista de desejos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></a>
       <button id="tema" aria-label="Mudar a cor do site" title="Mudar a cor do site"></button>
     </div>
   </div>
   <nav class="cats" aria-label="Categorias">
-    <button class="todas" id="todasCat" type="button">Categorias ▾</button>
+    <button class="todas" id="todasCat" type="button" aria-expanded="false">Todas as categorias ▾</button>
     <div class="lista" id="lista"></div>
     <button class="seta" id="setaCat" aria-label="Mais categorias">›</button>
+    <nav class="proto-menu" aria-label="Departamentos em destaque"><a href="?cat=moda">Moda</a><a href="?cat=beleza">Beleza</a><a href="?cat=casa-e-cozinha">Casa</a><a href="?cat=eletronicos">Eletrônicos</a><a href="?ordem=avaliacoes">Achados</a></nav>
+    <form id="busca" class="busca" role="search" action="./" method="get">
+      <select aria-label="Onde buscar" name="cat" id="buscaCat"><option value="">Todos</option><option value="ar-e-ventilacao">Ar e ventilação</option><option value="eletronicos">Eletrônicos</option><option value="celulares">Celulares</option><option value="informatica">Informática</option><option value="games">Games</option><option value="eletrodomesticos">Eletrodomésticos</option><option value="casa-e-cozinha">Casa e cozinha</option><option value="casa">Casa e decoração</option><option value="cama-mesa-banho">Cama, mesa e banho</option><option value="moveis">Móveis</option><option value="ferramentas">Ferramentas e construção</option><option value="beleza">Beleza e cuidados</option><option value="saude">Saúde</option><option value="esportes">Esportes</option><option value="moda">Moda</option><option value="relogios-joias">Relógios e joias</option><option value="livros">Livros e eBooks</option><option value="bebes">Bebês</option><option value="brinquedos">Brinquedos</option><option value="pet">Pet</option><option value="automotivo">Automotivo</option><option value="papelaria">Papelaria e escritório</option><option value="mercado">Mercado</option><option value="instrumentos">Instrumentos musicais</option></select>
+      <input id="campo-busca" name="q" type="search" placeholder="Busque por nome, marca ou medida" aria-label="Buscar">
+      <button aria-label="Buscar">Buscar</button>
+    </form>
   </nav>
   <div class="mega" id="mega" hidden><div class="dentro"><div class="esq" id="megaEsq" hidden></div><div class="dir" id="megaDir"></div></div></div>
 </header>
 
 <main>
-  <section class="palco">
-    <div class="lado" id="ladoE"></div>
-    <div class="banner">
-      <div class="trilho" id="trilho"></div>
-      <button class="nav ant" id="ant" aria-label="Anterior">‹</button>
-      <button class="nav prox" id="prox" aria-label="Próximo">›</button>
-      <div class="pontos" id="pontos"></div>
-    </div>
-    <div class="lado" id="ladoD"></div>
+  <section class="proto-hero">
+    <div class="proto-banner" id="protoBanner" role="region" aria-label="Ofertas em destaque"><div class="proto-banner-trilho" id="protoTrilho"><div class="proto-slide look"><img src="f/look11.jpg" alt="" loading="eager"><div class="proto-slide-txt"><small>Look novo</small><strong>Vestido de cetim vinho com sandália dourada</strong><span class="proto-slide-preco">A partir de R$ 39,99</span><a class="proto-btn proto-btn-caramelo" href="look/011/">Ver o look</a></div></div><div class="proto-slide"><img src="f/p5.jpg" alt="" loading="lazy"><div class="proto-slide-txt"><small>★ 4,73 · 56.131 avaliações</small><strong>Liquidificador Mondial Turbo Power 550 W com filtro</strong><span class="proto-slide-preco">R$ 116,99</span><a class="proto-btn proto-btn-caramelo" href="p/005-liquidificador-mondial-turbo-power-l-99-fb/">Ver oferta</a></div></div><div class="proto-slide"><img src="f/p1.jpg" alt="" loading="lazy"><div class="proto-slide-txt"><small>★ 4,74 · 50.806 avaliações</small><strong>Ventilador de mesa Mondial Super Power 40 cm</strong><span class="proto-slide-preco">R$ 142,00</span><a class="proto-btn proto-btn-caramelo" href="p/001-ventilador-mondial-super-power-40cm/">Ver oferta</a></div></div><div class="proto-slide"><img src="f/p6.png" alt="" loading="lazy"><div class="proto-slide-txt"><small>★ 4,84 · 32.458 avaliações</small><strong>Aspirador de pó vertical Mondial Turbo Cycle 2 em 1</strong><span class="proto-slide-preco">R$ 149,90</span><a class="proto-btn proto-btn-caramelo" href="p/006-aspirador-mondial-turbo-cycle-ap-36/">Ver oferta</a></div></div><div class="proto-slide"><img src="f/p51.jpg" alt="" loading="lazy"><div class="proto-slide-txt"><small>★ 4,86 · 15.968 avaliações</small><strong>Jogo de 10 potes herméticos Electrolux</strong><span class="proto-slide-preco">R$ 88,10</span><a class="proto-btn proto-btn-caramelo" href="p/051-potes-hermeticos-electrolux-10-pecas/">Ver oferta</a></div></div><div class="proto-slide look"><img src="f/look8.jpg" alt="" loading="lazy"><div class="proto-slide-txt"><small>Look</small><strong>Camiseta listrada com saia midi marrom</strong><span class="proto-slide-preco">A partir de R$ 59,99</span><a class="proto-btn proto-btn-caramelo" href="look/008/">Ver o look</a></div></div></div><button class="proto-banner-nav ant" id="protoAnt" aria-label="Anterior" type="button">‹</button><button class="proto-banner-nav prox" id="protoProx" aria-label="Próximo" type="button">›</button><div class="proto-banner-pontos" id="protoPontos"></div></div>
   </section>
 
   <section class="bolas" id="bolas" aria-label="Categorias com foto"></section>
 
 
-  <iframe id="quadroLista" src="about:blank" title="Lista de descobertas" scrolling="no" style="width:100%;border:0;display:block;min-height:600px"></iframe>
+  <section class="proto-colecoes-wrap" aria-label="Coleções">
+    <div class="proto-secao-cab">
+      <div>
+        <h2>Coleções</h2>
+      </div>
+      <a class="proto-secao-link" href="looks/">Ver todas as coleções →</a>
+    </div>
+    <div class="proto-colecoes">
+      <a class="proto-colecao" href="looks/">
+        <img src="f/look11.jpg" alt="">
+        <span class="proto-colecao-txt">
+        <strong>Para o Réveillon</strong>
+        <span class="proto-colecao-desc">Vestidos, sandálias e acessórios para virar o ano bem vestida, sem garimpar por horas.</span>
+        <span class="proto-btn proto-btn-branco">Ver a coleção</span></span>
+      </a>
+      <a class="proto-colecao" href="?pmax=100">
+        <img src="f/referencia-achados-ate-100.jpg" alt="">
+        <span class="proto-ref-tag">Imagem de referência</span>
+        <span class="proto-colecao-txt">
+        <strong>Achados</strong>
+        <span class="proto-colecao-desc">Descobertas conferidas à mão por até R$&nbsp;100, com preço e data em cada página.</span>
+        <span class="proto-btn proto-btn-branco">Ver achados</span></span>
+      </a>
+    </div>
+  </section>
+
+  <div class="proto-grade-cab" id="selecionados">
+    <div>
+      <h2 id="protoGradeTitulo">Seleção <em>de produtos</em></h2>
+      <button type="button" class="proto-limpar" id="protoLimpar" aria-label="Limpar a busca e os filtros">Limpar</button>
+    </div>
+  </div>
+  <div id="quadroCaixa"><iframe id="quadroLista" src="about:blank" title="Lista de descobertas" scrolling="no" style="width:100%;border:0;display:block;min-height:600px"></iframe><div id="quadroLinks" aria-hidden="true"></div></div>
 </main>
+
+<footer class="rodape proto-rodape">
+  <div class="proto-rodape-dentro">
+    <div><span class="proto-logo"><span class="proto-logo-nome">Find<em>It</em></span></span>
+      <p class="proto-rodape-desc">A Find It pesquisa e compara produtos para você. Somos novos por aqui. Comprando pelos nossos links, você ajuda a Find It a crescer e a trazer mais comparações de produtos que valem o preço. Preços conferidos na data indicada em cada descoberta e podem mudar na loja. A Find It não vende nem entrega os produtos: a compra de cada produto é feita no site oficial da loja.</p></div>
+    <div><h3>Comprar</h3><ul>
+      <li><a href="?cat=moda">Moda</a></li>
+      <li><a href="looks/">Looks</a></li>
+      <li><a href="?cat=casa-e-cozinha">Casa e cozinha</a></li>
+      <li><a href="?cat=eletronicos">Eletrônicos</a></li>
+      <li><a href="?pmax=100">Achados até R$ 100</a></li>
+    </ul></div>
+    <div><h3>Lojas</h3><ul>
+      <li><a href="https://www.magazinevoce.com.br/magazinefindit/" target="_blank" rel="noopener">Loja parceira 1 ↗</a></li>
+      <li><a href="https://www.cea.com.br/minhacea/findit?utm_source=mais&amp;utm_medium=minhacea&amp;utm_campaign=findit" target="_blank" rel="noopener">C&amp;A ↗</a><small>a Find It é consultora Minha C&amp;A</small></li>
+      <li><a href="https://temu.to/k/g1qbwd0rnj3" target="_blank" rel="noopener">Temu ↗</a><small>link de afiliado da Find It</small></li>
+      <li><a href="https://s.shopee.com.br/7puzXJ7jSW" target="_blank" rel="noopener">Loja parceira 2 ↗</a><small>link de afiliado da Find It</small></li>
+    </ul></div>
+    <div><h3>Redes</h3><ul>
+      <li><a href="https://www.instagram.com/find.it.brasil/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.youtube.com/@find-it-br" target="_blank" rel="noopener">YouTube</a></li>
+      <li><a href="https://www.tiktok.com/@find.it.br" target="_blank" rel="noopener">TikTok</a></li>
+      <li><a href="https://www.facebook.com/profile.php?id=61596130004679" target="_blank" rel="noopener">Facebook</a></li>
+      <li><a href="https://www.threads.com/@find.it.br" target="_blank" rel="noopener">Threads</a></li>
+      <li><a href="https://www.pinterest.com/find_it_br" target="_blank" rel="noopener">Pinterest</a></li>
+      <li><a href="https://x.com/Find_it_br" target="_blank" rel="noopener">X</a></li>
+    </ul></div>
+    <div><h3>Ajuda</h3><ul>
+      <li><a href="?desejos=1">Sua lista de desejos</a></li>
+      <li><a href="privacidade.html">Privacidade e cookies</a></li>
+      <li><a href="https://www.instagram.com/find.it.brasil/" target="_blank" rel="noopener">Contato: mensagem direta no Instagram @find.it.brasil</a></li>
+    </ul></div>
+  </div>
+  <div class="proto-rodape-base"><p>© 2026 Find It | Store</p></div>
+</footer>
+
 
 <script>
 {
@@ -339,11 +410,11 @@ const P=[
  {n:11,nome:"Quadriciclo infantil Maral Spider com empurrador",preco:541.49,nota:4.88,total:13409,foto:"f/p11.jpg"}
 ];
 const L=[
- {n:11,nome:"Vestido de cetim vinho, sandália dourada, bolsa e óculos",preco:179.99,foto:"f/look11.jpg"},
+ {n:11,nome:"Vestido de cetim vinho, sandália dourada, bolsa e óculos",preco:119.99,foto:"f/look11.jpg"},
  {n:8,nome:"Look 8",foto:"f/look8.jpg"}
 ];
 const CATS=["Ar e ventilação","Eletrônicos","Celulares","Informática","Games","Eletrodomésticos","Casa e cozinha","Casa e decoração","Cama, mesa e banho","Móveis","Ferramentas e construção","Beleza e cuidados","Saúde","Esportes","Relógios e joias","Livros e eBooks","Bebês","Brinquedos","Pet","Automotivo","Papelaria e escritório","Mercado","Instrumentos musicais"];
-const BOLAS=[["Moda","f/look11.jpg",1],["Looks","f/look8.jpg",1],["Casa e cozinha","f/p72.jpg"],["Eletrodomésticos","f/p66.png"],["Ar e ventilação","f/p37.png"],["Celulares","f/p4.jpg"],["Ferramentas","f/p59.jpg"],["Casa e decoração","f/p45.png"],["Bebês","f/p13.webp",1],["Brinquedos","f/p11.jpg"]];
+const BOLAS=[["Moda","f/look11.jpg",1],["Looks","f/look8.jpg",1],["Casa e cozinha","f/p72.jpg"],["Eletrodomésticos","f/p66.png"],["Ar e ventilação","f/p37.png"],["Celulares","f/p4.jpg"],["Ferramentas","f/p59.jpg"],["Casa e decoração","f/cat-decoracao4.jpg",1],["Bebês","f/p13.webp",1],["Brinquedos","f/p11.jpg"]];
 const R=v=>{const [i,c]=v.toFixed(2).split(".");return `R$ ${i.replace(/\B(?=(\d{3})+$)/g,".")}<sup>,${c}</sup>`};
 const R2=v=>"R$ "+v.toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+,)/g,".");
 const $=i=>document.getElementById(i);
@@ -363,69 +434,143 @@ const prods=(tit,l)=>gr(tit,l.slice(0,14).map(p=>`<a href="${PROD[p.n]}">${bola(
 const looks=()=>gr("Looks",L.map(l=>`<a href="look/${String(l.n).padStart(3,"0")}/">${bola(l.foto,"",1)}<span>${l.nome.length>38?l.nome.slice(0,36)+"…":l.nome}</span></a>`));
 const todas=()=>{E.hidden=false;E.innerHTML=Object.keys(SUBS).map((n,i)=>`<a href="${LINK[n]}" data-n="${n}" class="${i?"":"ativo"}">${n}<span>›</span></a>`).join("");const p=k=>{[...E.children].forEach(e=>e.classList.toggle("ativo",e.dataset.n===k));D.innerHTML=subsDe(k)};p(Object.keys(SUBS)[0]);[...E.children].forEach(e=>e.onmouseenter=()=>p(e.dataset.n))};
 const abre=a=>{clearTimeout(t);const n=a.textContent.replace(/ ▾$/,"");E.hidden=true;let h="";
- if(a.id==="todasCat"){todas();M.hidden=false;ajMh();return}
+ if(a.id==="todasCat"){const ja=!M.hidden&&!E.hidden;if(!ja){todas();E.scrollTop=0}M.hidden=false;ajMh();return}
  if(n==="Looks")h=looks();else if(n==="Mais avaliados")h=prods("Mais avaliados",[...P].sort((x,y)=>y.total-x.total));else if(n==="Novidades")h=prods("Novidades",[...P].sort((x,y)=>y.n-x.n));else h=subsDe(n);
  if(!h){M.hidden=true;return}D.innerHTML=h;M.hidden=false;ajMh()};
-const ajMh=()=>{if(M.hidden)return;const r=M.getBoundingClientRect();M.style.setProperty("--mh",Math.max(160,innerHeight-r.top-8)+"px")};addEventListener("resize",ajMh);
+const ajMh=()=>{if(M.hidden)return;const r=M.getBoundingClientRect();M.style.setProperty("--mh",Math.max(160,(innerHeight-r.top-8)/(parseFloat(document.documentElement.style.zoom)||1))+"px");ajSeta()};addEventListener("resize",ajMh);
+/* 21/12: categorias em uma coluna; setinha no lugar da barra de rolagem quando nao cabe na tela */
+const seta=(c,r,d)=>{const b=document.createElement("button");b.type="button";b.className="mega-seta "+c;b.hidden=true;b.setAttribute("aria-label",r);b.innerHTML=`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;M.querySelector(".dentro").appendChild(b);return b};
+const SC=seta("cima","Categorias acima","M6 15l6-6 6 6"),SB=seta("baixo","Mais categorias","M6 9l6 6 6-6");
+function ajSeta(){const o=!E.hidden&&E.scrollHeight>E.clientHeight+2;SC.hidden=!o||E.scrollTop<2;SB.hidden=!o||E.scrollTop+E.clientHeight>E.scrollHeight-2}
+E.addEventListener("scroll",ajSeta,{passive:true});
+SC.onclick=()=>E.scrollBy({top:-Math.max(120,E.clientHeight-80),behavior:"smooth"});
+SB.onclick=()=>E.scrollBy({top:Math.max(120,E.clientHeight-80),behavior:"smooth"});
 const fecha=()=>{t=setTimeout(()=>{M.hidden=true},160)};
-document.querySelector("nav.cats").addEventListener("mouseover",e=>{const a=e.target.closest("#lista a,#todasCat");if(a)abre(a)});
+let tAbriu=0;
+document.querySelector("nav.cats").addEventListener("mouseover",e=>{const a=e.target.closest("#lista a,#todasCat");if(a){const era=!M.hidden&&!E.hidden;abre(a);if(a.id==="todasCat"&&!era)tAbriu=Date.now()}});
+/* 21/12: clicar em "Todas as categorias" abre; clicar de novo fecha (o abrir por passar o mouse nao conta como o primeiro clique) */
+$("todasCat").addEventListener("click",()=>{const aberto=!M.hidden&&!E.hidden;if(aberto){if(Date.now()-tAbriu>450){clearTimeout(t);M.hidden=true}}else abre($("todasCat"));if(!matchMedia("(hover: none), (max-width: 900px)").matches)$("todasCat").setAttribute("aria-expanded",!M.hidden&&!E.hidden?"true":"false")});
+H.addEventListener("mouseleave",()=>$("todasCat").setAttribute("aria-expanded","false"));
 H.addEventListener("mouseleave",fecha);M.addEventListener("mouseenter",()=>clearTimeout(t));
 document.querySelector("nav.cats .seta").addEventListener("mouseover",fecha);
 addEventListener("scroll",()=>{M.hidden=true},{passive:true})}
 
 {const L=$("lista"),S=$("setaCat"),aj=()=>{S.style.visibility=L.scrollWidth>L.clientWidth+2?"visible":"hidden"};aj();addEventListener("resize",aj);addEventListener("load",aj)}
 
-const at=(t,f)=>`<a class="atalho cheia" href="${LINK[t]}"><img ${f.includes("look")?"":'class="prod"'} src="${f}" alt=""><span>${t}</span></a>`;
-$("ladoE").innerHTML=at("Mais avaliados","f/p5.jpg")+at("Looks","f/look11.jpg")+at("Novidades","f/p72.jpg");
-$("ladoD").innerHTML=at("Moda","f/look8.jpg")+at("Casa e cozinha","f/p51.jpg")+at("Ar e ventilação","f/p1.jpg");
-
-const S=[
- {look:1,url:"look/011/",tag:"Look novo",tit:"Vestido de cetim vinho com sandália dourada",preco:"A partir de "+R2(99.99),bt:"Ver o look",foto:"f/look11.jpg"},
- ...[P[0],P[1],P[2],P[8]].map(p=>({url:PROD[p.n],tag:"★ "+p.nota.toFixed(2).replace(".",",")+" · "+p.total.toLocaleString("pt-BR")+" avaliações",tit:p.nome,preco:R(p.preco),bt:"Ver oferta",foto:p.foto})),
- {look:1,url:"look/008/",tag:"Look",tit:"Camiseta listrada com saia midi marrom",preco:"A partir de "+R2(59.99),bt:"Ver o look",foto:"f/look8.jpg"}
+/* Protótipo aprovado (20/12/2026): palco com atalhos e carrossel saiu; hero único no HTML.
+   Fileira de categorias igual ao protótipo: só 6 círculos, nesta ordem. */
+const CIRCULOS=[
+ ["Moda","?cat=moda","f/look11.jpg",1,0],
+ ["Casa e decoração","?cat=casa","f/cat-decoracao4.jpg",1,0],
+ ["Beleza e cuidados","?cat=beleza","f/cat-beleza4.jpg",1,0],
+ ["Eletrodomésticos","?cat=eletrodomesticos","f/p66.png",0,0],
+ ["Casa e cozinha","?cat=casa-e-cozinha","f/p72.jpg",0,0],
+ ["Ar e ventilação","?cat=ar-e-ventilacao","f/p37.png",0,0],
+ ["Celulares","?cat=celulares","f/p4.jpg",0,0],
+ ["Ferramentas","?cat=ferramentas","f/p59.jpg",0,0],
+ ["Bebês","?cat=bebes","f/p13.webp",1,0],
+ ["Brinquedos","?cat=brinquedos","f/p11.jpg",0,0],
+ ["Eletrônicos","?cat=eletronicos","",0,0,"📺"],
+ ["Informática","?cat=informatica","",0,0,"💻"],
+ ["Games","?cat=games","",0,0,"🎮"],
+ ["Cama, mesa e banho","?cat=cama-mesa-banho","",0,0,"🛁"],
+ ["Móveis","?cat=moveis","",0,0,"🛋️"],
+ ["Saúde","?cat=saude","",0,0,"💊"],
+ ["Esportes","?cat=esportes","",0,0,"⚽"],
+ ["Relógios e joias","?cat=relogios-joias","",0,0,"⌚"],
+ ["Livros e eBooks","?cat=livros","",0,0,"📚"],
+ ["Pet","?cat=pet","",0,0,"🐾"],
+ ["Automotivo","?cat=automotivo","",0,0,"🚗"],
+ ["Papelaria e escritório","?cat=papelaria","",0,0,"✏️"],
+ ["Mercado","?cat=mercado","",0,0,"🛒"],
+ ["Instrumentos musicais","?cat=instrumentos","",0,0,"🎸"]
 ];
-$("trilho").innerHTML=S.map(s=>`<div class="slide${s.look?" look":""}"><div class="txt"><small>${s.tag}</small><h2>${s.tit}</h2><div class="preco">${s.preco}</div>${s.det?`<div class="det">${s.det}</div>`:""}<a class="bt" href="${s.url}">${s.bt}</a></div><div class="foto"><img src="${s.foto}" alt=""></div></div>`).join("");
-$("pontos").innerHTML=S.map(()=>"<i></i>").join("");
-const tr=$("trilho");let k=0;
-const vai=i=>{k=(i+S.length)%S.length;{const sl=tr.children[k];tr.scrollTo({left:tr.scrollLeft+sl.getBoundingClientRect().left-tr.getBoundingClientRect().left,behavior:"smooth"})}};
-tr.addEventListener("scroll",()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);k=i;[...$("pontos").children].forEach((e,j)=>e.classList.toggle("on",j===i))});
-$("pontos").children[0].classList.add("on");
-$("ant").onclick=()=>vai(k-1);$("prox").onclick=()=>vai(k+1);
-addEventListener("keydown",e=>{if(e.key==="ArrowRight")vai(k+1);if(e.key==="ArrowLeft")vai(k-1)});
-let auto=setInterval(()=>vai(k+1),4000);
-tr.parentElement.addEventListener("pointerenter",()=>clearInterval(auto));
-tr.parentElement.addEventListener("pointerleave",()=>{clearInterval(auto);auto=setInterval(()=>vai(k+1),4000)});
-
-$("bolas").innerHTML=BOLAS.map(([t,f,c])=>`<a class="bola" href="${LINK[t]}"><div class="c"><img ${c?'class="cheia"':""} src="${f}" alt=""></div><p>${t}</p></a>`).join("");
+const SETA=d=>`<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+$("bolas").innerHTML=`<button type="button" class="bolas-seta e" aria-label="Categorias anteriores">${SETA("M15 5l-7 7 7 7")}</button><div class="bolas-trilho">`+CIRCULOS.map(([t,h,f,c,r,e])=>`<a class="bola" href="${h}"><span class="c">${f?`<img ${c?'class="cheia" ':""}src="${f}" alt="">`:`<span class="emo">${e}</span>`}${r?'<span class="proto-ref-mini">Imagem de referência</span>':""}</span><p>${t}</p></a>`).join("")+`</div><button type="button" class="bolas-seta d" aria-label="Mais categorias">${SETA("M9 5l7 7-7 7")}</button>`;
+{const T=document.querySelector("#bolas .bolas-trilho"),E=document.querySelector("#bolas .bolas-seta.e"),D=document.querySelector("#bolas .bolas-seta.d");
+ const aj=()=>{E.style.opacity=T.scrollLeft>2?1:0;E.style.pointerEvents=T.scrollLeft>2?"auto":"none";const f=T.scrollLeft+T.clientWidth<T.scrollWidth-2;D.style.opacity=f?1:0;D.style.pointerEvents=f?"auto":"none"};
+ E.onclick=()=>T.scrollBy({left:-T.clientWidth*.8,behavior:"smooth"});D.onclick=()=>T.scrollBy({left:T.clientWidth*.8,behavior:"smooth"});
+ T.addEventListener("scroll",aj);addEventListener("resize",aj);addEventListener("load",aj);aj()}
 
 const mini=(f,b,s,c)=>`<a class="mini" href="#"><div class="f"><img ${c?'class="cheia"':""} src="${f}" alt=""></div>${b?`<b>${b}</b>`:""}<span>${s}</span></a>`;
 
 const sol='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 const lua='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
-const PG=()=>{const g=new URLSearchParams(location.search).get("pg");return g&&/^(looks\/|look\/\d{3}\/|p\/[a-z0-9-]+\/)$/.test(g)?g:null};
-const mandaTema=()=>{const q=$("quadroLista"),g=PG(),s=g||((document.documentElement.classList.contains("claro")?"lista-escuro.html":"lista.html")+location.search);document.body.classList.toggle("pgmode",!!g);if(q.dataset.cur!==s){q.dataset.cur=s;try{q.contentWindow.location.replace(s)}catch(e){q.setAttribute("src",s)}}else if(g)try{q.contentWindow.location.reload()}catch(e){}};
+/* Navegacao sem recarregar a pagina: categoria, busca, desejos, looks, produto e privacidade trocam so o quadro. */
+const REPG=/^(looks\/|look\/\d{3}\/|p\/[a-z0-9-]+\/|privacidade\.html)$/;
+const PG=()=>{const g=new URLSearchParams(location.search).get("pg");return g&&REPG.test(g)?g:null};
+const mandaTema=()=>{const q=$("quadroLista"),g=PG(),s=g||((document.documentElement.classList.contains("claro")?"lista-escuro.html":"lista.html")+location.search);document.body.classList.toggle("pgmode",!!g);limpaLinks();if(q.dataset.cur!==s){q.dataset.cur=s;q.dataset.nav="1";try{q.contentWindow.location.replace(s)}catch(e){q.setAttribute("src",s)}}else try{q.contentWindow.location.reload()}catch(e){}};
 const marca=()=>{const a=location.search,g=PG();[...$("lista").children].forEach(e=>{const h=e.getAttribute("href");e.classList.toggle("on",g?(h==="looks/"&&/^look/.test(g)):h===a)})};
-const vaPg=p=>{history.pushState(null,"","?pg="+p);marca();mandaTema();scrollTo(0,0);dispatchEvent(new Event("scroll"))};
-addEventListener("popstate",()=>{marca();mandaTema()});
-const irPg=h=>{try{const b=new URL("./",location.href).href,u=new URL(h,location.href).href;if(u.indexOf(b)!==0)return null;const r=u.slice(b.length);return /^(looks\/|look\/\d{3}\/|p\/[a-z0-9-]+\/)$/.test(r)?r:null}catch(e){return null}};
-document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.button||a.target)return;const p=irPg(a.href);if(!p)return;e.preventDefault();vaPg(p)},true);
-$("quadroLista").addEventListener("load",()=>{if(!PG())return;try{const q=$("quadroLista"),d=q.contentDocument,st=d.createElement("style");st.textContent=".faixa-aviso,.topo-vitrine,.faixa-tema,#findit-cookies{display:none!important}html,body{background:transparent!important}";d.head.appendChild(st);d.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;const p=irPg(a.href);if(p){e.preventDefault();vaPg(p)}else if(!a.target&&a.getAttribute("href").charAt(0)!=="#")a.target="_top"},true);const f=()=>{q.style.height=d.documentElement.scrollHeight+"px";ajDeg()};f();new ResizeObserver(f).observe(d.body)}catch(e){}});
+const campos=()=>{const u=new URLSearchParams(location.search);$("campo-busca").value=u.get("q")||"";$("buscaCat").value=u.get("cat")||""};
+let buscaAtual=location.search;
+const rota=()=>{buscaAtual=location.search;campos();marca();dispatchEvent(new Event("protoRota"));$("quadroLista").dataset.cur="";mandaTema()};
+addEventListener("popstate",()=>{if(location.search!==buscaAtual)rota()});
+const topoGrade=()=>{const g=document.querySelector(".proto-grade-cab");if(g)g.scrollIntoView()};
+const vaBusca=s=>{history.pushState(null,"",location.pathname+s);rota();document.dispatchEvent(new Event("protoFecha"));if(s&&!PG())topoGrade();else scrollTo(0,0);dispatchEvent(new Event("scroll"))};
+/* Filtro mexido dentro da lista: endereco, titulo, menu e busca do topo acompanham. */
+addEventListener("protoSync",()=>{const q=$("quadroLista");if(PG()||q.dataset.nav==="1")return;let l;try{l=q.contentWindow.location}catch(e){return}if(!/lista(-escuro)?\.html$/.test(l.pathname)||l.search===location.search)return;
+ const mesmoQ=(new URLSearchParams(l.search).get("q")||"")===(new URLSearchParams(location.search).get("q")||"");
+ history.replaceState(null,"",location.pathname+l.search);buscaAtual=location.search;q.dataset.cur=l.pathname.split("/").pop()+l.search;
+ if(document.activeElement!==$("campo-busca"))campos();marca();if(mesmoQ&&innerWidth<900)topoGrade()});
+const vaPg=p=>vaBusca("?pg="+p);
+/* Destino interno: devolve a busca ("?cat=...", "?pg=...", "") ou null quando e outro site. */
+const BASE=new URL("./",location.href);
+const destino=h=>{try{const u=new URL(h,BASE);if(u.origin!==BASE.origin||u.pathname.indexOf(BASE.pathname)!==0)return null;const r=u.pathname.slice(BASE.pathname.length).replace(/index\.html$/,"");if(REPG.test(r))return"?pg="+r;if(r===""||/^lista(-escuro)?\.html$/.test(r))return u.search;return null}catch(e){return null}};
+const aoClicar=e=>{const a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;if(a.getAttribute("href").charAt(0)==="#")return;const s=destino(a.href);if(s!==null){e.preventDefault();vaBusca(s);return}if(a.ownerDocument!==document)abreExt(a,e)};
+document.addEventListener("click",aoClicar,true);
+$("busca").addEventListener("submit",e=>{e.preventDefault();const u=new URLSearchParams(),q=$("campo-busca").value.trim(),c=$("buscaCat").value;if(q)u.set("q",q);if(c)u.set("cat",c);const s=u.toString();$("campo-busca").blur();vaBusca(s?"?"+s:"")});
+/* Reserva (teclado): link de loja acionado dentro do quadro abre por um link da pagina de cima. */
+const abreExt=(a,e)=>{if(!/^https?:$/.test(a.protocol)||a.origin===location.origin)return;e.preventDefault();const l=document.createElement("a");l.href=a.href;l.target="_blank";l.rel=a.rel||"noopener";l.style.display="none";document.body.appendChild(l);l.click();l.remove()};
+/* Links de loja do quadro: cada um tem, na pagina de cima, um link de verdade no mesmo lugar e tamanho,
+   com o mesmo endereco. O clique cai direto nele, e a loja abre em nova aba. */
+const camada=$("quadroLinks");let postos=new Map(),pedido=0,aceso=[];
+const apaga=()=>{aceso.forEach(e=>e.classList.remove("hv"));aceso=[]};
+const limpaLinks=()=>{apaga();postos=new Map();camada.replaceChildren()};
+const acende=a=>{apaga();for(let e=a;e&&e.nodeType===1;e=e.parentElement){e.classList.add("hv");aceso.push(e)}};
+const caixas=a=>{let r=[...a.getClientRects()];a.querySelectorAll("img,span,strong,div,svg,b,small").forEach(f=>r.push(...f.getClientRects()));r=r.filter(x=>x.width>1&&x.height>1);return r.filter((x,i)=>!r.some((y,j)=>j!==i&&y.left<=x.left+.5&&y.top<=x.top+.5&&y.right>=x.right-.5&&y.bottom>=x.bottom-.5&&(j<i||y.width*y.height>x.width*x.height+1)))};
+const poeLinks=()=>{pedido=0;let d,w;try{d=$("quadroLista").contentDocument;w=$("quadroLista").contentWindow}catch(e){return}if(!d||!d.body||!w.innerWidth)return;
+ const k=$("quadroLista").clientWidth/w.innerWidth,novos=new Map(),ctl=[...d.querySelectorAll("a[href],button,input,select,textarea,summary")].map(e=>[e,e.getBoundingClientRect()]).filter(x=>x[1].width&&x[1].height);
+ d.querySelectorAll("a[href]").forEach(a=>{if(!/^https?:$/.test(a.protocol)||a.origin===location.origin)return;
+  caixas(a).forEach((r,i)=>{let x0=r.left,y0=r.top,x1=r.right,y1=r.bottom;
+   for(let p=a.parentElement;p&&p!==d.body;p=p.parentElement){const s=w.getComputedStyle(p);if(s.overflowX!=="visible"||s.overflowY!=="visible"){const c=p.getBoundingClientRect();x0=Math.max(x0,c.left);y0=Math.max(y0,c.top);x1=Math.min(x1,c.right);y1=Math.min(y1,c.bottom)}}
+   if(x1-x0<2||y1-y0<2)return;
+   const dentro=(x,y)=>{const t=d.elementFromPoint(x,y);return t&&(a===t||a.contains(t))},L=x1-x0,A=y1-y0;
+   if(![[.5,.5],[.2,.3],[.8,.7],[.2,.7],[.8,.3]].some(f=>dentro(x0+L*f[0],y0+A*f[1])))return;
+   /* botoes que ficam por cima do link (coracao, setas) continuam clicaveis: viram furos */
+   const furos=[];ctl.forEach(([e,c])=>{if(e===a||a.contains(e)||e.contains(a))return;const fx0=Math.max(c.left,x0),fy0=Math.max(c.top,y0),fx1=Math.min(c.right,x1),fy1=Math.min(c.bottom,y1);if(fx1-fx0<2||fy1-fy0<2)return;const t=d.elementFromPoint((fx0+fx1)/2,(fy0+fy1)/2);if(t&&(t===e||e.contains(t)))furos.push([fx0-x0,fy0-y0,fx1-x0,fy1-y0])});
+   let l=(postos.get(a)||[])[i];if(!l){l=document.createElement("a");l.target="_blank";l.tabIndex=-1;l.addEventListener("pointerenter",ev=>{if(ev.pointerType==="mouse")acende(a)});l.addEventListener("pointerleave",apaga);camada.appendChild(l)}
+   if(l.getAttribute("href")!==a.href)l.setAttribute("href",a.href);l.rel=a.rel||"noopener";if(a.title)l.title=a.title;
+   const px=v=>(Math.round(v*k*100)/100)+"px",cs="left:"+px(x0)+";top:"+px(y0)+";width:"+px(L)+";height:"+px(A)+(furos.length?";clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,"+furos.map(f=>[[f[0],f[1]],[f[2],f[1]],[f[2],f[3]],[f[0],f[3]],[f[0],f[1]]].map(p=>px(p[0])+" "+px(p[1])).join(",")+",0 0").join(",")+")":"");
+   if(l.dataset.cs!==cs){l.dataset.cs=cs;l.style.cssText=cs}
+   const v=novos.get(a)||[];v[i]=l;novos.set(a,v)})});
+ const fica=new Set();novos.forEach(v=>v.forEach(l=>fica.add(l)));[...camada.children].forEach(l=>{if(!fica.has(l))l.remove()});postos=novos};
+const pedeLinks=()=>{if(!pedido)pedido=setTimeout(poeLinks,40)};
+/* O efeito de passar o mouse do quadro continua igual: cada regra :hover ganha uma copia com a classe .hv. */
+const copiaHover=d=>{const anda=g=>{for(let i=g.cssRules.length-1;i>=0;i--){const r=g.cssRules[i];if(r.selectorText){if(r.selectorText.indexOf(":hover")>=0&&r.selectorText.indexOf(".hv")<0)try{g.insertRule(r.selectorText.replace(/:hover/g,".hv")+"{"+r.style.cssText+"}",i+1)}catch(e){}}else if(r.cssRules)anda(r)}};[...d.styleSheets].forEach(f=>{try{anda(f)}catch(e){}})};
+$("quadroLista").addEventListener("load",()=>{const q=$("quadroLista");q.dataset.nav="";let d;try{d=q.contentDocument;if(!d||d.URL==="about:blank")return;
+ /* produto aberto pelo numero na busca da lista: o quadro ja foi, a pagina acompanha */
+ const s=destino(d.URL);if(s&&s.indexOf("?pg=")===0&&s!==location.search){history.pushState(null,"",location.pathname+s);buscaAtual=location.search;q.dataset.cur=PG();document.body.classList.add("pgmode");marca();dispatchEvent(new Event("protoRota"));scrollTo(0,0)}
+ limpaLinks();
+ if(PG()){const st=d.createElement("style");st.textContent=".faixa-aviso,.topo-vitrine,.faixa-tema,#findit-cookies"+(PG()==="privacidade.html"?",header.topo":"")+"{display:none!important}html,body{background:transparent!important}";d.head.appendChild(st);
+  const f=()=>{q.style.height=Math.ceil(d.documentElement.getBoundingClientRect().height)+"px";ajDeg();pedeLinks()};f();new ResizeObserver(f).observe(d.body)}
+ if(window.finditCookies)d.defaultView.finditCookies=window.finditCookies;
+ d.addEventListener("click",aoClicar,true);copiaHover(d);
+ new MutationObserver(pedeLinks).observe(d.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class","style","hidden","href","open"]});
+ ["scroll","load","transitionend","mouseover","toggle"].forEach(n=>d.addEventListener(n,pedeLinks,true));
+ d.defaultView.addEventListener("resize",pedeLinks);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(pedeLinks);
+ poeLinks()}catch(e){}});
+new ResizeObserver(pedeLinks).observe($("quadroLista"));
 const pinta=()=>{$("tema").innerHTML=document.documentElement.classList.contains("claro")?sol:lua};
 try{if(localStorage.getItem("findit-tema")==="escuro")document.documentElement.classList.add("claro")}catch(e){}
 pinta();mandaTema();marca();
-{const u=new URLSearchParams(location.search);if(u.get("q"))$("campo-busca").value=u.get("q");if(u.get("cat"))$("buscaCat").value=u.get("cat");if(location.search&&!PG())addEventListener("load",()=>$("quadroLista").scrollIntoView())}
-$("todasCat").onclick=e=>e.preventDefault();
+campos();if(location.search&&!PG())addEventListener("load",topoGrade);
 $("tema").onclick=()=>{document.documentElement.classList.toggle("claro");pinta();mandaTema();try{localStorage.setItem("findit-tema",document.documentElement.classList.contains("claro")?"escuro":"claro")}catch(e){}};
 }
 
-function ajDeg(){var q=document.getElementById("quadroLista"),m=document.querySelector("main"),y=70;try{y=0}catch(e){}m.style.setProperty("--deg",(q.offsetTop+y)+"px")}
+function ajDeg(){var q=document.getElementById("quadroLista"),m=document.querySelector("main"),y=70;try{y=0}catch(e){}m.style.setProperty("--deg",(q.parentNode.offsetTop+y)+"px")}
 addEventListener("message",e=>{if(e.data&&e.data.lista){document.getElementById("quadroLista").style.height=e.data.lista+"px";ajDeg()}});addEventListener("resize",ajDeg);addEventListener("load",ajDeg);document.getElementById("quadroLista").addEventListener("load",ajDeg);
 </script>
 <script src="consentimento.js?v=bb13c4e5"></script>
-<script>
-/* Janela entre 901 e 1240 px: encolhe a página inteira em vez de reorganizar. */
-(function(){function f(){document.body.style.zoom="";var z=document.documentElement.clientWidth;document.body.style.zoom=(z>900&&z<1240)?z/1240:"";}
-addEventListener("resize",f);addEventListener("load",f);f();})();
-</script>
+<script src="prototipo.js?v=53fcd889"></script>
 </body>
 </html>

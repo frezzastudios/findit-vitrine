@@ -11,22 +11,27 @@
 <link rel="icon" type="image/png" href="icone.png">
 <link rel="apple-touch-icon" href="icone.png">
 <link rel="stylesheet" href="estilo.css?v=5a650967">
-<link rel="stylesheet" href="vitrine.css?v=19e718d7">
+<link rel="stylesheet" href="vitrine.css?v=4d2ff31b">
 <link rel="stylesheet" href="tema-claro.css?v=636ae867" id="tema-claro" disabled>
 <style>
 .faixa-aviso,.topo-vitrine,.titulo-vitrine,.filtros,.faixa-tema{display:none!important}
-html,body{background:transparent!important}
+html,body{background:#0E1428!important}
 #findit-cookies{display:none!important}
 .cartao-produto .foto img{transform:none;padding:12px;box-sizing:border-box}
+
 /* Filtros Ordenar/Categoria: fundo branco quando não selecionado (pedido do César, 19/12/2026) */
 /* Filtros: marinho com letra branca; selecionado ou mouse por cima inverte (pedido do César, 20/12/2026) */
 .chip{background:#fff !important;color:#0E1428 !important;border:1px solid rgba(211,122,49,.5) !important}
 .chip:hover,.chip:focus-visible,.chip[aria-pressed="true"]{background:#D37A31 !important;color:#0E1428 !important;border-color:#D37A31 !important}
 </style>
 <script>
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&!a.target&&a.getAttribute("href").charAt(0)!=="#")a.target="_top"},true);
-addEventListener("load",function(){var f=function(){try{parent.postMessage({lista:document.documentElement.scrollHeight},"*")}catch(e){}};f();new ResizeObserver(f).observe(document.body);});
+
+addEventListener("load",function(){var f=function(){try{parent.postMessage({lista:Math.ceil(document.documentElement.getBoundingClientRect().height)},"*")}catch(e){}};f();new ResizeObserver(f).observe(document.body);});
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="prototipo.css?v=ed43ac23">
 </head>
 <body class="vitrine">
 
@@ -68,7 +73,7 @@ addEventListener("load",function(){var f=function(){try{parent.postMessage({list
 
     <div class="resultados">
       <details class="painel-filtros" id="painel-filtros">
-        <summary>Filtros</summary>
+        <summary>Buscar, categorias e filtros</summary>
         <div id="facetas"></div>
       </details>
       <div>
@@ -96,7 +101,7 @@ addEventListener("load",function(){var f=function(){try{parent.postMessage({list
   </footer>
 
 </div>
-<script src="vitrine.js?v=8f840948"></script>
+<script src="vitrine.js?v=ba05986b"></script>
 <script>
 /* Botão de tema: liga e desliga o tema-claro.css e guarda a escolha no aparelho de quem visita. */
 (function () {
@@ -118,5 +123,6 @@ addEventListener("load",function(){var f=function(){try{parent.postMessage({list
 })();
 </script>
 <script src="consentimento.js?v=bb13c4e5"></script>
+<script src="prototipo.js?v=53fcd889"></script>
 </body>
 </html>

@@ -535,7 +535,7 @@
     var nAplicados = desenharAplicados(topo, true);
     if (nAplicados) el.facetas.appendChild(topo);
     desenharAplicados(el.aplicados, false);
-    el.resumoFiltros.textContent = nAplicados ? "Filtros (" + nAplicados + ")" : "Filtros";
+    el.resumoFiltros.textContent = nAplicados ? "Buscar, categorias e filtros (" + nAplicados + ")" : "Buscar, categorias e filtros";
 
     el.facetas.appendChild(grupoDeChips("Ordenar", ordensDisponiveis().map(function (o) {
       return { texto: o.nome, ativa: estado.ordem === o.id, clicar: function () { mudar({ ordem: o.id }); } };
@@ -620,6 +620,31 @@
     return s;
   }
 
+  /* Cartão do protótipo aprovado (20/12/2026): sem caixa, foto grande, selo
+     "Escolha Find It" só com nota >= 4,8 e 10 mil+ avaliações, coração da lista
+     de desejos, categoria, nome, avaliação, preço com data e botão "Ver preço".
+     A descrição continua nos dados (e na busca), só não aparece no cartão. */
+  function coracaoDoCartao(numero, nome) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "proto-coracao-card";
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
+    function pintar() {
+      var dentro = lerDesejos().indexOf(numero) !== -1;
+      b.setAttribute("aria-pressed", dentro ? "true" : "false");
+      b.setAttribute("aria-label", (dentro ? "Remover dos favoritos: " : "Salvar nos favoritos: ") + nome);
+    }
+    b.addEventListener("click", function () {
+      var lista = lerDesejos();
+      var i = lista.indexOf(numero);
+      if (i === -1) lista.push(numero); else lista.splice(i, 1);
+      try { localStorage.setItem(CHAVE_DESEJOS, JSON.stringify(lista)); } catch (e) {}
+      pintar();
+    });
+    pintar();
+    return b;
+  }
+
   function cartao(p) {
     var loja = dados.lojas[p.loja];
     var li = document.createElement("li");
@@ -641,16 +666,23 @@
     }
     li.appendChild(linkFoto);
 
+    if (p.avaliacao && p.avaliacao.nota >= 4.8 && p.avaliacao.total >= 10000) {
+      var selo = document.createElement("span");
+      selo.className = "proto-selo";
+      selo.textContent = "Escolha Find It";
+      li.appendChild(selo);
+    }
+    li.appendChild(coracaoDoCartao(p.numero, p.nome));
+
     var corpo = document.createElement("div");
     corpo.className = "corpo";
 
-    var etiquetas = document.createElement("p");
-    etiquetas.className = "etiquetas";
-    var n = document.createElement("span");
-    n.className = "etiqueta";
-    n.textContent = "Descoberta nº " + numeroComZeros(p.numero);
-    etiquetas.appendChild(n);
-    corpo.appendChild(etiquetas);
+    var categoria = dados.categorias[p.categoria];
+    var eyebrow = document.createElement("p");
+    eyebrow.className = "proto-eyebrow-card";
+    eyebrow.textContent = (categoria ? categoria.nome : "") +
+      " · nº " + numeroComZeros(p.numero);
+    corpo.appendChild(eyebrow);
 
     var h2 = document.createElement("h2");
     var linkNome = document.createElement("a");
@@ -662,21 +694,19 @@
     if (p.avaliacao) {
       var nota = document.createElement("p");
       nota.className = "nota-linha";
+      var estrela = document.createElement("span");
+      estrela.className = "proto-estrela";
+      estrela.setAttribute("aria-hidden", "true");
+      estrela.textContent = "★";
+      nota.appendChild(estrela);
       var forte = document.createElement("strong");
       forte.textContent = numeroBR(p.avaliacao.nota, 1);
       nota.appendChild(forte);
-      nota.appendChild(document.createTextNode(" "));
-      nota.appendChild(estrelas(p.avaliacao.nota));
       var qtd = document.createElement("span");
-      qtd.textContent = " (" + numeroBR(p.avaliacao.total) + ")";
+      qtd.textContent = "(" + numeroBR(p.avaliacao.total) + " avaliações)";
       nota.appendChild(qtd);
       corpo.appendChild(nota);
     }
-
-    var resumo = document.createElement("p");
-    resumo.className = "resumo";
-    resumo.textContent = p.resumo;
-    corpo.appendChild(resumo);
 
     if (p.preco) {
       var preco = document.createElement("p");
@@ -690,7 +720,7 @@
       valor.appendChild(valorLink);
       preco.appendChild(valor);
       var quando = document.createElement("span");
-      quando.textContent = "Último preço visto em " + dataBR(p.preco.data) + " na " + loja.rotulo;
+      quando.textContent = loja.rotulo + " · preço conferido em " + dataBR(p.preco.data);
       preco.appendChild(quando);
       corpo.appendChild(preco);
     } else {
@@ -705,8 +735,8 @@
     botao.href = p.links[0].url;
     botao.target = "_blank";
     botao.rel = "sponsored noopener";
-    botao.textContent = "Comprar ↗";
-    botao.setAttribute("aria-label", "Comprar " + p.nome + " (abre outro site)");
+    botao.textContent = "Ver preço";
+    botao.setAttribute("aria-label", "Ver preço de " + p.nome + " na " + loja.rotulo + " (abre outro site)");
     corpo.appendChild(botao);
 
     li.appendChild(corpo);
@@ -737,6 +767,10 @@
     }
     var corpo = document.createElement("div");
     corpo.className = "corpo";
+    var eyebrow = document.createElement("p");
+    eyebrow.className = "proto-eyebrow-card";
+    eyebrow.textContent = "Moda · Curadoria Find It";
+    corpo.appendChild(eyebrow);
     // Sem etiqueta "Pasta" e sem desenho de pasta (César, 16/12/2026): só o ícone de roupa de Moda e "Looks".
     var h2 = document.createElement("h2");
     var linkNome = document.createElement("a");
@@ -763,6 +797,15 @@
   }
 
   function desenhar(manterQuantos) {
+    /* Home limpa (protótipo): sem categoria/busca/filtro, a grade ocupa a
+       largura toda e o painel de filtros some; filtrando, ele volta. */
+    var limpa = !estado.q.trim() && !estado.cat && !estado.sub &&
+      estado.ordem === "recentes" && !estado.nota && !estado.desejos &&
+      estado.pmin === null && estado.pmax === null &&
+      Object.keys(estado.f).every(function (k) { return !estado.f[k].length; });
+    document.body.classList.toggle("proto-limpa", limpa);
+    var soOrdem = !estado.q.trim() && !estado.cat && !estado.sub && !estado.nota && !estado.desejos && estado.pmin === null && estado.pmax === null && Object.keys(estado.f).every(function (k) { return !estado.f[k].length; });
+    try { parent.postMessage({ protoFiltrando: !limpa && !soOrdem }, "*"); } catch (e) {}
     montarPilulas(dados.produtos.filter(function (p) { return estaEm(p, estado.cat, ""); }));
     montarOrdens();
     montarFacetas();

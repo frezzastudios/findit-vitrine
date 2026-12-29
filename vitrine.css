@@ -1,3 +1,6 @@
+/* Fundo das caixas no tema de noite: marinho da marca (redesign, 28/12/2026). */
+:root { --superficie: #0E1428; }
+
 /* Vitrine da Find It: lista de descobertas e página de cada descoberta.
    Vem depois de estilo.css e usa as mesmas cores e a mesma fonte. A lista é mais larga
    que as páginas de texto (4 colunas de 282 px no computador, 2 no celular, pesquisa 19). */
