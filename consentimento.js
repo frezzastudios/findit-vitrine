@@ -53,8 +53,26 @@
       ".fi-cookies p{margin:0 0 12px}.fi-cookies a{color:#D37A31}" +
       ".fi-cookies .fi-botoes{display:flex;gap:10px;flex-wrap:wrap}" +
       ".fi-cookies button{cursor:pointer;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;border:1px solid #D37A31}" +
-      ".fi-cookies .fi-aceitar{background:#D37A31;color:#0E1428}.fi-cookies .fi-recusar{background:transparent;color:#fff}";
+      ".fi-cookies .fi-aceitar{background:#D37A31;color:#0E1428}.fi-cookies .fi-recusar{background:transparent;color:#fff}" +
+      // Tema do dia: fundo bege, borda caramelo suave e letras em azul-marinho (28/12/2026).
+      ".fi-cookies.fi-dia{background:#FAF6EF;color:#0E1428;border-color:rgba(211,122,49,.55);box-shadow:0 8px 24px rgba(14,20,40,.16)}" +
+      ".fi-cookies.fi-dia p{color:#0E1428}.fi-cookies.fi-dia a{color:#0E1428;font-weight:600}.fi-cookies.fi-dia .fi-recusar{color:#0E1428}";
     document.head.appendChild(s);
+  }
+
+  // Noite: classe "claro" na página inicial; tema-claro.css desligado nas páginas internas.
+  function ehNoite() {
+    var folha = document.getElementById("tema-claro");
+    return folha ? folha.disabled : document.documentElement.classList.contains("claro");
+  }
+
+  function acompanhaTema(caixa) {
+    function pinta() { caixa.classList.toggle("fi-dia", !ehNoite()); }
+    pinta();
+    var vigia = new MutationObserver(pinta);
+    vigia.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    var folha = document.getElementById("tema-claro");
+    if (folha) vigia.observe(folha, { attributes: true, attributeFilter: ["disabled"] });
   }
 
   function mostraAviso() {
@@ -70,6 +88,7 @@
       'Ela só funciona se você aceitar. <a href="' + base + 'privacidade.html">Saiba mais</a>.</p>' +
       '<div class="fi-botoes"><button type="button" class="fi-aceitar">Aceitar</button>' +
       '<button type="button" class="fi-recusar">Recusar</button></div>';
+    acompanhaTema(caixa);
     document.body.appendChild(caixa);
     caixa.querySelector(".fi-aceitar").addEventListener("click", function () {
       grava("aceito"); caixa.remove(); carregaTag();
