@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-31T16:22:08",
+  "gerado_em": "2026-12-31T17:07:11",
   "lojas": {
     "loja-1": {
       "rotulo": "Loja parceira",
@@ -894,7 +894,7 @@
         ],
         [
           "Tamanho",
-          "54,2 cm de largura e até 150 cm de altura"
+          "54,5 cm de largura, até 150 cm de altura e 47,5 cm de profundidade"
         ],
         [
           "Inmetro",
@@ -1056,7 +1056,7 @@
         ],
         [
           "Tamanho",
-          "49,5 cm de largura, 67,5 cm de altura e 35,5 cm de profundidade"
+          "49 cm de largura, 65 cm de altura e 34,5 cm de profundidade"
         ],
         [
           "Inmetro",
@@ -1158,7 +1158,7 @@
         "Hélice de 50 cm, maior que a comum de 40 cm.",
         "8 pás e 150 W."
       ],
-      "descricao": "Para quem quer um ventilador de mesa maior. É preto e prata, tem grade de 55 cm e 3 velocidades. Pesa 3,46 kg.",
+      "descricao": "Para quem quer um ventilador de mesa maior. É preto e prata, tem grade de 55 cm e 3 velocidades. Pesa 3,5 kg.",
       "atencao": [
         "Não é bivolt. Escolha 110V ou 220V antes de comprar."
       ],
@@ -1227,11 +1227,11 @@
         ],
         [
           "Peso",
-          "3,46 kg"
+          "3,5 kg"
         ],
         [
           "Tamanho",
-          "54,2 cm de largura, 69,2 cm de altura e 28,5 cm de profundidade"
+          "54 cm de largura, 67,5 cm de altura e 33,5 cm de profundidade"
         ],
         [
           "Inmetro",
@@ -1757,7 +1757,7 @@
         ],
         [
           "Vento",
-          "500 m³ por hora"
+          "600 m³ por hora"
         ],
         [
           "Potência",
@@ -4722,10 +4722,6 @@
         {
           "src": "fotos/079-ventilador-de-coluna-britania-bvc41a-7.jpg",
           "alt": "Ventilador de coluna Britânia BVC41A, foto 7 do fabricante"
-        },
-        {
-          "src": "fotos/079-ventilador-de-coluna-britania-bvc41a-8.jpg",
-          "alt": "Ventilador de coluna Britânia BVC41A, foto 8 do fabricante"
         }
       ],
       "video": null,
@@ -5380,7 +5376,7 @@
         ],
         [
           "Tamanho",
-          "46 cm de largura, 67 cm de altura e 37 cm de profundidade"
+          "48 cm de largura, 67 cm de altura e 37 cm de profundidade"
         ],
         [
           "Inmetro",
@@ -5442,10 +5438,6 @@
         {
           "src": "fotos/075-ventilador-britania-bvt481-8.jpg",
           "alt": "Ventilador Britânia BVT481, foto 8 do fabricante"
-        },
-        {
-          "src": "fotos/075-ventilador-britania-bvt481-9.jpg",
-          "alt": "Ventilador Britânia BVT481, foto 9 do fabricante"
         }
       ],
       "video": null,
@@ -6467,11 +6459,11 @@
         ],
         [
           "Peso",
-          "1,9 kg"
+          "1,7 kg"
         ],
         [
           "Tamanho",
-          "25,5 cm de largura, 23 cm de altura e 23 cm de profundidade"
+          "25,5 cm de largura, 24,5 cm de altura e 23,5 cm de profundidade"
         ]
       ],
       "na_caixa": [
@@ -7083,7 +7075,11 @@
         ],
         [
           "Peso",
-          "0,8 kg"
+          "745 g"
+        ],
+        [
+          "Tamanho",
+          "24 cm de largura, 22 cm de altura e 17,5 cm de profundidade"
         ]
       ],
       "na_caixa": [
@@ -7217,7 +7213,7 @@
         ],
         [
           "Tamanho",
-          "21 cm de largura, 21 cm de altura e 24 cm de profundidade"
+          "22,5 cm de largura, 24 cm de altura e 21,5 cm de profundidade"
         ]
       ],
       "na_caixa": [
@@ -7421,10 +7417,6 @@
         },
         {
           "src": "fotos/062-grill-sanduicheira-britania-bgr28a-10.jpg",
-          "alt": "Grill e sanduicheira Britânia BGR28A, foto 10 do fabricante"
-        },
-        {
-          "src": "fotos/062-grill-sanduicheira-britania-bgr28a-11.jpg",
           "alt": "Selo de segurança do Inmetro"
         }
       ],
@@ -7514,7 +7506,7 @@
         ],
         [
           "Peso",
-          "4,3 kg"
+          "4,4 kg"
         ],
         [
           "Tamanho",
@@ -7655,7 +7647,7 @@
         ],
         [
           "Peso",
-          "4,5 kg"
+          "4,3 kg"
         ],
         [
           "Tamanho",
@@ -7821,7 +7813,11 @@
         ],
         [
           "Peso",
-          "1,5 kg"
+          "1,33 kg"
+        ],
+        [
+          "Tamanho",
+          "18 cm de largura, 19 cm de altura e 6,5 cm de profundidade"
         ]
       ],
       "na_caixa": [
@@ -8659,7 +8655,11 @@
         ],
         [
           "Peso",
-          "1,28 kg"
+          "1,27 kg"
+        ],
+        [
+          "Tamanho",
+          "26 cm de largura, 20 cm de altura e 7 cm de profundidade"
         ]
       ],
       "na_caixa": [
@@ -10183,7 +10183,7 @@
         ],
         [
           "Tamanho",
-          "6,8 cm de largura, 21,7 cm de altura e 15 cm de profundidade"
+          "7 cm de largura, 21 cm de altura e 19 cm de profundidade"
         ]
       ],
       "na_caixa": [
@@ -10916,11 +10916,11 @@
         ],
         [
           "Peso",
-          "5,25 kg"
+          "4,6 kg"
         ],
         [
           "Tamanho",
-          "36,5 cm de largura, 36 cm de altura e 36 cm de profundidade"
+          "28,5 cm de largura, 33 cm de altura e 36 cm de profundidade"
         ]
       ],
       "na_caixa": [
@@ -11243,7 +11243,7 @@
         ],
         [
           "Peso",
-          "5,7 kg"
+          "4,9 kg"
         ],
         [
           "Tamanho",
@@ -11398,11 +11398,11 @@
         ],
         [
           "Peso",
-          "5,3 kg"
+          "4,8 kg"
         ],
         [
           "Tamanho",
-          "47,5 cm de largura, 143 cm de altura e 47,5 cm de profundidade"
+          "47,5 cm de largura, 150 cm de altura e 47,5 cm de profundidade"
         ]
       ],
       "na_caixa": [
@@ -12122,7 +12122,7 @@
         ],
         [
           "Tamanho",
-          "24 cm de largura, 16 cm de altura e 23 cm de profundidade"
+          "16 cm de largura, 24 cm de altura e 23 cm de profundidade"
         ]
       ],
       "na_caixa": [
@@ -12274,11 +12274,11 @@
         ],
         [
           "Peso",
-          "0,67 kg"
+          "675 g"
         ],
         [
           "Tamanho",
-          "13 cm de largura, 17 cm de altura e 18 cm de profundidade"
+          "20,5 cm de largura, 19,5 cm de altura e 14,5 cm de profundidade"
         ]
       ],
       "na_caixa": [
@@ -12414,7 +12414,11 @@
         ],
         [
           "Peso",
-          "2,8 kg"
+          "1,8 kg"
+        ],
+        [
+          "Tamanho",
+          "22,5 cm de largura, 42 cm de altura e 23,5 cm de profundidade"
         ]
       ],
       "na_caixa": [
@@ -12697,6 +12701,10 @@
         [
           "Cor",
           "Preto"
+        ],
+        [
+          "Tamanho",
+          "30 cm de largura, 34,2 cm de altura e 37,3 cm de profundidade"
         ]
       ],
       "na_caixa": [
@@ -12857,11 +12865,11 @@
         ],
         [
           "Peso",
-          "4,7 kg"
+          "4,4 kg"
         ],
         [
           "Tamanho",
-          "33 cm de largura, 30 cm de altura e 30,2 cm de profundidade"
+          "33,5 cm de largura, 31,5 cm de altura e 30,5 cm de profundidade"
         ]
       ],
       "na_caixa": [
@@ -13021,7 +13029,7 @@
         ],
         [
           "Peso",
-          "2 kg"
+          "1,81 kg"
         ],
         [
           "Tamanho",
@@ -13454,6 +13462,10 @@
         [
           "Cor",
           "Preto"
+        ],
+        [
+          "Tamanho",
+          "26,5 cm de largura, 110 cm de altura e 16 cm de profundidade"
         ]
       ],
       "na_caixa": [
@@ -13670,10 +13682,6 @@
         },
         {
           "src": "fotos/020-batedeira-planetaria-oster-obat641-10.jpg",
-          "alt": "Batedeira Oster Bowl Inox III, foto 10 do fabricante"
-        },
-        {
-          "src": "fotos/020-batedeira-planetaria-oster-obat641-11.jpg",
           "alt": "Selo de segurança do Inmetro"
         }
       ],
@@ -13757,7 +13765,11 @@
         ],
         [
           "Peso",
-          "0,8 kg"
+          "745 g"
+        ],
+        [
+          "Tamanho",
+          "24 cm de largura, 22 cm de altura e 17,5 cm de profundidade"
         ]
       ],
       "na_caixa": [
@@ -13901,7 +13913,11 @@
         ],
         [
           "Peso",
-          "2,3 kg"
+          "1,85 kg"
+        ],
+        [
+          "Tamanho",
+          "25,5 cm de largura, 108,6 cm de altura e 17,1 cm de profundidade"
         ]
       ],
       "na_caixa": [
@@ -14342,7 +14358,7 @@
         ],
         [
           "Tamanho",
-          "20,5 cm de largura, 42,2 cm de altura e 22 cm de profundidade"
+          "22 cm de largura, 42,1 cm de altura e 20,5 cm de profundidade"
         ]
       ],
       "na_caixa": [
@@ -14664,7 +14680,7 @@
         ],
         [
           "Peso",
-          "2,9 kg"
+          "2,8 kg"
         ],
         [
           "Tamanho",
@@ -14961,7 +14977,7 @@
         ],
         [
           "Potência",
-          "55 W segundo a Mondial (a loja informa 60 W)"
+          "55 W"
         ],
         [
           "Voltagem",
@@ -14985,7 +15001,7 @@
         ],
         [
           "Tamanho",
-          "35 cm de largura, 51 cm de altura e 36 cm de profundidade"
+          "35 cm de largura, 49 cm de altura e 24,5 cm de profundidade"
         ],
         [
           "Inmetro",
@@ -15062,6 +15078,9 @@
         ],
         "Cor": [
           "Preto"
+        ],
+        "Potência": [
+          "55 W"
         ],
         "Tamanho da hélice": [
           "30 cm"
@@ -15146,7 +15165,7 @@
         ],
         [
           "Tamanho",
-          "28,3 cm de largura, 42,2 cm de altura e 41,2 cm de profundidade"
+          "28 cm de largura, 42,3 cm de altura e 40,6 cm de profundidade"
         ],
         [
           "Inmetro",
@@ -15798,11 +15817,11 @@
         ],
         [
           "Peso",
-          "2 kg"
+          "1,3 kg"
         ],
         [
           "Tamanho",
-          "21 cm de largura, 41 cm de altura e 20 cm de profundidade"
+          "21 cm de largura, 40 cm de altura e 20 cm de profundidade"
         ],
         [
           "Inmetro",
@@ -16409,7 +16428,7 @@
       "outras_categorias": [],
       "resumo": "6 pás, 3 velocidades e grade que sai para limpar.",
       "por_que": [
-        "Nota 4,74 de 5, com 50.806 avaliações na página da loja.",
+        "Nota 4,75 de 5, com 51.762 avaliações na página da loja.",
         "A grade da frente sai, então dá para limpar.",
         "Gira para os lados e inclina para cima e para baixo."
       ],
@@ -16485,11 +16504,11 @@
         ],
         [
           "Peso",
-          "2,45 kg"
+          "2,6 kg"
         ],
         [
           "Tamanho",
-          "45 cm de largura, 62,5 cm de altura e 32 cm de profundidade"
+          "45 cm de largura, 61 cm de altura e 30,5 cm de profundidade"
         ]
       ],
       "na_caixa": [
@@ -16510,13 +16529,13 @@
         }
       ],
       "preco": {
-        "valor": 142.0,
-        "data": "2026-12-07"
+        "valor": 149.9,
+        "data": "2026-12-31"
       },
       "avaliacao": {
-        "nota": 4.74,
-        "total": 50806,
-        "data": "2026-12-07"
+        "nota": 4.75,
+        "total": 51762,
+        "data": "2026-12-31"
       },
       "foto": "fotos/001-ventilador-mondial-super-power-40cm-1.jpg",
       "fotos": [
