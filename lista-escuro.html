@@ -31,7 +31,7 @@ addEventListener("load",function(){var f=function(){try{parent.postMessage({list
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="prototipo.css?v=6a082af5">
+<link rel="stylesheet" href="prototipo.css?v=4c39965f">
 </head>
 <body class="vitrine">
 
@@ -76,18 +76,17 @@ addEventListener("load",function(){var f=function(){try{parent.postMessage({list
         <summary>Buscar, categorias e filtros</summary>
         <div id="facetas"></div>
       </details>
-      <div>
-        <div class="aplicados aplicados-topo" id="aplicados" hidden></div>
-        <ul class="grade" id="grade"></ul>
-        <p class="vazio" id="vazio" hidden>
-          Nenhuma descoberta com essa busca. Tente outra palavra ou digite o nº da descoberta que aparece no vídeo.
-        </p>
+      <div id="caixa-produtos">
+        <div id="rola-produtos">
+          <div class="aplicados aplicados-topo" id="aplicados" hidden></div>
+          <ul class="grade" id="grade"></ul>
+          <p class="vazio" id="vazio" hidden>
+            Nenhuma descoberta com essa busca. Tente outra palavra ou digite o nº da descoberta que aparece no vídeo.
+          </p>
+        </div>
       </div>
     </div>
 
-    <div class="mais">
-      <button type="button" class="botao-contorno" id="carregar-mais" hidden>Carregar mais descobertas</button>
-    </div>
   </main>
 
   <footer class="rodape">
@@ -101,7 +100,7 @@ addEventListener("load",function(){var f=function(){try{parent.postMessage({list
   </footer>
 
 </div>
-<script src="vitrine.js?v=ba05986b"></script>
+<script src="vitrine.js?v=79b65c23"></script>
 <script>
 /* Botão de tema: liga e desliga o tema-claro.css e guarda a escolha no aparelho de quem visita. */
 (function () {

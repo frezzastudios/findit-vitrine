@@ -285,7 +285,7 @@ html.claro .faixa{background:#FBF3E6;color:#0E1428}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="prototipo.css?v=6a082af5">
+<link rel="stylesheet" href="prototipo.css?v=4c39965f">
 <style>#quadroCaixa{position:relative;isolation:isolate}#quadroLinks{position:absolute;inset:0;overflow:hidden;pointer-events:none}#quadroLinks a{position:absolute;display:block;pointer-events:auto;cursor:pointer;background:rgba(255,255,255,0);-webkit-tap-highlight-color:rgba(211,122,49,.25)}</style>
 </head>
 <body class="proto-home">
@@ -505,7 +505,7 @@ let buscaAtual=location.search;
 const rota=()=>{buscaAtual=location.search;campos();marca();dispatchEvent(new Event("protoRota"));$("quadroLista").dataset.cur="";mandaTema()};
 addEventListener("popstate",()=>{if(location.search!==buscaAtual)rota()});
 const topoGrade=()=>{const g=document.querySelector(".proto-grade-cab");if(g)g.scrollIntoView()};
-const vaBusca=s=>{history.pushState(null,"",location.pathname+s);rota();document.dispatchEvent(new Event("protoFecha"));if(s&&!PG())topoGrade();else scrollTo(0,0);dispatchEvent(new Event("scroll"))};
+const vaBusca=s=>{if(!/[?&]pg=/.test(s))try{sessionStorage.removeItem("findit-rolagem")}catch(e){}history.pushState(null,"",location.pathname+s);rota();document.dispatchEvent(new Event("protoFecha"));if(s&&!PG())topoGrade();else scrollTo(0,0);dispatchEvent(new Event("scroll"))};
 /* Filtro mexido dentro da lista: endereco, titulo, menu e busca do topo acompanham. */
 addEventListener("protoSync",()=>{const q=$("quadroLista");if(PG()||q.dataset.nav==="1")return;let l;try{l=q.contentWindow.location}catch(e){return}if(!/lista(-escuro)?\.html$/.test(l.pathname)||l.search===location.search)return;
  const mesmoQ=(new URLSearchParams(l.search).get("q")||"")===(new URLSearchParams(location.search).get("q")||"");
@@ -553,11 +553,17 @@ $("quadroLista").addEventListener("load",()=>{const q=$("quadroLista");q.dataset
  if(PG()){const st=d.createElement("style");st.textContent=".faixa-aviso,.topo-vitrine,.faixa-tema,#findit-cookies"+(PG()==="privacidade.html"?",header.topo":"")+"{display:none!important}html,body{background:transparent!important}";d.head.appendChild(st);
   const f=()=>{q.style.height=Math.ceil(d.documentElement.getBoundingClientRect().height)+"px";ajDeg();pedeLinks()};f();new ResizeObserver(f).observe(d.body)}
  if(window.finditCookies)d.defaultView.finditCookies=window.finditCookies;
- d.addEventListener("click",aoClicar,true);copiaHover(d);
+ d.addEventListener("click",aoClicar,true);d.addEventListener("wheel",e=>roda(e,e.clientX,e.clientY),{passive:false});copiaHover(d);
  new MutationObserver(pedeLinks).observe(d.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class","style","hidden","href","open"]});
  ["scroll","load","transitionend","mouseover","toggle"].forEach(n=>d.addEventListener(n,pedeLinks,true));
  d.defaultView.addEventListener("resize",pedeLinks);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(pedeLinks);
  poeLinks()}catch(e){}});
+/* Roda do mouse em cima dos produtos: quem move e o vitrine.js (window.finditRola): primeiro os produtos, depois a pagina.
+   Giro que comecou fora dos produtos continua na pagina ate a roda parar, para o banner nao prender no meio. */
+let foraEm=0,foraDir=0;
+const roda=(e,x,y)=>{const w=$("quadroLista").contentWindow,agora=performance.now(),dir=Math.sign(e.deltaY);if(foraDir===dir&&agora-foraEm<160){foraEm=agora;return}
+ let foi=false;try{foi=!!(w.finditRola&&w.finditRola(x,y,e))}catch(_){}if(foi){foraDir=0;e.preventDefault()}else{foraEm=agora;foraDir=dir}};
+addEventListener("wheel",e=>{const q=$("quadroLista"),r=q.getBoundingClientRect(),k=q.contentWindow.innerWidth/(r.width||1);roda(e,(e.clientX-r.left)*k,(e.clientY-r.top)*k)},{passive:false});
 new ResizeObserver(pedeLinks).observe($("quadroLista"));
 const pinta=()=>{$("tema").innerHTML=document.documentElement.classList.contains("claro")?sol:lua};
 try{if(localStorage.getItem("findit-tema")==="escuro")document.documentElement.classList.add("claro")}catch(e){}

@@ -18,8 +18,7 @@
   var CHAVE_DESEJOS = "findit-desejos";
 
   var dados = null;
-  var estado = { q: "", cat: "", sub: "", ordem: "recentes", nota: 0, desejos: false, f: {}, pmin: null, pmax: null, mostrados: 0 };
-  var porPagina = window.matchMedia("(min-width: 768px)").matches ? 24 : 12;
+  var estado = { q: "", cat: "", sub: "", ordem: "recentes", nota: 0, desejos: false, f: {}, pmin: null, pmax: null };
 
   var el = {
     campo: document.getElementById("campo-busca"),
@@ -35,7 +34,8 @@
     contagem: document.getElementById("contagem"),
     grade: document.getElementById("grade"),
     vazio: document.getElementById("vazio"),
-    mais: document.getElementById("carregar-mais")
+    caixa: document.getElementById("caixa-produtos"),
+    rola: document.getElementById("rola-produtos")
   };
 
   function lerDesejos() {
@@ -796,7 +796,7 @@
     return li;
   }
 
-  function desenhar(manterQuantos) {
+  function desenhar() {
     /* Home limpa (protótipo): sem categoria/busca/filtro, a grade ocupa a
        largura toda e o painel de filtros some; filtrando, ele volta. */
     var limpa = !estado.q.trim() && !estado.cat && !estado.sub &&
@@ -812,12 +812,10 @@
     var r = { lista: ordenar(filtrar()) };
 
     var total = r.lista.length;
-    estado.mostrados = Math.min(total, Math.max(porPagina, manterQuantos || 0));
-    el.grade.replaceChildren.apply(el.grade, r.lista.slice(0, estado.mostrados).map(cartao));
+    el.grade.replaceChildren.apply(el.grade, r.lista.map(cartao));
     var comPasta = !!(estado.cat && !estado.sub && !estado.q.trim() && !estado.desejos && looksDe(estado.cat));
     if (comPasta) el.grade.insertBefore(cartaoPastaDeLooks(estado.cat), el.grade.firstChild);
     var texto = total === 1 ? "1 resultado" : total + " resultados";
-    if (total > estado.mostrados) texto = "1-" + estado.mostrados + " de " + texto;
     if (estado.q.trim()) texto += " para “" + estado.q.trim() + "”";
     if (comPasta && !total) texto = looksDe(estado.cat) === 1 ? "1 look" : looksDe(estado.cat) + " looks";
     el.contagem.textContent = texto;
@@ -825,7 +823,6 @@
     if (!total) el.vazio.textContent = (estado.cat && !estado.q.trim() && !contarPor(dados.produtos, catsDe)[estado.cat])
       ? "Ainda não temos descobertas em " + dados.categorias[estado.cat].nome + ". Em breve."
       : "Nenhuma descoberta com essa busca. Tente outra palavra ou digite o nº da descoberta que aparece no vídeo.";
-    el.mais.hidden = estado.mostrados >= total;
     el._lista = r.lista;
   }
 
@@ -847,6 +844,127 @@
     if ("cat" in novo) el.buscaCat.value = estado.cat;
     salvarNoEndereco();
     desenhar();
+    irPara(0);
+  }
+
+  /* Rolagem própria dos produtos (31/12/2026, pedido do César). No computador, dentro da home, a roda
+     do mouse em cima dos produtos move só os produtos, do primeiro ao último, com os filtros parados;
+     depois do último (ou do primeiro) a página segue. A coluna de filtros pode ser bem mais alta que a
+     tela, por isso os produtos deslizam dentro da altura dela e nunca deixam a parte visível em branco:
+     "desloc" é quanto já subiram, sempre entre os limites da parte da coluna que está na tela.
+     A página de cima entrega a roda do mouse por window.finditRola. */
+  var desloc = 0, resto = 0, quadroAnim = 0, colunaAltura = 0, conteudoAltura = 0, rolagemLigada = false;
+  var CHAVE_ROLAGEM = "findit-rolagem";
+  var comMouse = window.matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)");
+
+  /* Parte da coluna que aparece na tela, em medidas do quadro. */
+  function visivel() {
+    var r = parent.document.getElementById("quadroLista").getBoundingClientRect();
+    var k = window.innerWidth / (r.width || 1);
+    var topo = r.top * k + el.caixa.getBoundingClientRect().top;
+    return { topo: topo, tela: parent.innerHeight * k, k: k };
+  }
+
+  function encaixar(v, y) {
+    var acima = Math.min(colunaAltura, Math.max(0, -v.topo));
+    var abaixo = Math.max(0, Math.min(colunaAltura, v.tela - v.topo));
+    var minimo = -Math.min(acima, Math.max(0, colunaAltura - Math.min(conteudoAltura, colunaAltura)));
+    if (conteudoAltura >= colunaAltura) minimo = -acima;
+    var maximo = Math.max(minimo, conteudoAltura - abaixo);
+    return Math.max(minimo, Math.min(maximo, y));
+  }
+
+  function mover(y) {
+    if (Math.abs(y - desloc) < 0.01) return;
+    desloc = y;
+    el.rola.style.transform = y ? "translateY(" + (-Math.round(y * 100) / 100) + "px)" : "";
+    var c = el.caixa.getBoundingClientRect(), v = visivel();
+    el.rola.querySelectorAll('img[loading="lazy"]').forEach(function (img) {
+      var t = img.getBoundingClientRect().top - c.top + v.topo;
+      if (t > -1500 && t < v.tela + 1500) img.loading = "eager";
+    });
+  }
+
+  function irPara(y) {
+    resto = 0;
+    if (rolagemLigada) mover(encaixar(visivel(), y)); else mover(0);
+  }
+
+  function animar() {
+    var passo = Math.abs(resto) < 2 ? resto : resto * 0.25;
+    var v = visivel();
+    /* Só entra nos produtos quando a caixa já ocupa a tela; antes disso, a página anda. */
+    var falta = passo > 0 ? v.topo - v.tela * 0.3 : v.tela * 0.7 - (v.topo + colunaAltura);
+    var usado = 0;
+    if (falta <= 0) {
+      var y = encaixar(v, desloc + passo);
+      if (passo > 0 ? y > desloc : y < desloc) { usado = y - desloc; mover(y); }
+    }
+    var sobra = passo - usado;
+    if (Math.abs(sobra) > 0.01) {
+      var px = (sobra > 0 ? Math.ceil : Math.floor)(sobra / v.k);
+      var antes = parent.scrollY;
+      parent.scrollBy({ top: px, behavior: "instant" });
+      mover(encaixar(visivel(), desloc));
+      if (parent.scrollY === antes) { resto = 0; quadroAnim = 0; return; }
+      passo = usado + px * v.k;
+    }
+    resto = Math.abs(passo) >= Math.abs(resto) ? 0 : resto - passo;
+    quadroAnim = resto ? requestAnimationFrame(animar) : 0;
+  }
+
+  function ligarRolagem() {
+    if (window.parent === window) return;
+    function medir() {
+      rolagemLigada = comMouse.matches;
+      document.body.classList.toggle("produtos-rolam", rolagemLigada);
+      if (!rolagemLigada) { el.caixa.style.height = ""; irPara(0); return; }
+      conteudoAltura = el.rola.offsetHeight;
+      colunaAltura = Math.max(el.painel.offsetHeight, Math.min(conteudoAltura, Math.max(600, Math.round(visivel().tela * 0.85))));
+      el.caixa.style.height = colunaAltura + "px";
+      mover(encaixar(visivel(), desloc));
+    }
+    function aoRolarPagina() { if (rolagemLigada && !quadroAnim) mover(encaixar(visivel(), desloc)); }
+    medir();
+    var olho = new ResizeObserver(medir);
+    olho.observe(el.painel);
+    olho.observe(el.rola);
+    window.addEventListener("resize", medir);
+    parent.addEventListener("resize", medir);
+    parent.addEventListener("scroll", aoRolarPagina, { passive: true });
+    window.addEventListener("pagehide", function () {
+      try { sessionStorage.setItem(CHAVE_ROLAGEM, JSON.stringify({ busca: location.search, y: desloc })); } catch (e) {}
+      cancelAnimationFrame(quadroAnim);
+      parent.removeEventListener("resize", medir);
+      parent.removeEventListener("scroll", aoRolarPagina);
+    });
+
+    /* Devolve true quando o mouse está nos produtos (a roda é tratada aqui); false deixa a página rolar. */
+    window.finditRola = function (x, y, e) {
+      if (!rolagemLigada || e.ctrlKey || e.shiftKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return false;
+      var c = el.caixa.getBoundingClientRect();
+      if (x < c.left || x > c.right || y < c.top || y > c.bottom) return false;
+      var passo = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? parent.innerHeight : 1);
+      if (resto * passo < 0) resto = 0;
+      resto += passo;
+      if (!quadroAnim) quadroAnim = requestAnimationFrame(animar);
+      return true;
+    };
+
+    /* Teclado: o produto que recebe o foco vem para a parte visível. */
+    el.rola.addEventListener("focusin", function (e) {
+      if (!rolagemLigada || !e.target.matches(":focus-visible")) return;
+      var v = visivel(), c = el.caixa.getBoundingClientRect(), r = e.target.getBoundingClientRect();
+      var t = r.top - c.top + v.topo, b = r.bottom - c.top + v.topo;
+      if (t < 80) irPara(desloc + t - 80);
+      else if (b > v.tela - 40) irPara(desloc + b - v.tela + 40);
+    });
+
+    /* Voltar do produto ou trocar o tema devolve ao mesmo ponto; entrar numa categoria começa do topo. */
+    try {
+      var g = JSON.parse(sessionStorage.getItem(CHAVE_ROLAGEM) || "null");
+      if (g && g.busca === location.search) irPara(g.y);
+    } catch (e) {}
   }
 
   function lerDoEndereco() {
@@ -877,7 +995,6 @@
       }
     });
     el.ordem.addEventListener("change", function () { mudar({ ordem: el.ordem.value }); });
-    el.mais.addEventListener("click", function () { desenhar(estado.mostrados + porPagina); });
     // Filtros abertos no computador; no celular ficam fechados na gaveta.
     // Quando a janela passa para tamanho de computador, abre de novo: no computador o
     // título "Filtros" fica escondido e o painel fechado sumiria (visto em 20/11/2026).
@@ -896,6 +1013,7 @@
       montarBuscaCat();
       ligarEventos();
       desenhar();
+      ligarRolagem();
     })
     .catch(function () {
       el.contagem.textContent = "Não foi possível carregar as descobertas. Recarregue a página.";

@@ -1732,3 +1732,13 @@ html.proto-escuro :is(.chip,.proto-lateral .cats button)[aria-pressed="true"]:no
   .proto-hero .proto-slide-txt strong,.proto-hero .proto-slide.look .proto-slide-txt strong{font-size:17px}
   .proto-hero .proto-slide-preco{font-size:24px}
 }
+
+/* 31/12/2026: produtos deslizam dentro da altura da coluna, sem barra (vitrine.js, ligarRolagem). A folga evita cortar a sombra dos cartoes. */
+body.produtos-rolam #caixa-produtos{overflow:hidden;overflow:clip;margin:-6px -8px 0;padding:0 8px;box-sizing:border-box}
+body.produtos-rolam #rola-produtos{padding:6px 0 12px;will-change:transform}
+
+/* 31/12/2026: TEMA NOTURNO igual ao dia. Bege da foto (#EFE7D8) so onde o dia tem bege: atras dos produtos da lista e nos icones de categoria. Onde o dia e branco (botoes, busca, coracao, banner, galeria), fica branco. */
+html:is(.claro,.proto-escuro){--noite-bege:#EFE7D8}
+html:is(.claro,.proto-escuro) :is(.bola .c,.bola .c .emo,.mega .bola,.mega .c,.mega .emo,.cartao-produto:not(.cartao-look) .foto):not(#g1){background:var(--noite-bege) !important}
+html:is(.claro,.proto-escuro) :is(.cartao-produto:not(.cartao-look) .foto img,.bola .c img:not(.cheia),.mega .bola img):not(#g1){background:transparent !important;mix-blend-mode:multiply}
+html:is(.claro,.proto-escuro) :is(.proto-coracao-topo,.botao-tema,body.proto-home .icones button):not(#g1){background:#fff !important}
