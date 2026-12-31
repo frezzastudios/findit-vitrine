@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-31T16:14:52",
+  "gerado_em": "2026-12-31T16:22:08",
   "lojas": {
     "loja-1": {
       "rotulo": "Loja parceira",
@@ -2568,10 +2568,10 @@
       "categoria": "ar-e-ventilacao",
       "subcategoria": "ventiladores",
       "outras_categorias": [],
-      "resumo": "De mesa ou parede, com 150 W e classe A.",
+      "resumo": "De mesa ou parede, com 150 W e 3 velocidades.",
       "por_que": [
         "Nota 4,67 de 5, com 1.058 avaliações na página da loja.",
-        "Classe A de energia.",
+        "Vento suave, moderado ou intenso.",
         "Desliga o motor se esquentar demais."
       ],
       "descricao": "Preto, com hélice de 40 cm e 6 pás. Você apoia na mesa ou prende na parede. Tem lugar para enrolar o fio, e a alça ajuda na hora de mudar de lugar.",
@@ -2614,10 +2614,6 @@
         [
           "Potência",
           "150 W"
-        ],
-        [
-          "Classe de energia",
-          "A"
         ],
         [
           "Consumo",
