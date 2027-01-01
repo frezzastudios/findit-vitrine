@@ -1,10 +1,15 @@
 {
-  "gerado_em": "2026-12-31T19:55:09",
+  "gerado_em": "2027-01-01T12:53:04",
   "lojas": {
     "loja-1": {
       "rotulo": "Loja parceira",
       "mostrar_preco": true,
       "texto_botao": "Ver preço na loja"
+    },
+    "cea": {
+      "rotulo": "C&A",
+      "mostrar_preco": true,
+      "texto_botao": "Ver preço na C&A"
     }
   },
   "categorias": {
@@ -237,6 +242,1095 @@
     }
   },
   "produtos": [
+    {
+      "numero": 111,
+      "slug": "bolsa-tote-nannacay-bege",
+      "nome": "Bolsa tote texturizada Nannacay bege",
+      "marca": "Nannacay",
+      "modelo": "1119149",
+      "loja": "cea",
+      "categoria": "moda",
+      "subcategoria": "bolsas",
+      "outras_categorias": [],
+      "resumo": "Bolsa grande de palha de papel, com bolsos e cara de verão.",
+      "por_que": [
+        "É da parceria da C&A com a Nannacay.",
+        "É espaçosa e tem bolsos.",
+        "A textura de palha combina com praia e passeio."
+      ],
+      "descricao": "Bolsa tote (sacola grande de mão ou de ombro) em palha de papel bege, com textura trançada e bolsos.",
+      "atencao": [
+        "sem estoque na C&A em 01/01/2027. Confira no site se já voltou."
+      ],
+      "recursos": [
+        "Espaçosa.",
+        "Com bolsos.",
+        "Textura trançada."
+      ],
+      "especificacoes": [
+        [
+          "Marca",
+          "Nannacay"
+        ],
+        [
+          "Código na C&A",
+          "1119149"
+        ],
+        [
+          "Cor",
+          "Bege"
+        ],
+        [
+          "Material",
+          "Palha de papel"
+        ],
+        [
+          "Modelo de bolsa",
+          "Tote"
+        ]
+      ],
+      "na_caixa": [
+        "1 bolsa"
+      ],
+      "garantia": "trocas e devoluções seguem a política da C&A",
+      "manual": null,
+      "pagina_fabricante": null,
+      "links": [
+        {
+          "rotulo": "Bege",
+          "url": "https://www.cea.com.br/bolsa-tote-feminina-com-bolsos-texturizada-nannacay-bege-1119149-beige_7/p?utm_source=mais&utm_medium=minhacea&utm_campaign=findit"
+        }
+      ],
+      "preco": null,
+      "avaliacao": null,
+      "foto": "fotos/111-bolsa-tote-nannacay-bege-1.jpg",
+      "fotos": [
+        {
+          "src": "fotos/111-bolsa-tote-nannacay-bege-1.jpg",
+          "alt": "Bolsa tote de palha bege pendurada, imagem gerada por IA"
+        },
+        {
+          "src": "fotos/111-bolsa-tote-nannacay-bege-2.jpg",
+          "alt": "Bolsa tote de palha bege na mão, imagem gerada por IA"
+        }
+      ],
+      "video": null,
+      "entrada": null,
+      "status": "rascunho",
+      "variacoes": [
+        [
+          "Cor",
+          [
+            "Bege"
+          ]
+        ]
+      ],
+      "facetas": {
+        "Marca": [
+          "Nannacay"
+        ],
+        "Cor": [
+          "Bege"
+        ]
+      }
+    },
+    {
+      "numero": 110,
+      "slug": "cinto-fivela-alongada-marrom",
+      "nome": "Cinto com fivela alongada marrom",
+      "marca": "Accessory",
+      "modelo": "1112122",
+      "loja": "cea",
+      "categoria": "moda",
+      "subcategoria": "bolsas",
+      "outras_categorias": [],
+      "resumo": "Liso, de espessura média, com fivela de metal arredondada.",
+      "por_que": [
+        "Nota 4,5 de 5, com 22 avaliações na página da C&A.",
+        "Os furos permitem regular na cintura.",
+        "O visual liso combina com saia, calça e vestido."
+      ],
+      "descricao": "Cinto marrom liso, de espessura média, com fivela de metal arredondada e alongada. O passante é do mesmo material e a ponta é arredondada.",
+      "atencao": [],
+      "recursos": [
+        "Fivela de metal alongada.",
+        "Furos para regular.",
+        "Passante do mesmo material.",
+        "Ponta arredondada."
+      ],
+      "especificacoes": [
+        [
+          "Marca",
+          "Accessory"
+        ],
+        [
+          "Código na C&A",
+          "1112122"
+        ],
+        [
+          "Cor",
+          "Marrom"
+        ],
+        [
+          "Tamanho",
+          "P · M · G"
+        ],
+        [
+          "Material",
+          "Poliuretano (sintético)"
+        ],
+        [
+          "Espessura",
+          "Média"
+        ],
+        [
+          "Fivela",
+          "Metal, arredondada e alongada"
+        ]
+      ],
+      "na_caixa": [
+        "1 cinto"
+      ],
+      "garantia": "trocas e devoluções seguem a política da C&A",
+      "manual": null,
+      "pagina_fabricante": null,
+      "links": [
+        {
+          "rotulo": "Marrom",
+          "url": "https://www.cea.com.br/cinto-com-fivela-alongada-marrom-1112122-marrom_e2/p?utm_source=mais&utm_medium=minhacea&utm_campaign=findit"
+        }
+      ],
+      "preco": {
+        "valor": 59.99,
+        "data": "2026-12-31"
+      },
+      "avaliacao": {
+        "nota": 4.5,
+        "total": 22,
+        "data": "2026-12-31"
+      },
+      "foto": "fotos/110-cinto-fivela-alongada-marrom-1.jpg",
+      "fotos": [
+        {
+          "src": "fotos/110-cinto-fivela-alongada-marrom-1.jpg",
+          "alt": "Cinto marrom com fivela alongada, imagem gerada por IA"
+        },
+        {
+          "src": "fotos/110-cinto-fivela-alongada-marrom-2.jpg",
+          "alt": "Cinto marrom na cintura, com saia marrom e camiseta listrada, imagem gerada por IA"
+        }
+      ],
+      "video": null,
+      "entrada": null,
+      "status": "rascunho",
+      "variacoes": [
+        [
+          "Cor",
+          [
+            "Marrom"
+          ]
+        ],
+        [
+          "Tamanho",
+          [
+            "P",
+            "M",
+            "G"
+          ]
+        ]
+      ],
+      "facetas": {
+        "Marca": [
+          "Accessory"
+        ],
+        "Cor": [
+          "Marrom"
+        ],
+        "Tamanho": [
+          "P",
+          "M",
+          "G"
+        ]
+      }
+    },
+    {
+      "numero": 109,
+      "slug": "rasteirinha-recorte-oneself-caramelo",
+      "nome": "Rasteirinha com recorte Oneself caramelo",
+      "marca": "Oneself",
+      "modelo": "1093305",
+      "loja": "cea",
+      "categoria": "moda",
+      "subcategoria": "calcados",
+      "outras_categorias": [],
+      "resumo": "Tira em H, palmilha macia e sola com textura.",
+      "por_que": [
+        "Nota 4,5 de 5, com 162 avaliações na página da C&A.",
+        "A palmilha é macia.",
+        "É só calçar: não tem fivela."
+      ],
+      "descricao": "Rasteirinha caramelo com a parte de cima recortada em formato de H e bico quadrado. A palmilha é macia e a sola tem textura.",
+      "atencao": [],
+      "recursos": [
+        "Parte de cima em formato de H.",
+        "Bico quadrado.",
+        "Palmilha macia.",
+        "Sola com textura."
+      ],
+      "especificacoes": [
+        [
+          "Marca",
+          "Oneself"
+        ],
+        [
+          "Código na C&A",
+          "1093305"
+        ],
+        [
+          "Cor",
+          "Caramelo"
+        ],
+        [
+          "Tamanho",
+          "34 · 35 · 36 · 37 · 38 · 39"
+        ],
+        [
+          "Material",
+          "Poliuretano (sintético)"
+        ],
+        [
+          "Bico",
+          "Quadrado"
+        ]
+      ],
+      "na_caixa": [
+        "1 par de rasteirinhas"
+      ],
+      "garantia": "trocas e devoluções seguem a política da C&A",
+      "manual": null,
+      "pagina_fabricante": null,
+      "links": [
+        {
+          "rotulo": "Caramelo",
+          "url": "https://www.cea.com.br/rasteirinha-feminina-com-recorte-oneself-marrom-1093305-caramelo/p?utm_source=mais&utm_medium=minhacea&utm_campaign=findit"
+        }
+      ],
+      "preco": {
+        "valor": 89.99,
+        "data": "2026-12-31"
+      },
+      "avaliacao": {
+        "nota": 4.5,
+        "total": 162,
+        "data": "2026-12-31"
+      },
+      "foto": "fotos/109-rasteirinha-recorte-oneself-caramelo-1.jpg",
+      "fotos": [
+        {
+          "src": "fotos/109-rasteirinha-recorte-oneself-caramelo-1.jpg",
+          "alt": "Rasteirinha caramelo com recorte em H no pé, imagem gerada por IA"
+        }
+      ],
+      "video": null,
+      "entrada": null,
+      "status": "rascunho",
+      "variacoes": [
+        [
+          "Cor",
+          [
+            "Caramelo"
+          ]
+        ],
+        [
+          "Tamanho",
+          [
+            "34",
+            "35",
+            "36",
+            "37",
+            "38",
+            "39"
+          ]
+        ]
+      ],
+      "facetas": {
+        "Marca": [
+          "Oneself"
+        ],
+        "Cor": [
+          "Caramelo"
+        ],
+        "Tamanho": [
+          "34",
+          "35",
+          "36",
+          "37",
+          "38",
+          "39"
+        ]
+      }
+    },
+    {
+      "numero": 108,
+      "slug": "saia-midi-com-bolsos-marrom",
+      "nome": "Saia midi com bolsos marrom",
+      "marca": "Basics",
+      "modelo": "1117780",
+      "loja": "cea",
+      "categoria": "moda",
+      "subcategoria": "roupas",
+      "outras_categorias": [],
+      "resumo": "Tecido aveludado, cintura com elástico e bolsos dos lados.",
+      "por_que": [
+        "Nota 4,5 de 5, com 6 avaliações na página da C&A.",
+        "O elástico fica embutido na cintura.",
+        "Tem bolsos laterais."
+      ],
+      "descricao": "Saia midi marrom de tecido peach (com toque aveludado) e caimento fluido. A cintura tem elástico embutido e há um bolso de cada lado.",
+      "atencao": [],
+      "recursos": [
+        "Toque aveludado.",
+        "Cintura com elástico embutido.",
+        "Bolsos laterais.",
+        "Caimento fluido."
+      ],
+      "especificacoes": [
+        [
+          "Marca",
+          "Basics"
+        ],
+        [
+          "Código na C&A",
+          "1117780"
+        ],
+        [
+          "Cor",
+          "Marrom"
+        ],
+        [
+          "Tamanho",
+          "PP · P · M · G · GG"
+        ],
+        [
+          "Material",
+          "100% poliéster"
+        ],
+        [
+          "Comprimento",
+          "Midi"
+        ],
+        [
+          "Lavagem",
+          "Até 40 ºC, sem alvejante"
+        ],
+        [
+          "Secagem",
+          "Varal ou máquina até 60 ºC"
+        ],
+        [
+          "Passar",
+          "Ferro até 110 ºC, sem vapor"
+        ]
+      ],
+      "na_caixa": [
+        "1 saia"
+      ],
+      "garantia": "trocas e devoluções seguem a política da C&A",
+      "manual": null,
+      "pagina_fabricante": null,
+      "links": [
+        {
+          "rotulo": "Marrom",
+          "url": "https://www.cea.com.br/saia-midi-feminina-com-bolsos-marrom-1117780-marrom_e2/p?utm_source=mais&utm_medium=minhacea&utm_campaign=findit"
+        }
+      ],
+      "preco": {
+        "valor": 149.99,
+        "data": "2026-12-31"
+      },
+      "avaliacao": {
+        "nota": 4.5,
+        "total": 6,
+        "data": "2026-12-31"
+      },
+      "foto": "fotos/108-saia-midi-com-bolsos-marrom-1.jpg",
+      "fotos": [
+        {
+          "src": "fotos/108-saia-midi-com-bolsos-marrom-1.jpg",
+          "alt": "Saia midi marrom no cabide, imagem gerada por IA"
+        },
+        {
+          "src": "fotos/108-saia-midi-com-bolsos-marrom-2.jpg",
+          "alt": "Saia midi marrom no corpo, com bolsa de palha, imagem gerada por IA"
+        }
+      ],
+      "video": null,
+      "entrada": null,
+      "status": "rascunho",
+      "variacoes": [
+        [
+          "Cor",
+          [
+            "Marrom"
+          ]
+        ],
+        [
+          "Tamanho",
+          [
+            "PP",
+            "P",
+            "M",
+            "G",
+            "GG"
+          ]
+        ]
+      ],
+      "facetas": {
+        "Marca": [
+          "Basics"
+        ],
+        "Cor": [
+          "Marrom"
+        ],
+        "Tamanho": [
+          "PP",
+          "P",
+          "M",
+          "G",
+          "GG"
+        ]
+      }
+    },
+    {
+      "numero": 107,
+      "slug": "camiseta-algodao-peruano-listrada",
+      "nome": "Camiseta de algodão peruano listrada branca",
+      "marca": "Basics",
+      "modelo": "1119777",
+      "loja": "cea",
+      "categoria": "moda",
+      "subcategoria": "roupas",
+      "outras_categorias": [],
+      "resumo": "Algodão peruano, gola redonda e modelagem clássica.",
+      "por_que": [
+        "Nota 4,5 de 5, com 142 avaliações na página da C&A.",
+        "É 100% algodão peruano.",
+        "A listra clássica combina com saia, jeans e alfaiataria."
+      ],
+      "descricao": "Camiseta branca listrada, de manga curta e gola redonda. A modelagem é clássica, nem justa nem larga, e o tecido é 100% algodão peruano.",
+      "atencao": [],
+      "recursos": [
+        "100% algodão peruano.",
+        "Gola redonda.",
+        "Manga curta.",
+        "Modelagem clássica."
+      ],
+      "especificacoes": [
+        [
+          "Marca",
+          "Basics"
+        ],
+        [
+          "Código na C&A",
+          "1119777"
+        ],
+        [
+          "Cor",
+          "Branco listrado"
+        ],
+        [
+          "Tamanho",
+          "PP · P · M · G · GG"
+        ],
+        [
+          "Material",
+          "100% algodão peruano"
+        ],
+        [
+          "Gola",
+          "Redonda"
+        ],
+        [
+          "Lavagem",
+          "Até 40 ºC, sem alvejante"
+        ],
+        [
+          "Secagem",
+          "No varal, sem máquina de secar"
+        ],
+        [
+          "Passar",
+          "Ferro até 150 ºC"
+        ]
+      ],
+      "na_caixa": [
+        "1 camiseta"
+      ],
+      "garantia": "trocas e devoluções seguem a política da C&A",
+      "manual": null,
+      "pagina_fabricante": null,
+      "links": [
+        {
+          "rotulo": "Branco listrado",
+          "url": "https://www.cea.com.br/camiseta-feminina-de-algodao-peruano-manga-curta-listrada-basica-branca-1119777-branco_1/p?utm_source=mais&utm_medium=minhacea&utm_campaign=findit"
+        }
+      ],
+      "preco": {
+        "valor": 89.99,
+        "data": "2026-12-31"
+      },
+      "avaliacao": {
+        "nota": 4.5,
+        "total": 142,
+        "data": "2026-12-31"
+      },
+      "foto": "fotos/107-camiseta-algodao-peruano-listrada-1.jpg",
+      "fotos": [
+        {
+          "src": "fotos/107-camiseta-algodao-peruano-listrada-1.jpg",
+          "alt": "Camiseta branca listrada no cabide, imagem gerada por IA"
+        },
+        {
+          "src": "fotos/107-camiseta-algodao-peruano-listrada-2.jpg",
+          "alt": "Camiseta listrada no corpo, com cinto e saia marrom, imagem gerada por IA"
+        }
+      ],
+      "video": null,
+      "entrada": null,
+      "status": "rascunho",
+      "variacoes": [
+        [
+          "Cor",
+          [
+            "Branco listrado"
+          ]
+        ],
+        [
+          "Tamanho",
+          [
+            "PP",
+            "P",
+            "M",
+            "G",
+            "GG"
+          ]
+        ]
+      ],
+      "facetas": {
+        "Marca": [
+          "Basics"
+        ],
+        "Cor": [
+          "Branco listrado"
+        ],
+        "Tamanho": [
+          "PP",
+          "P",
+          "M",
+          "G",
+          "GG"
+        ]
+      }
+    },
+    {
+      "numero": 106,
+      "slug": "oculos-de-sol-oval-dourado",
+      "nome": "Óculos de sol oval de metal dourado",
+      "marca": "C&A",
+      "modelo": "1116505",
+      "loja": "cea",
+      "categoria": "moda",
+      "subcategoria": "bolsas",
+      "outras_categorias": [],
+      "resumo": "Armação fina de metal dourado, lente marrom e proteção UVA e UVB.",
+      "por_que": [
+        "Tem proteção UVA e UVB.",
+        "A armação é fina, em metal dourado.",
+        "A lente marrom combina com o dourado."
+      ],
+      "descricao": "Óculos de sol de formato oval, com armação de metal dourado e lente marrom. A ponte é em U e as plaquetas (os apoios do nariz) já vêm embutidas.",
+      "atencao": [],
+      "recursos": [
+        "Proteção UVA e UVB.",
+        "Lente marrom.",
+        "Ponte em U.",
+        "Plaquetas embutidas."
+      ],
+      "especificacoes": [
+        [
+          "Marca",
+          "C&A"
+        ],
+        [
+          "Código na C&A",
+          "1116505"
+        ],
+        [
+          "Cor",
+          "Dourado"
+        ],
+        [
+          "Tamanho",
+          "Único"
+        ],
+        [
+          "Material",
+          "Metal"
+        ],
+        [
+          "Formato",
+          "Oval"
+        ],
+        [
+          "Lente",
+          "Marrom"
+        ],
+        [
+          "Proteção",
+          "UVA e UVB"
+        ]
+      ],
+      "na_caixa": [
+        "1 óculos de sol"
+      ],
+      "garantia": "trocas e devoluções seguem a política da C&A",
+      "manual": null,
+      "pagina_fabricante": null,
+      "links": [
+        {
+          "rotulo": "Dourado",
+          "url": "https://www.cea.com.br/oculos-de-sol-feminino-oval-de-metal-dourado-1116505-ouro/p?utm_source=mais&utm_medium=minhacea&utm_campaign=findit"
+        }
+      ],
+      "preco": {
+        "valor": 89.99,
+        "data": "2026-12-31"
+      },
+      "avaliacao": null,
+      "foto": "fotos/106-oculos-de-sol-oval-dourado-1.jpg",
+      "fotos": [
+        {
+          "src": "fotos/106-oculos-de-sol-oval-dourado-1.jpg",
+          "alt": "Óculos de sol oval dourado com lente marrom no rosto, imagem gerada por IA"
+        },
+        {
+          "src": "fotos/106-oculos-de-sol-oval-dourado-2.jpg",
+          "alt": "Óculos de sol dourado em prateleira de vidro, imagem gerada por IA"
+        },
+        {
+          "src": "fotos/106-oculos-de-sol-oval-dourado-3.jpg",
+          "alt": "Mulher com os óculos dourados e vestido vinho, imagem gerada por IA"
+        }
+      ],
+      "video": null,
+      "entrada": null,
+      "status": "rascunho",
+      "variacoes": [
+        [
+          "Cor",
+          [
+            "Dourado"
+          ]
+        ],
+        [
+          "Tamanho",
+          [
+            "Único"
+          ]
+        ]
+      ],
+      "facetas": {
+        "Marca": [
+          "C&A"
+        ],
+        "Cor": [
+          "Dourado"
+        ],
+        "Tamanho": [
+          "Único"
+        ]
+      }
+    },
+    {
+      "numero": 105,
+      "slug": "bolsa-baguete-corrente-prateada",
+      "nome": "Bolsa baguete com alça de corrente prateada",
+      "marca": "C&A",
+      "modelo": "1116105",
+      "loja": "cea",
+      "categoria": "moda",
+      "subcategoria": "bolsas",
+      "outras_categorias": [],
+      "resumo": "Bolsa de ombro compacta, prateada e brilhante, com alça de corrente.",
+      "por_que": [
+        "Nota 5,0 de 5, com 3 avaliações na página da C&A.",
+        "O acabamento envernizado prateado dá brilho ao look.",
+        "Tem formato firme e tamanho compacto."
+      ],
+      "descricao": "Bolsa de ombro no formato baguete (comprida e baixinha), com acabamento prateado envernizado. A alça é uma corrente de metal prateada. Boa para festa, jantar e balada.",
+      "atencao": [],
+      "recursos": [
+        "Formato baguete, compacto.",
+        "Estruturada: mantém a forma.",
+        "Alça de ombro fixa, em corrente de metal.",
+        "Acabamento envernizado."
+      ],
+      "especificacoes": [
+        [
+          "Marca",
+          "C&A"
+        ],
+        [
+          "Código na C&A",
+          "1116105"
+        ],
+        [
+          "Cor",
+          "Prateado"
+        ],
+        [
+          "Tamanho",
+          "Único"
+        ],
+        [
+          "Material",
+          "100% poliuretano envernizado"
+        ],
+        [
+          "Alça",
+          "Fixa, em corrente metálica"
+        ]
+      ],
+      "na_caixa": [
+        "1 bolsa"
+      ],
+      "garantia": "trocas e devoluções seguem a política da C&A",
+      "manual": null,
+      "pagina_fabricante": null,
+      "links": [
+        {
+          "rotulo": "Prateado",
+          "url": "https://www.cea.com.br/bolsa-shoulder-baguete-feminina-com-alca-de-corrente-prateada-1116105-prata/p?utm_source=mais&utm_medium=minhacea&utm_campaign=findit"
+        }
+      ],
+      "preco": {
+        "valor": 99.99,
+        "data": "2026-12-31"
+      },
+      "avaliacao": {
+        "nota": 5.0,
+        "total": 3,
+        "data": "2026-12-31"
+      },
+      "foto": "fotos/105-bolsa-baguete-corrente-prateada-1.jpg",
+      "fotos": [
+        {
+          "src": "fotos/105-bolsa-baguete-corrente-prateada-1.jpg",
+          "alt": "Bolsa baguete prateada pendurada pela corrente, imagem gerada por IA"
+        },
+        {
+          "src": "fotos/105-bolsa-baguete-corrente-prateada-2.jpg",
+          "alt": "Bolsa prateada no ombro, com vestido vinho, imagem gerada por IA"
+        },
+        {
+          "src": "fotos/105-bolsa-baguete-corrente-prateada-3.jpg",
+          "alt": "Bolsa prateada ao lado do corpo, imagem gerada por IA"
+        }
+      ],
+      "video": null,
+      "entrada": null,
+      "status": "rascunho",
+      "variacoes": [
+        [
+          "Cor",
+          [
+            "Prateado"
+          ]
+        ],
+        [
+          "Tamanho",
+          [
+            "Único"
+          ]
+        ]
+      ],
+      "facetas": {
+        "Marca": [
+          "C&A"
+        ],
+        "Cor": [
+          "Prateado"
+        ],
+        "Tamanho": [
+          "Único"
+        ]
+      }
+    },
+    {
+      "numero": 104,
+      "slug": "sandalia-bico-quadrado-dourada",
+      "nome": "Sandália de salto baixo e bico quadrado dourada",
+      "marca": "C&A",
+      "modelo": "1122706",
+      "loja": "cea",
+      "categoria": "moda",
+      "subcategoria": "calcados",
+      "outras_categorias": [],
+      "resumo": "Tiras finas, salto baixo em formato de taça e fivela no tornozelo.",
+      "por_que": [
+        "Nota 4,8 de 5, com 8 avaliações na página da C&A.",
+        "O salto é baixo, no formato de taça.",
+        "A fivela no tornozelo é ajustável."
+      ],
+      "descricao": "Sandália dourada de tiras finas, com bico quadrado e detalhe que passa entre os dedos. O salto baixo em formato de taça combina com vestido de festa e também com jeans.",
+      "atencao": [],
+      "recursos": [
+        "Bico quadrado.",
+        "Tiras finas com detalhe de dedo.",
+        "Salto baixo em formato de taça.",
+        "Fivela ajustável no tornozelo."
+      ],
+      "especificacoes": [
+        [
+          "Marca",
+          "C&A"
+        ],
+        [
+          "Código na C&A",
+          "1122706"
+        ],
+        [
+          "Cor",
+          "Dourado"
+        ],
+        [
+          "Tamanho",
+          "34 · 35 · 36 · 37 · 38 · 39"
+        ],
+        [
+          "Material",
+          "Poliuretano (sintético)"
+        ],
+        [
+          "Salto",
+          "Baixo, formato taça"
+        ],
+        [
+          "Fechamento",
+          "Fivela no tornozelo"
+        ]
+      ],
+      "na_caixa": [
+        "1 par de sandálias"
+      ],
+      "garantia": "trocas e devoluções seguem a política da C&A",
+      "manual": null,
+      "pagina_fabricante": null,
+      "links": [
+        {
+          "rotulo": "Dourado",
+          "url": "https://www.cea.com.br/sandalia-feminina-bico-quadrado-salto-baixo-dourado-1122706-ouro/p?utm_source=mais&utm_medium=minhacea&utm_campaign=findit"
+        }
+      ],
+      "preco": {
+        "valor": 149.99,
+        "data": "2026-12-31"
+      },
+      "avaliacao": {
+        "nota": 4.8,
+        "total": 8,
+        "data": "2026-12-31"
+      },
+      "foto": "fotos/104-sandalia-bico-quadrado-dourada-1.jpg",
+      "fotos": [
+        {
+          "src": "fotos/104-sandalia-bico-quadrado-dourada-1.jpg",
+          "alt": "Sandália dourada de tiras finas no pé, imagem gerada por IA"
+        },
+        {
+          "src": "fotos/104-sandalia-bico-quadrado-dourada-2.jpg",
+          "alt": "Par de sandálias douradas no pé, com vestido vinho, imagem gerada por IA"
+        }
+      ],
+      "video": null,
+      "entrada": null,
+      "status": "rascunho",
+      "variacoes": [
+        [
+          "Cor",
+          [
+            "Dourado"
+          ]
+        ],
+        [
+          "Tamanho",
+          [
+            "34",
+            "35",
+            "36",
+            "37",
+            "38",
+            "39"
+          ]
+        ]
+      ],
+      "facetas": {
+        "Marca": [
+          "C&A"
+        ],
+        "Cor": [
+          "Dourado"
+        ],
+        "Tamanho": [
+          "34",
+          "35",
+          "36",
+          "37",
+          "38",
+          "39"
+        ]
+      }
+    },
+    {
+      "numero": 103,
+      "slug": "vestido-midi-cetim-vinho",
+      "nome": "Vestido midi de cetim com alças finas vinho",
+      "marca": "C&A",
+      "modelo": "1117065",
+      "loja": "cea",
+      "categoria": "moda",
+      "subcategoria": "roupas",
+      "outras_categorias": [],
+      "resumo": "Cetim com brilho, busto ajustado e saia que abre até o meio da perna.",
+      "por_que": [
+        "Nota 4,5 de 5, com 25 avaliações na página da C&A.",
+        "O busto ajustado e a cintura marcada desenham o corpo.",
+        "A saia evasê (que abre aos poucos) deixa o passo solto."
+      ],
+      "descricao": "Vestido de cetim no comprimento midi, com decote reto e alças finas duplas. É justo no busto, marca a cintura e abre de leve na saia. Vai bem em festa, jantar e casamento.",
+      "atencao": [],
+      "recursos": [
+        "Decote reto.",
+        "Alças finas duplas.",
+        "Cintura marcada.",
+        "Saia evasê no comprimento midi.",
+        "Pode ir à máquina de secar ou ao varal."
+      ],
+      "especificacoes": [
+        [
+          "Marca",
+          "C&A"
+        ],
+        [
+          "Código na C&A",
+          "1117065"
+        ],
+        [
+          "Cor",
+          "Vinho"
+        ],
+        [
+          "Tamanho",
+          "PP · P · M · G · GG"
+        ],
+        [
+          "Material",
+          "Cetim, 100% poliéster"
+        ],
+        [
+          "Comprimento",
+          "Midi"
+        ],
+        [
+          "Lavagem",
+          "Até 40 ºC, sem alvejante"
+        ],
+        [
+          "Passar",
+          "Ferro até 150 ºC"
+        ]
+      ],
+      "na_caixa": [
+        "1 vestido"
+      ],
+      "garantia": "trocas e devoluções seguem a política da C&A",
+      "manual": null,
+      "pagina_fabricante": null,
+      "links": [
+        {
+          "rotulo": "Vinho",
+          "url": "https://www.cea.com.br/vestido-midi-feminino-de-cetim-com-alcas-finas-vinho-1117065-vinho/p?utm_source=mais&utm_medium=minhacea&utm_campaign=findit"
+        }
+      ],
+      "preco": {
+        "valor": 119.99,
+        "data": "2026-12-31"
+      },
+      "avaliacao": {
+        "nota": 4.5,
+        "total": 25,
+        "data": "2026-12-31"
+      },
+      "foto": "fotos/103-vestido-midi-cetim-vinho-1.jpg",
+      "fotos": [
+        {
+          "src": "fotos/103-vestido-midi-cetim-vinho-1.jpg",
+          "alt": "Mulher de corpo inteiro com o vestido midi de cetim vinho, imagem gerada por IA"
+        },
+        {
+          "src": "fotos/103-vestido-midi-cetim-vinho-2.jpg",
+          "alt": "Vestido de cetim vinho no cabide, imagem gerada por IA"
+        },
+        {
+          "src": "fotos/103-vestido-midi-cetim-vinho-3.jpg",
+          "alt": "Busto do vestido com decote reto e alças finas, imagem gerada por IA"
+        },
+        {
+          "src": "fotos/103-vestido-midi-cetim-vinho-4.jpg",
+          "alt": "Vestido visto de costas, imagem gerada por IA"
+        },
+        {
+          "src": "fotos/103-vestido-midi-cetim-vinho-5.jpg",
+          "alt": "Detalhe do brilho do cetim na saia, imagem gerada por IA"
+        }
+      ],
+      "video": null,
+      "entrada": null,
+      "status": "rascunho",
+      "variacoes": [
+        [
+          "Cor",
+          [
+            "Vinho"
+          ]
+        ],
+        [
+          "Tamanho",
+          [
+            "PP",
+            "P",
+            "M",
+            "G",
+            "GG"
+          ]
+        ]
+      ],
+      "facetas": {
+        "Marca": [
+          "C&A"
+        ],
+        "Cor": [
+          "Vinho"
+        ],
+        "Tamanho": [
+          "PP",
+          "P",
+          "M",
+          "G",
+          "GG"
+        ]
+      }
+    },
     {
       "numero": 102,
       "slug": "ventilador-de-coluna-philips-walita-cx1525",
