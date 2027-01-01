@@ -735,8 +735,8 @@
     botao.href = p.links[0].url;
     botao.target = "_blank";
     botao.rel = "sponsored noopener";
-    botao.textContent = "Ver preço";
-    botao.setAttribute("aria-label", "Ver preço de " + p.nome + " na " + loja.rotulo + " (abre outro site)");
+    botao.textContent = p.preco ? "Ver preço" : "Ver na loja";
+    botao.setAttribute("aria-label", botao.textContent + ": " + p.nome + " na " + loja.rotulo + " (abre outro site)");
     corpo.appendChild(botao);
 
     li.appendChild(corpo);

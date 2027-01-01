@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2027-01-01T12:53:04",
+  "gerado_em": "2027-01-01T12:59:45",
   "lojas": {
     "loja-1": {
       "rotulo": "Loja parceira",
@@ -258,14 +258,14 @@
         "É espaçosa e tem bolsos.",
         "A textura de palha combina com praia e passeio."
       ],
-      "descricao": "Bolsa tote (sacola grande de mão ou de ombro) em palha de papel bege, com textura trançada e bolsos.",
+      "descricao": "Bolsa tote (sacola grande) em palha de papel bege, com trama artesanal, alças de ombro e dois bolsos na frente.",
       "atencao": [
         "sem estoque na C&A em 01/01/2027. Confira no site se já voltou."
       ],
       "recursos": [
         "Espaçosa.",
-        "Com bolsos.",
-        "Textura trançada."
+        "Dois bolsos na frente.",
+        "Trama artesanal, com alças de ombro."
       ],
       "especificacoes": [
         [
@@ -457,7 +457,7 @@
       "numero": 109,
       "slug": "rasteirinha-recorte-oneself-caramelo",
       "nome": "Rasteirinha com recorte Oneself caramelo",
-      "marca": "Oneself",
+      "marca": "C&A",
       "modelo": "1093305",
       "loja": "cea",
       "categoria": "moda",
@@ -480,7 +480,7 @@
       "especificacoes": [
         [
           "Marca",
-          "Oneself"
+          "C&A"
         ],
         [
           "Código na C&A",
@@ -555,7 +555,7 @@
       ],
       "facetas": {
         "Marca": [
-          "Oneself"
+          "C&A"
         ],
         "Cor": [
           "Caramelo"

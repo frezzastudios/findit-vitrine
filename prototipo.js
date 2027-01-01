@@ -15,6 +15,9 @@
     'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
     '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
 
+  function textoDaLoja(a) {
+    return /(^|\.)cea\.com\.br$/.test(a.hostname) ? "Ver na C&A" : "Ver na loja parceira";
+  }
   function lerDesejos() {
     try { return JSON.parse(localStorage.getItem(CHAVE_DESEJOS) || "[]"); } catch (e) { return []; }
   }
@@ -138,7 +141,7 @@
 
   /* Textos dos botões estáticos, hrefs intactos. */
   document.querySelectorAll(".comprar .botao-loja, .d-compra .botao-loja").forEach(function (a) {
-    if (/^Comprar/.test(a.textContent.trim())) a.textContent = "Ver na loja parceira";
+    if (/^Comprar/.test(a.textContent.trim())) a.textContent = textoDaLoja(a);
   });
   document.querySelectorAll(".cartao-produto .botao-loja").forEach(function (a) {
     if (/^Comprar/.test(a.textContent.trim())) a.textContent = "Ver preço";
@@ -212,7 +215,7 @@
       link.href = compra.getAttribute("href");
       link.target = compra.target || "_blank";
       link.rel = compra.rel || "sponsored noopener";
-      link.textContent = "Ver na loja parceira";
+      link.textContent = textoDaLoja(link);
       barra.appendChild(forte);
       barra.appendChild(link);
       document.body.appendChild(barra);
@@ -326,7 +329,7 @@
         link.href = compra.getAttribute("href");
         link.target = "_blank";
         link.rel = "sponsored noopener";
-        link.textContent = "Ver na loja parceira";
+        link.textContent = textoDaLoja(link);
         barra.appendChild(forte);
         barra.appendChild(link);
         document.body.appendChild(barra);
